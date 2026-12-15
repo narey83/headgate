@@ -94,12 +94,12 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 ### Recent updates
 
+- **2026-12-15 · Route expiry** — When an incomplete update timed out, the affected client received a network-unreachable error. The other network kept delivering packets, and both paths worked again after recovery.
 - **2026-12-15 · IPv6 forwarding** — A client received 27 consecutive UDP replies across two routers during an authenticated BGP restart. Both networks reused the same client address and rejected traffic to the other network’s destination.
 - **2026-12-15 · IPv6 recovery** — After each timeout, the affected peer authenticated again and completed its update. The other network kept its route.
 - **2026-12-15 · Incomplete route updates** — Two authenticated peers kept sending keepalives without finishing their route updates. The lab removed each affected route after five seconds, even when the peer reannounced its prefix.
 - **2026-12-15 · Stale-route expiry** — A retry with the wrong key failed to extend the eight-second recovery window. The route expired and returned after the peer authenticated.
 - **2026-12-15 · Graceful restart** — An authenticated IPv6 peer recovered in under three seconds. The receiving kernel kept its route throughout the restart.
-- **2026-12-15 · Route removal** — With graceful restart off, stopping one IPv6 peer removed its route from the receiving kernel. The other session stayed up on its new key.
 
 ---
 
