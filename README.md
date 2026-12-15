@@ -84,20 +84,21 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 | **Firewall & failover** | Two virtual appliances delivered and restored firewall rules. Separate failover tests kept established TCP and UDP connections alive during takeover. |
 | **Dynamic routing** | Real FRRouting processes exchanged IPv4 routes using eBGP and OSPFv2. Tests checked client traffic, rollback and isolation between customers with overlapping networks. |
 | **Operator review** | The web console and CLI show the same audited decisions. Acknowledgement leaves routing unchanged. A stale assignment blocks verification. |
-| **Recovery** | Local client traffic continued during controller replacement and a worker restart. In a separate cold boot test, forwarding resumed after the routing appliance restored its confirmed state. |
+| **Recovery** | Local traffic continued through a controller replacement. In a separate test, the surviving appliance restored forwarding under its own identity after a service interruption. |
+| **Credentials** | Appliances rejected replayed key deliveries. After certificate renewal, services rejected the old certificates even after a restart. |
 
-**Latest lab results · 15 December 2026** &nbsp;·&nbsp; **90/90** checks across **11** routing scenarios passed. All **10** PostgreSQL integration suites and **47** frontend tests passed. The Go race detector completed across **35** tested packages.
+**Latest lab results · 15 December 2026** &nbsp;·&nbsp; **97/97** checks across **12** routing scenarios passed. All **10** service lifecycle checks, **11** PostgreSQL integration suites and **47** frontend tests passed. The Go race detector completed across **35** tested packages.
 
-**Next up** — Qualify certificate rotation and takeover with replicated storage. The lab reused the original identity and disks. Physical power loss remains untested.
+**Next up** — Validate routing configurations before activation and test recovery after physical power loss. The current takeover results come from virtual appliances.
 
 ### Recent updates
 
+- **2026-12-15 · Appliance takeover** — Verified encrypted key delivery, certificate renewal and routing recovery under a new identity after a fenced failure.
 - **2026-12-15 · Service verification** — Confirmed that the packaged services passed six lifecycle checks using the same binaries as the two-appliance tests.
 - **2026-12-15 · Routing recovery** — Verified one-time evidence requests, supervised service restarts and recovery across separate virtual appliances.
 - **2026-12-15 · Delivery record** — Published the reviewed routing-acknowledgement milestone and its verified limits.
 - **2026-12-15 · Operator acknowledgement** — Bound audited acknowledgements to the exact unresolved routing job while preserving every deployment and retry record.
 - **2026-12-15 · Operator review** — Added six routing confirmation states to the web console and CLI, with audit history and retry timing.
-- **2026-12-15 · Progress reporting** — Added this rolling record of verified results, limitations and upcoming work.
 
 ---
 
