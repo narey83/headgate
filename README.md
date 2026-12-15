@@ -94,12 +94,12 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 ### Recent updates
 
+- **2026-12-15 · IPv6 recovery** — After each timeout, the affected peer authenticated again and completed its update. The other network kept its route.
 - **2026-12-15 · Incomplete route updates** — Two authenticated peers kept sending keepalives without finishing their route updates. The lab removed each affected route after five seconds, even when the peer reannounced its prefix.
 - **2026-12-15 · Stale-route expiry** — A retry with the wrong key failed to extend the eight-second recovery window. The route expired and returned after the peer authenticated.
 - **2026-12-15 · Graceful restart** — An authenticated IPv6 peer recovered in under three seconds. The receiving kernel kept its route throughout the restart.
 - **2026-12-15 · Route removal** — With graceful restart off, stopping one IPv6 peer removed its route from the receiving kernel. The other session stayed up on its new key.
 - **2026-12-15 · IPv6 routing isolation** — Two lab networks reused the same IPv6 peer addresses and key IDs. Each rejected the other network’s secret and learned only its own route.
-- **2026-12-15 · Peer recovery** — After one guest restarted from an older disk, both peers kept their identities and skipped the interrupted key generation. Both old secrets were rejected.
 
 ---
 
