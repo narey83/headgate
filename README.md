@@ -90,16 +90,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Latest lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Check failover on the candidate kernel and qualify native FRR support. Production routing stays disabled. Physical power-loss testing is deferred.
+**Next up** — Assess how to maintain native TCP-AO support and provision peer keys independently. Production routing stays disabled. Physical power-loss testing is deferred.
 
 ### Recent updates
 
+- **2026-12-15 · Candidate failover** — All eight established TCP connections survived a fenced takeover on the candidate kernel. The standby also served four new connections.
 - **2026-12-15 · Firewall regression** — On the TCP-AO candidate kernel, all four IPv4 and IPv6 policy checks agreed. Address translation and replication of translated connections also passed.
 - **2026-12-15 · TCP-AO interoperability** — Two isolated guests established BGP with TCP-AO on a candidate kernel. BIRD learned a test prefix and saw it withdrawn after a live key change.
 - **2026-12-15 · Recovery evidence** — The signature saved before the interruption matched the one recovered on both disks. The checker rejected logs missing any of the three interruption checks.
 - **2026-12-15 · Interrupted replication** — The standby kept the signed intent after a disconnect and refused to report a completed repair. Retrying with the original records restored the full history.
 - **2026-12-15 · Receipt verification** — An independent check read both disks and matched the recovered receipts to the originals. It rejected a missing completion record on either disk.
-- **2026-12-15 · Two-host audit recovery** — The publishing VM stopped before its peer could reply. The peer restarted from disk and a clean replacement recovered both original signed receipts.
 
 ---
 
