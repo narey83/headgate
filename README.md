@@ -28,7 +28,7 @@ Imagine two customers sharing a pair of appliances. Northstar wants to change ou
 
 <img src="assets/architecture.png" width="100%" alt="Operators send policy to HeadGate, which stores revisions in PostgreSQL and exchanges desired and observed state with EdgeGate over mutual TLS. Northstar and Cedar Labs traffic crosses separate virtual firewalls on the active EdgeGate.">
 
-**Follow the violet arrows for management.** A Customer Domain groups a customer’s permissions, quotas and audit history. HeadGate records the desired policy in PostgreSQL. EdgeGate authenticates over mutual TLS, fetches the revision and reports what it observes.
+**Follow the violet arrows for management.** A Customer Domain groups a customer’s permissions, quotas and audit history. The HeadGate lab appliance includes PostgreSQL as a local service for policy revisions and audit history. EdgeGate authenticates over mutual TLS, fetches the revision and reports what it observes.
 
 **Follow the teal arrows for traffic.** Each customer can own several virtual firewalls, called Edge Domains. Each has its own Linux network namespace, routing table, connection tracking and nftables rules. Customer packets never pass through HeadGate.
 
@@ -88,18 +88,18 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 | **Recovery** | Local traffic continued through a controller replacement. In a separate test, the surviving appliance restored forwarding under its own identity after a service interruption. |
 | **Credentials** | Appliances rejected replayed key deliveries. After certificate renewal, services rejected the old certificates even after a restart. |
 
-**Latest lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **44/44** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
+**Latest lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **45/45** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Define who can authorize repairs in production and how to protect the audit history. Physical power-loss testing is deferred.
+**Next up** — Plan how operators will reconcile a missing repair receipt and retain independent audit records. Physical power-loss testing is deferred.
 
 ### Recent updates
 
+- **2026-12-15 · Managed repair identities** — The lab checked the administrator’s session, customer permissions and registered repair key. It refused revoked keys and approvals tied to another account.
 - **2026-12-15 · Repair audit** — A separate signing key authorized one repair in the lab. The guest retained the signed decision and rejected a second use after remounting the audit disk.
 - **2026-12-15 · Durable backups** — The lab saved signed reports on a second disk before delivery. After remounting both disks, a fresh process restored the damaged report from that copy.
 - **2026-12-15 · Repeated failover** — A pending rollback report survived two PostgreSQL promotions with simulated fencing. The final owner recorded one outcome, and the rebuilt standby verified it.
 - **2026-12-15 · Queue recovery** — A damaged report held up delivery. The lab preserved the damaged file, restored the exact signed copy and delivered both reports in order.
 - **2026-12-15 · Continuous delivery** — The sender reconnected after the receiver restarted. The lab verified that both workers stopped cleanly after delivering the remaining reports.
-- **2026-12-15 · Crash recovery** — A supervisor stopped just before saving a rollback report and again before saving a confirmation. Fresh processes verified both outcomes and delivered the reports.
 
 ---
 
