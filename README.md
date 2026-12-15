@@ -88,18 +88,18 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 | **Recovery** | Local traffic continued through a controller replacement. In a separate test, the surviving appliance restored forwarding under its own identity after a service interruption. |
 | **Credentials** | Appliances rejected replayed key deliveries. After certificate renewal, services rejected the old certificates even after a restart. |
 
-**Latest lab results · 15 December 2026** &nbsp;·&nbsp; **134/134** checks across **14** routing scenarios passed. All **10** service lifecycle checks, **11** PostgreSQL integration suites and **47** frontend tests passed. The Go race detector completed across **37** tested packages.
+**Latest lab results · 15 December 2026** &nbsp;·&nbsp; The TPM rotation and failover run passed **29/29** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **11** PostgreSQL suites and **47** frontend tests passed. The Go race detector covered **40** tested packages.
 
-**Next up** — Measure real power loss on a disposable appliance and test signer enrollment across restarts. Five abrupt stops of a virtual machine tested recovery while the host stayed powered.
+**Next up** — Connect operator approval to the exact firewall and routing revisions selected for deployment. Physical power-loss testing is deferred.
 
 ### Recent updates
 
+- **2026-12-15 · Operator key rotation** — After separate processes reopened two TPM keys, the lab switched to the replacement key. The old key could no longer approve a pending change.
 - **2026-12-15 · Lab setup** — Corrected launch permissions that prevented the recovery test from booting in a fresh checkout. The repeated test passed all six boots.
 - **2026-12-15 · Recovery evidence** — The lab now checks firewall and routing state across six guest boots. The final boot also verifies that the interrupted repair and the successful retry have separate audit records.
 - **2026-12-15 · Interrupted repair** — After an abrupt guest stop during console repair, forwarding stayed off until a fresh login and successful recovery. The audit record survived another stop.
 - **2026-12-15 · Hardware signing** — A temporary key in the development machine’s TPM signed the lab confirmation. Both helpers verified the reply.
 - **2026-12-15 · Failover verification** — The surviving appliance staged the same rules and routes once and rejected a late write from the former owner.
-- **2026-12-15 · Managed confirmation** — The lab refused a signed reply when the operator lost administrator access. It also blocked a second use of the same approval.
 
 ---
 
