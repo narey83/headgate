@@ -93,12 +93,12 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 ### Recent updates
 
+- **2026-12-15 · Verification record** — Matched the tested service and key delivery binaries to the builds used in appliance recovery tests.
 - **2026-12-15 · Appliance takeover** — Verified encrypted key delivery, certificate renewal and routing recovery under a new identity after a fenced failure.
 - **2026-12-15 · Service verification** — Confirmed that the packaged services passed six lifecycle checks using the same binaries as the two-appliance tests.
 - **2026-12-15 · Routing recovery** — Verified one-time evidence requests, supervised service restarts and recovery across separate virtual appliances.
 - **2026-12-15 · Delivery record** — Published the reviewed routing-acknowledgement milestone and its verified limits.
 - **2026-12-15 · Operator acknowledgement** — Bound audited acknowledgements to the exact unresolved routing job while preserving every deployment and retry record.
-- **2026-12-15 · Operator review** — Added six routing confirmation states to the web console and CLI, with audit history and retry timing.
 
 ---
 
