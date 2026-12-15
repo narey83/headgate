@@ -76,28 +76,28 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Pre-alpha · 15 December 2026** &nbsp;·&nbsp; **Production routing is disabled.**
 
-**Did the appliance apply the change?** When confirmation goes missing, HeadGate checks the appliance before recording success. Operators can now see the outstanding revision, how many checks the controller has tried, and when another check is due. Every review leaves an audit record and keeps the running routes unchanged.
+**Did the appliance apply the change?** When confirmation goes missing, HeadGate checks the appliance before recording success. Operators can review and acknowledge an exhausted, expired or stale job without retrying it, deleting it or changing deployment state. Every review and acknowledgement leaves separate audit evidence.
 
 | Area | What we’ve verified |
 | :--- | :--- |
 | **Management** | Operators can submit firewall and routing revisions from the web console and CLI, inspect audit history and select an earlier firewall revision. |
 | **Firewall & failover** | Two virtual appliances delivered and restored firewall rules. Separate failover tests kept established TCP and UDP connections alive during takeover. |
 | **Dynamic routing** | Real FRRouting processes exchanged IPv4 routes using eBGP and OSPFv2. Tests checked client traffic, rollback and isolation between customers with overlapping networks. |
-| **Operator review** | The web console and CLI show the same customer-scoped result. In the lab, an operator inspected a job after all three attempts were spent. The job and Edge Domain records stayed unchanged, and the traffic checks passed. |
+| **Operator review** | The web console and CLI review and acknowledge the exact customer-scoped job. The acknowledgement is bound to the current assignment and generation; the unresolved job, retry count and routing state stay unchanged. |
 | **Recovery** | In a single virtual machine, the pilot replaced failed workers, recovered after a controller restart and resumed after a full guest reset. |
 
-**Latest lab results · 15 December 2026** &nbsp;·&nbsp; **64/64** checks across **9** routing scenarios passed. All **10** PostgreSQL integration suites and **41** frontend tests passed. The Go race detector completed across **33** tested packages.
+**Latest lab results · 15 December 2026** &nbsp;·&nbsp; **65/65** checks across **9** routing scenarios passed. All **10** PostgreSQL integration suites and **44** frontend tests passed. The Go race detector completed across **33** tested packages.
 
 **Next up** — Let authorised operators resolve outstanding changes with fresh evidence and an audit trail for each decision. Then package the recovery services and test them across two independent appliances. Physical power loss remains untested.
 
 ### Recent updates
 
+- **2026-12-15 · Operator acknowledgement** — Bound audited acknowledgements to the exact unresolved routing job while preserving every deployment and retry record.
 - **2026-12-15 · Operator review** — Added six routing confirmation states to the web console and CLI, with audit history and retry timing.
 - **2026-12-15 · Progress reporting** — Added this rolling record of verified results, limitations and upcoming work.
 - **2026-12-15 · Test results** — Confirmed all nine routing scenarios passed on the same worker build.
 - **2026-12-15 · Architecture** — Documented what happens when a routing confirmation goes missing and how recovery stops safely.
 - **2026-12-15 · Process recovery** — Tested worker replacement, partial status updates and retry limits across restarts.
-- **2026-12-15 · Startup** — The pilot distinguishes a first boot from an interrupted change or a previously confirmed configuration.
 
 ---
 
