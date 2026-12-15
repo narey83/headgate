@@ -94,12 +94,12 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 ### Recent updates
 
+- **2026-12-15 · Graceful restart and expiry** — One IPv6 route stayed installed through a 2.34-second restart. In the other network, a wrong key failed to extend the stale route’s lifetime. The forward and return routes expired after about eight seconds.
 - **2026-12-15 · Restarting IPv6 routing** — In isolated tests, each BGP daemon restarted with only the replacement authentication key. Both networks relearned their forward and return routes, and the original TCP connections resumed.
 - **2026-12-15 · Independent return routes** — Withdrawing one return route paused traffic only in that network. The original TCP connection resumed when the route returned. Both BGP sessions stayed up.
 - **2026-12-15 · Bidirectional IPv6 routing** — Both isolated networks learned their forward and return routes over authenticated BGP. Each installed the same client prefix in its own routing table.
 - **2026-12-15 · Recovery after route loss** — When a route expired, the affected TCP connection paused for about two seconds and resumed without reconnecting. The other network kept exchanging data.
 - **2026-12-15 · Established TCP connections** — Both application connections stayed open during a short authenticated BGP restart. Neither client recorded a retransmission during that restart.
-- **2026-12-15 · Route expiry** — When an incomplete update timed out, the affected client received a network-unreachable error. The other network kept delivering packets, and both paths worked again after recovery.
 
 ---
 
