@@ -76,7 +76,7 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Pre-alpha · 15 December 2026** &nbsp;·&nbsp; **Production routing is disabled.**
 
-**Who can confirm a combined change?** In the lab, an administrator signs in and a separate process signs a challenge sent over the proposed path. HeadGate checks the administrator’s access again before both helpers accept the reply. If only one change commits, an operator can restore the previous rules and routes at the local console.
+**What happens after failover?** In an isolated lab, the surviving appliance restored the approved firewall rules and routes with forwarding off. It then opened the test path, passed traffic to the approved service and blocked a second port. The replacement standby verified the activation record.
 
 | Area | What we’ve verified |
 | :--- | :--- |
@@ -88,18 +88,18 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 | **Recovery** | Local traffic continued through a controller replacement. In a separate test, the surviving appliance restored forwarding under its own identity after a service interruption. |
 | **Credentials** | Appliances rejected replayed key deliveries. After certificate renewal, services rejected the old certificates even after a restart. |
 
-**Latest lab results · 15 December 2026** &nbsp;·&nbsp; **128/128** checks across **14** routing scenarios passed. All **10** service lifecycle checks, **11** PostgreSQL integration suites and **47** frontend tests passed. The Go race detector completed across **37** tested packages.
+**Latest lab results · 15 December 2026** &nbsp;·&nbsp; **134/134** checks across **14** routing scenarios passed. All **10** service lifecycle checks, **11** PostgreSQL integration suites and **47** frontend tests passed. The Go race detector completed across **37** tested packages.
 
-**Next up** — Test whether the surviving appliance can safely activate both changes together. The lab currently stages a verified copy after failover. Physical power loss and hardware key protection still need testing.
+**Next up** — Measure real power loss on a disposable appliance and test signer enrollment across restarts. Five abrupt stops of a virtual machine tested recovery while the host stayed powered.
 
 ### Recent updates
 
+- **2026-12-15 · Hardware signing** — A temporary key in the development machine’s TPM signed the lab confirmation. Both helpers verified the reply.
 - **2026-12-15 · Failover verification** — The surviving appliance staged the same rules and routes once and rejected a late write from the former owner.
 - **2026-12-15 · Managed confirmation** — The lab refused a signed reply when the operator lost administrator access. It also blocked a second use of the same approval.
 - **2026-12-15 · Console recovery** — After a partial commit, the local console refused a wrong password and a mismatched deployment ID. The restored rules and routes survived another abrupt guest stop.
 - **2026-12-15 · Signed confirmation** — Both helpers checked a signed reply over the proposed path. An unrecognised signer triggered rollback.
 - **2026-12-15 · Recovery verification** — A fresh process rolled back both pending changes after the coordinator stopped. All 13 routing scenarios used the same verified worker build.
-- **2026-12-15 · Combined changes** — A fresh TCP connection verified both firewall and routing changes in the lab. A broken return path restored the previous rules and routes.
 
 ---
 
