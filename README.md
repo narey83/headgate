@@ -7,11 +7,12 @@
     <a href="#project-status">Project status</a>
   </p>
   <p>
-    <img alt="Pre-alpha" src="https://img.shields.io/badge/status-pre--alpha-A897FF?style=flat-square&amp;labelColor=22253D">
-    <img alt="Go" src="https://img.shields.io/badge/Go-172337?style=flat-square&amp;logo=go&amp;logoColor=62F0E0">
-    <img alt="React" src="https://img.shields.io/badge/React-172337?style=flat-square&amp;logo=react&amp;logoColor=62F0E0">
-    <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-172337?style=flat-square&amp;logo=postgresql&amp;logoColor=B3A6FF">
-    <img alt="Linux and nftables" src="https://img.shields.io/badge/Linux-nftables-62F0E0?style=flat-square&amp;logo=linux&amp;logoColor=white&amp;labelColor=22253D">
+    <a href="#project-status"><img src="https://img.shields.io/badge/status-pre--alpha-orange" alt="Status · pre-alpha"></a>
+    <img src="https://img.shields.io/badge/Go-control%20plane-00ADD8?logo=go&amp;logoColor=white" alt="Go control plane">
+    <img src="https://img.shields.io/badge/React-console-149ECA?logo=react&amp;logoColor=white" alt="React console">
+    <img src="https://img.shields.io/badge/PostgreSQL-storage-4169E1?logo=postgresql&amp;logoColor=white" alt="PostgreSQL storage">
+    <img src="https://img.shields.io/badge/Linux-nftables-22253D?logo=linux&amp;logoColor=white" alt="Linux and nftables">
+    <img src="https://img.shields.io/badge/FRRouting-BGP%20%2B%20OSPFv2-7652C5" alt="FRRouting lab · BGP and OSPFv2">
   </p>
 </div>
 
@@ -75,27 +76,28 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Pre-alpha · 15 December 2026** &nbsp;·&nbsp; **Production routing is disabled.**
 
-In the lab, HeadGate can now recover a routing change when the appliance applied it but the confirmation never arrived. The controller checks what is running before recording success. If it cannot verify the result within three attempts, it keeps the evidence and blocks conflicting changes.
+**Did the appliance apply the change?** When confirmation goes missing, HeadGate checks the appliance before recording success. Operators can now see the outstanding revision, how many checks the controller has tried, and when another check is due. Every review leaves an audit record and keeps the running routes unchanged.
 
 | Area | What we’ve verified |
 | :--- | :--- |
 | **Management** | Operators can submit firewall and routing revisions from the web console and CLI, inspect audit history and select an earlier firewall revision. |
 | **Firewall & failover** | Two virtual appliances delivered and restored firewall rules. Separate failover tests kept established TCP and UDP connections alive during takeover. |
 | **Dynamic routing** | Real FRRouting processes exchanged IPv4 routes using eBGP and OSPFv2. Tests checked client traffic, rollback and isolation between customers with overlapping networks. |
+| **Operator review** | The web console and CLI show the same customer-scoped result. In the lab, an operator inspected a job after all three attempts were spent. The job and Edge Domain records stayed unchanged, and the traffic checks passed. |
 | **Recovery** | In a single virtual machine, the pilot replaced failed workers, recovered after a controller restart and resumed after a full guest reset. |
 
-**Latest lab results · 15 December 2026** &nbsp;·&nbsp; **63/63** checks across **9** routing scenarios passed. All **10** PostgreSQL integration suites passed, and the Go race detector completed across **33** tested packages.
+**Latest lab results · 15 December 2026** &nbsp;·&nbsp; **64/64** checks across **9** routing scenarios passed. All **10** PostgreSQL integration suites and **41** frontend tests passed. The Go race detector completed across **33** tested packages.
 
-**Next up** — Give operators a way to review unresolved changes in the web console and CLI, with an audit trail for each decision. Then package the recovery services and test them across two independent appliances. Physical power loss remains untested.
+**Next up** — Let authorised operators resolve outstanding changes with fresh evidence and an audit trail for each decision. Then package the recovery services and test them across two independent appliances. Physical power loss remains untested.
 
 ### Recent updates
 
+- **2026-12-15 · Operator review** — Added six routing confirmation states to the web console and CLI, with audit history and retry timing.
 - **2026-12-15 · Progress reporting** — Added this rolling record of verified results, limitations and upcoming work.
 - **2026-12-15 · Test results** — Confirmed all nine routing scenarios passed on the same worker build.
 - **2026-12-15 · Architecture** — Documented what happens when a routing confirmation goes missing and how recovery stops safely.
 - **2026-12-15 · Process recovery** — Tested worker replacement, partial status updates and retry limits across restarts.
 - **2026-12-15 · Startup** — The pilot distinguishes a first boot from an interrupted change or a previously confirmed configuration.
-- **2026-12-15 · Confirmation** — HeadGate saves the intended change before asking the appliance to confirm it, so a restarted controller can check the outcome.
 
 ---
 
