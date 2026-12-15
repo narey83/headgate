@@ -94,12 +94,12 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 ### Recent updates
 
+- **2026-12-15 · Independent audit** — A host outside the guest signed the repair request and the reported completion. Verification rejected altered records and a missing completion.
 - **2026-12-15 · Managed repair identities** — The lab checked the administrator’s session, customer permissions and registered repair key. It refused revoked keys and approvals tied to another account.
 - **2026-12-15 · Repair audit** — A separate signing key authorized one repair in the lab. The guest retained the signed decision and rejected a second use after remounting the audit disk.
 - **2026-12-15 · Durable backups** — The lab saved signed reports on a second disk before delivery. After remounting both disks, a fresh process restored the damaged report from that copy.
 - **2026-12-15 · Repeated failover** — A pending rollback report survived two PostgreSQL promotions with simulated fencing. The final owner recorded one outcome, and the rebuilt standby verified it.
 - **2026-12-15 · Queue recovery** — A damaged report held up delivery. The lab preserved the damaged file, restored the exact signed copy and delivered both reports in order.
-- **2026-12-15 · Continuous delivery** — The sender reconnected after the receiver restarted. The lab verified that both workers stopped cleanly after delivering the remaining reports.
 
 ---
 
