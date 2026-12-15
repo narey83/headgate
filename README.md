@@ -92,12 +92,12 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 ### Recent updates
 
+- **2026-12-15 · Delivery record** — Published the reviewed routing-acknowledgement milestone and its verified limits.
 - **2026-12-15 · Operator acknowledgement** — Bound audited acknowledgements to the exact unresolved routing job while preserving every deployment and retry record.
 - **2026-12-15 · Operator review** — Added six routing confirmation states to the web console and CLI, with audit history and retry timing.
 - **2026-12-15 · Progress reporting** — Added this rolling record of verified results, limitations and upcoming work.
 - **2026-12-15 · Test results** — Confirmed all nine routing scenarios passed on the same worker build.
 - **2026-12-15 · Architecture** — Documented what happens when a routing confirmation goes missing and how recovery stops safely.
-- **2026-12-15 · Process recovery** — Tested worker replacement, partial status updates and retry limits across restarts.
 
 ---
 
