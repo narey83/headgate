@@ -76,7 +76,7 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Pre-alpha · 15 December 2026** &nbsp;·&nbsp; **Production routing is disabled.**
 
-**What happens after failover?** In an isolated lab, the surviving appliance restored the approved firewall rules and routes with forwarding off. It then opened the test path, passed traffic to the approved service and blocked a second port. The replacement standby verified the activation record.
+**What happens to an unfinished report during failover?** In the lab, the original appliance accepted a signed report but stopped before publishing the outcome. Its successor verified the replicated report and completed the record. The rebuilt standby checked that the signed report matched the original.
 
 | Area | What we’ve verified |
 | :--- | :--- |
@@ -88,18 +88,18 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 | **Recovery** | Local traffic continued through a controller replacement. In a separate test, the surviving appliance restored forwarding under its own identity after a service interruption. |
 | **Credentials** | Appliances rejected replayed key deliveries. After certificate renewal, services rejected the old certificates even after a restart. |
 
-**Latest lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **34/34** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **11** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **40** tested packages.
+**Latest lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **39/39** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **11** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Preserve deployment reports across connection failures and changes of ownership. Physical power-loss testing is deferred.
+**Next up** — Test recovery when a worker stops after verifying both revisions but before saving its report. Physical power-loss testing is deferred.
 
 ### Recent updates
 
+- **2026-12-15 · Signed deployment reports** — The lab kept a report after its receipt was lost, then delivered the original recovery warning before the console repair record.
 - **2026-12-15 · Console recovery** — After a split confirmation, the lab restored the previous revisions. The history kept both the time recovery became necessary and the time the repair was reported.
 - **2026-12-15 · Deployment history** — Administrators can look up an approval in the web console or CLI and see whether the appliance reserved it, confirmed both revisions, rolled back or needs recovery.
 - **2026-12-15 · Stale approvals** — A browser test changed the firewall in a second tab. HeadGate rejected the earlier approval and required a fresh review of both revisions.
 - **2026-12-15 · Combined approval** — Administrators can review both revision IDs, content hashes and the enrolled signer in the web console or CLI. Approval expires after five minutes and covers one deployment.
 - **2026-12-15 · Restart recovery** — The simulator recovered a staged replacement key after a restart. A different simulated TPM could not use the saved records.
-- **2026-12-15 · Operator key rotation** — After separate processes reopened two TPM keys, the lab switched to the replacement key. The old key could no longer approve a pending change.
 
 ---
 
