@@ -73,11 +73,29 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 ## Project status
 
-**Pre-alpha · December 2026** &nbsp;—&nbsp; HeadGate is under active development. There is no production release yet.
+**Pre-alpha · 15 December 2026** &nbsp;·&nbsp; **Production routing is disabled.**
 
-- **Verified in the lab** — A two-guest KVM test restored an earlier firewall revision, delivered it over mutual TLS and checked the resulting rules in the EdgeGate kernel. Separate failover tests carried established TCP and UDP connections across a takeover.
-- **In development** — HeadGate can validate, store and deliver BGP and OSPFv2 configurations. Live routing changes still need appliance-level testing with FRR, independent recovery and traffic verification.
-- **Next** — Coordinate firewall and routing deployments so that a partial failure can be recovered across both systems.
+In the lab, HeadGate can now recover a routing change when the appliance applied it but the confirmation never arrived. The controller checks what is running before recording success. If it cannot verify the result within three attempts, it keeps the evidence and blocks conflicting changes.
+
+| Area | What we’ve verified |
+| :--- | :--- |
+| **Management** | Operators can submit firewall and routing revisions from the web console and CLI, inspect audit history and select an earlier firewall revision. |
+| **Firewall & failover** | Two virtual appliances delivered and restored firewall rules. Separate failover tests kept established TCP and UDP connections alive during takeover. |
+| **Dynamic routing** | Real FRRouting processes exchanged IPv4 routes using eBGP and OSPFv2. Tests checked client traffic, rollback and isolation between customers with overlapping networks. |
+| **Recovery** | In a single virtual machine, the pilot replaced failed workers, recovered after a controller restart and resumed after a full guest reset. |
+
+**Latest lab results · 15 December 2026** &nbsp;·&nbsp; **63/63** checks across **9** routing scenarios passed. All **10** PostgreSQL integration suites passed, and the Go race detector completed across **33** tested packages.
+
+**Next up** — Give operators a way to review unresolved changes in the web console and CLI, with an audit trail for each decision. Then package the recovery services and test them across two independent appliances. Physical power loss remains untested.
+
+### Recent updates
+
+- **2026-12-15 · Progress reporting** — Added this rolling record of verified results, limitations and upcoming work.
+- **2026-12-15 · Test results** — Confirmed all nine routing scenarios passed on the same worker build.
+- **2026-12-15 · Architecture** — Documented what happens when a routing confirmation goes missing and how recovery stops safely.
+- **2026-12-15 · Process recovery** — Tested worker replacement, partial status updates and retry limits across restarts.
+- **2026-12-15 · Startup** — The pilot distinguishes a first boot from an interrupted change or a previously confirmed configuration.
+- **2026-12-15 · Confirmation** — HeadGate saves the intended change before asking the appliance to confirm it, so a restarted controller can check the outcome.
 
 ---
 
