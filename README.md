@@ -84,22 +84,22 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 | **Firewall & failover** | Two virtual appliances delivered and restored firewall rules. Separate failover tests kept established TCP and UDP connections alive during takeover. |
 | **Dynamic routing** | Real FRRouting processes exchanged IPv4 routes using eBGP and OSPFv2. Tests checked client traffic, rollback and isolation between customers with overlapping networks. |
 | **BGP validation** | FRRouting’s offline parser checked generated configuration before activation. Production BGP requires TCP-AO, which the test platform lacks. |
-| **Operator review** | The web console and CLI let administrators approve the exact firewall and routing revisions together. Approval alone leaves traffic unchanged. |
+| **Operator review** | The web console and CLI let administrators approve the exact firewall and routing revisions together. The history distinguishes an accepted signature from confirmation by both helpers. |
 | **Recovery** | Local traffic continued through a controller replacement. In a separate test, the surviving appliance restored forwarding under its own identity after a service interruption. |
 | **Credentials** | Appliances rejected replayed key deliveries. After certificate renewal, services rejected the old certificates even after a restart. |
 
-**Latest lab results · 15 December 2026** &nbsp;·&nbsp; The approval and failover run with a simulated TPM passed **31/31** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **11** PostgreSQL suites and **50** frontend tests passed. The Go race detector covered **40** tested packages.
+**Latest lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **34/34** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **11** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **40** tested packages.
 
-**Next up** — Show operators whether an approved deployment started, completed or needs recovery. Physical power-loss testing is deferred.
+**Next up** — Preserve deployment reports across connection failures and changes of ownership. Physical power-loss testing is deferred.
 
 ### Recent updates
 
+- **2026-12-15 · Deployment history** — Administrators can look up an approval in the web console or CLI and see whether the appliance reserved it, confirmed both revisions, rolled back or needs recovery.
 - **2026-12-15 · Stale approvals** — A browser test changed the firewall in a second tab. HeadGate rejected the earlier approval and required a fresh review of both revisions.
 - **2026-12-15 · Combined approval** — Administrators can review both revision IDs, content hashes and the enrolled signer in the web console or CLI. Approval expires after five minutes and covers one deployment.
 - **2026-12-15 · Restart recovery** — The simulator recovered a staged replacement key after a restart. A different simulated TPM could not use the saved records.
 - **2026-12-15 · Operator key rotation** — After separate processes reopened two TPM keys, the lab switched to the replacement key. The old key could no longer approve a pending change.
 - **2026-12-15 · Lab setup** — Corrected launch permissions that prevented the recovery test from booting in a fresh checkout. The repeated test passed all six boots.
-- **2026-12-15 · Recovery evidence** — The lab now checks firewall and routing state across six guest boots. The final boot also verifies that the interrupted repair and the successful retry have separate audit records.
 
 ---
 
