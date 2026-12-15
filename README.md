@@ -88,18 +88,18 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 | **Recovery** | Local traffic continued through a controller replacement. In a separate test, the surviving appliance restored forwarding under its own identity after a service interruption. |
 | **Credentials** | Appliances rejected replayed key deliveries. After certificate renewal, services rejected the old certificates even after a restart. |
 
-**Latest lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **45/45** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
+**Latest lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Plan how operators will reconcile a missing repair receipt and retain independent audit records. Physical power-loss testing is deferred.
+**Next up** — Assess where to store audit records if the host itself fails. Physical power-loss testing is deferred.
 
 ### Recent updates
 
+- **2026-12-15 · Audit retention** — The lab archived signed repair records outside the guest and the project checkout. A fresh reader verified the records after the signing key was retired.
 - **2026-12-15 · Independent audit** — A host outside the guest signed the repair request and the reported completion. Verification rejected altered records and a missing completion.
 - **2026-12-15 · Managed repair identities** — The lab checked the administrator’s session, customer permissions and registered repair key. It refused revoked keys and approvals tied to another account.
 - **2026-12-15 · Repair audit** — A separate signing key authorized one repair in the lab. The guest retained the signed decision and rejected a second use after remounting the audit disk.
 - **2026-12-15 · Durable backups** — The lab saved signed reports on a second disk before delivery. After remounting both disks, a fresh process restored the damaged report from that copy.
 - **2026-12-15 · Repeated failover** — A pending rollback report survived two PostgreSQL promotions with simulated fencing. The final owner recorded one outcome, and the rebuilt standby verified it.
-- **2026-12-15 · Queue recovery** — A damaged report held up delivery. The lab preserved the damaged file, restored the exact signed copy and delivered both reports in order.
 
 ---
 
