@@ -88,18 +88,18 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 | **Recovery** | Local traffic continued through a controller replacement. In a separate test, the surviving appliance restored forwarding under its own identity after a service interruption. |
 | **Credentials** | Appliances rejected replayed key deliveries. After certificate renewal, services rejected the old certificates even after a restart. |
 
-**Latest lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **39/39** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **11** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
+**Latest lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **42/42** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **11** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Test recovery when a worker stops after verifying both revisions but before saving its report. Physical power-loss testing is deferred.
+**Next up** — Test how operators can recover a blocked queue and preserve reports across repeated changes of ownership. Physical power-loss testing is deferred.
 
 ### Recent updates
 
+- **2026-12-15 · Crash recovery** — A supervisor stopped just before saving a rollback report and again before saving a confirmation. Fresh processes verified both outcomes and delivered the reports.
 - **2026-12-15 · Failover verification** — The successor rejected a mismatched takeover record. The rebuilt standby verified the same signed report that the original appliance accepted.
 - **2026-12-15 · Signed deployment reports** — The lab kept a report after its receipt was lost, then delivered the original recovery warning before the console repair record.
 - **2026-12-15 · Console recovery** — After a split confirmation, the lab restored the previous revisions. The history kept both the time recovery became necessary and the time the repair was reported.
 - **2026-12-15 · Deployment history** — Administrators can look up an approval in the web console or CLI and see whether the appliance reserved it, confirmed both revisions, rolled back or needs recovery.
 - **2026-12-15 · Stale approvals** — A browser test changed the firewall in a second tab. HeadGate rejected the earlier approval and required a fresh review of both revisions.
-- **2026-12-15 · Combined approval** — Administrators can review both revision IDs, content hashes and the enrolled signer in the web console or CLI. Approval expires after five minutes and covers one deployment.
 
 ---
 
