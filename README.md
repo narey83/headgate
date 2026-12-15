@@ -76,29 +76,30 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Pre-alpha · 15 December 2026** &nbsp;·&nbsp; **Production routing is disabled.**
 
-**Did the appliance apply the change?** If a confirmation goes missing, an administrator can acknowledge the exact job and request one fresh check after the recovery window or retry budget runs out. HeadGate records success only after the appliance reports matching state twice and a client probe succeeds between those observations.
+**What happens if only half a change succeeds?** In the lab, EdgeGate checks a new TCP connection through the proposed firewall rules and routes before confirming either change. If only one side confirms, the appliance restricts access to the recovery path and requires console intervention.
 
 | Area | What we’ve verified |
 | :--- | :--- |
 | **Management** | Operators can submit firewall and routing revisions from the web console and CLI, inspect audit history and select an earlier firewall revision. |
 | **Firewall & failover** | Two virtual appliances delivered and restored firewall rules. Separate failover tests kept established TCP and UDP connections alive during takeover. |
 | **Dynamic routing** | Real FRRouting processes exchanged IPv4 routes using eBGP and OSPFv2. Tests checked client traffic, rollback and isolation between customers with overlapping networks. |
+| **BGP validation** | FRRouting’s offline parser checked generated configuration before activation. Production BGP requires TCP-AO, which the test platform lacks. |
 | **Operator review** | The web console and CLI show the same audited decisions. Acknowledgement leaves routing unchanged. A stale assignment blocks verification. |
 | **Recovery** | Local traffic continued through a controller replacement. In a separate test, the surviving appliance restored forwarding under its own identity after a service interruption. |
 | **Credentials** | Appliances rejected replayed key deliveries. After certificate renewal, services rejected the old certificates even after a restart. |
 
-**Latest lab results · 15 December 2026** &nbsp;·&nbsp; **97/97** checks across **12** routing scenarios passed. All **10** service lifecycle checks, **11** PostgreSQL integration suites and **47** frontend tests passed. The Go race detector completed across **35** tested packages.
+**Latest lab results · 15 December 2026** &nbsp;·&nbsp; **109/109** checks across **13** routing scenarios passed. All **10** service lifecycle checks, **11** PostgreSQL integration suites and **47** frontend tests passed. The Go race detector completed across **35** tested packages.
 
-**Next up** — Validate routing configurations before activation and test recovery after physical power loss. The current takeover results come from virtual appliances.
+**Next up** — Authenticate operator confirmation over the new path and test recovery after physical power loss. The current results come from virtual appliances.
 
 ### Recent updates
 
+- **2026-12-15 · Combined changes** — A fresh TCP connection verified both firewall and routing changes in the lab. A broken return path restored the previous rules and routes.
 - **2026-12-15 · Verification record** — Matched the tested service and key delivery binaries to the builds used in appliance recovery tests.
 - **2026-12-15 · Appliance takeover** — Verified encrypted key delivery, certificate renewal and routing recovery under a new identity after a fenced failure.
 - **2026-12-15 · Service verification** — Confirmed that the packaged services passed six lifecycle checks using the same binaries as the two-appliance tests.
 - **2026-12-15 · Routing recovery** — Verified one-time evidence requests, supervised service restarts and recovery across separate virtual appliances.
 - **2026-12-15 · Delivery record** — Published the reviewed routing-acknowledgement milestone and its verified limits.
-- **2026-12-15 · Operator acknowledgement** — Bound audited acknowledgements to the exact unresolved routing job while preserving every deployment and retry record.
 
 ---
 
