@@ -90,16 +90,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Latest lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Check IPv6 traffic during authenticated peer restarts. Production routing stays disabled. Physical power-loss testing is deferred.
+**Next up** — Check whether established TCP connections survive IPv6 routing restarts. Production routing stays disabled. Physical power-loss testing is deferred.
 
 ### Recent updates
 
+- **2026-12-15 · IPv6 forwarding** — A client received 27 consecutive UDP replies across two routers during an authenticated BGP restart. Both networks reused the same client address and rejected traffic to the other network’s destination.
 - **2026-12-15 · IPv6 recovery** — After each timeout, the affected peer authenticated again and completed its update. The other network kept its route.
 - **2026-12-15 · Incomplete route updates** — Two authenticated peers kept sending keepalives without finishing their route updates. The lab removed each affected route after five seconds, even when the peer reannounced its prefix.
 - **2026-12-15 · Stale-route expiry** — A retry with the wrong key failed to extend the eight-second recovery window. The route expired and returned after the peer authenticated.
 - **2026-12-15 · Graceful restart** — An authenticated IPv6 peer recovered in under three seconds. The receiving kernel kept its route throughout the restart.
 - **2026-12-15 · Route removal** — With graceful restart off, stopping one IPv6 peer removed its route from the receiving kernel. The other session stayed up on its new key.
-- **2026-12-15 · IPv6 routing isolation** — Two lab networks reused the same IPv6 peer addresses and key IDs. Each rejected the other network’s secret and learned only its own route.
 
 ---
 
