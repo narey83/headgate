@@ -90,16 +90,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Latest lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Restart routing daemons with dynamically learned IPv6 routes in both directions. Production routing stays disabled. Physical power-loss testing is deferred.
+**Next up** — Test restart recovery while routes keep changing. Production routing stays disabled. Physical power-loss testing is deferred.
 
 ### Recent updates
 
+- **2026-12-15 · Restarting IPv6 routing** — In isolated tests, each BGP daemon restarted with only the replacement authentication key. Both networks relearned their forward and return routes, and the original TCP connections resumed.
 - **2026-12-15 · Independent return routes** — Withdrawing one return route paused traffic only in that network. The original TCP connection resumed when the route returned. Both BGP sessions stayed up.
 - **2026-12-15 · Bidirectional IPv6 routing** — Both isolated networks learned their forward and return routes over authenticated BGP. Each installed the same client prefix in its own routing table.
 - **2026-12-15 · Recovery after route loss** — When a route expired, the affected TCP connection paused for about two seconds and resumed without reconnecting. The other network kept exchanging data.
 - **2026-12-15 · Established TCP connections** — Both application connections stayed open during a short authenticated BGP restart. Neither client recorded a retransmission during that restart.
 - **2026-12-15 · Route expiry** — When an incomplete update timed out, the affected client received a network-unreachable error. The other network kept delivering packets, and both paths worked again after recovery.
-- **2026-12-15 · IPv6 forwarding** — A client received 27 consecutive UDP replies across two routers during an authenticated BGP restart. Both networks reused the same client address and rejected traffic to the other network’s destination.
 
 ---
 
