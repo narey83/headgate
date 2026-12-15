@@ -94,12 +94,12 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 ### Recent updates
 
+- **2026-12-15 · Failover verification** — The surviving appliance staged the same rules and routes once and rejected a late write from the former owner.
 - **2026-12-15 · Managed confirmation** — The lab refused a signed reply when the operator lost administrator access. It also blocked a second use of the same approval.
 - **2026-12-15 · Console recovery** — After a partial commit, the local console refused a wrong password and a mismatched deployment ID. The restored rules and routes survived another abrupt guest stop.
 - **2026-12-15 · Signed confirmation** — Both helpers checked a signed reply over the proposed path. An unrecognised signer triggered rollback.
 - **2026-12-15 · Recovery verification** — A fresh process rolled back both pending changes after the coordinator stopped. All 13 routing scenarios used the same verified worker build.
 - **2026-12-15 · Combined changes** — A fresh TCP connection verified both firewall and routing changes in the lab. A broken return path restored the previous rules and routes.
-- **2026-12-15 · Verification record** — Matched the tested service and key delivery binaries to the builds used in appliance recovery tests.
 
 ---
 
