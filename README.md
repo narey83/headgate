@@ -32,7 +32,7 @@ Imagine two customers sharing a pair of appliances. Northstar wants to change ou
 
 **Follow the teal arrows for traffic.** Each customer can own several virtual firewalls, called Edge Domains. Each has its own Linux network namespace, routing table, connection tracking and nftables rules. Customer packets never pass through HeadGate.
 
-If management goes offline, EdgeGate continues enforcing the last confirmed policy. If the active appliance fails, the standby can take over once the old active member has been isolated. This step, called *fencing*, prevents both appliances from taking control at once.
+The HA cluster has exactly two members, active and standby. It needs no third voting host. If management goes offline, EdgeGate continues enforcing the last confirmed policy. If the active appliance fails, the standby can take over once the old active member has been isolated. This step, called *fencing*, prevents both appliances from taking control at once.
 
 ## A firewall change in practice
 
@@ -90,16 +90,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Latest lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Assess where to store audit records if the host itself fails. Physical power-loss testing is deferred.
+**Next up** — Assess what operators can recover when replication stops before the peer saves a complete record. Physical power-loss testing is deferred.
 
 ### Recent updates
 
+- **2026-12-15 · Two-host audit recovery** — The publishing VM stopped before its peer could reply. The peer restarted from disk and a clean replacement recovered both original signed receipts.
 - **2026-12-15 · Lost receipts** — The restarted sender waited for both signed receipts. A fresh process retrieved them from the archive and delivery resumed without repeating the repair.
 - **2026-12-15 · Audit retention** — The lab archived signed repair records outside the guest and the project checkout. A fresh reader verified the records after the signing key was retired.
 - **2026-12-15 · Independent audit** — A host outside the guest signed the repair request and the reported completion. Verification rejected altered records and a missing completion.
 - **2026-12-15 · Managed repair identities** — The lab checked the administrator’s session, customer permissions and registered repair key. It refused revoked keys and approvals tied to another account.
 - **2026-12-15 · Repair audit** — A separate signing key authorized one repair in the lab. The guest retained the signed decision and rejected a second use after remounting the audit disk.
-- **2026-12-15 · Durable backups** — The lab saved signed reports on a second disk before delivery. After remounting both disks, a fresh process restored the damaged report from that copy.
 
 ---
 
