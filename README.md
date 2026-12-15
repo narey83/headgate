@@ -94,12 +94,12 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 ### Recent updates
 
+- **2026-12-15 · Active and passive BGP** — A clean build of the modified FRR daemon accepted an authenticated session and initiated another with BIRD. Both tests passed a live key change.
 - **2026-12-15 · Independent peer keys** — Each guest now contributes fresh private material and derives matching TCP-AO keys after boot. The shared boot image contains no peer keys.
 - **2026-12-15 · Native TCP-AO experiment** — A modified FRR daemon received a BGP announcement and withdrawal across a key change. The test covered one passive IPv4 peer. The shipping build is unchanged.
 - **2026-12-15 · Candidate failover** — All eight established TCP connections survived a fenced takeover on the candidate kernel. The standby also served four new connections.
 - **2026-12-15 · Firewall regression** — On the TCP-AO candidate kernel, all four IPv4 and IPv6 policy checks agreed. Address translation and replication of translated connections also passed.
 - **2026-12-15 · TCP-AO interoperability** — Two isolated guests established BGP with TCP-AO on a candidate kernel. BIRD learned a test prefix and saw it withdrawn after a live key change.
-- **2026-12-15 · Recovery evidence** — The signature saved before the interruption matched the one recovered on both disks. The checker rejected logs missing any of the three interruption checks.
 
 ---
 
