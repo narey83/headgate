@@ -88,18 +88,18 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 | **Recovery** | Local traffic continued through a controller replacement. In a separate test, the surviving appliance restored forwarding under its own identity after a service interruption. |
 | **Credentials** | Appliances rejected replayed key deliveries. After certificate renewal, services rejected the old certificates even after a restart. |
 
-**Latest lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **43/43** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
+**Latest lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **44/44** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Test how to protect backup copies and record who authorized each repair. Physical power-loss testing is deferred.
+**Next up** — Define who can authorize repairs in production and how to protect the audit history. Physical power-loss testing is deferred.
 
 ### Recent updates
 
+- **2026-12-15 · Durable backups** — The lab saved signed reports on a second disk before delivery. After remounting both disks, a fresh process restored the damaged report from that copy.
 - **2026-12-15 · Repeated failover** — A pending rollback report survived two PostgreSQL promotions with simulated fencing. The final owner recorded one outcome, and the rebuilt standby verified it.
 - **2026-12-15 · Queue recovery** — A damaged report held up delivery. The lab preserved the damaged file, restored the exact signed copy and delivered both reports in order.
 - **2026-12-15 · Continuous delivery** — The sender reconnected after the receiver restarted. The lab verified that both workers stopped cleanly after delivering the remaining reports.
 - **2026-12-15 · Crash recovery** — A supervisor stopped just before saving a rollback report and again before saving a confirmation. Fresh processes verified both outcomes and delivered the reports.
 - **2026-12-15 · Failover verification** — The successor rejected a mismatched takeover record. The rebuilt standby verified the same signed report that the original appliance accepted.
-- **2026-12-15 · Signed deployment reports** — The lab kept a report after its receipt was lost, then delivered the original recovery warning before the console repair record.
 
 ---
 
