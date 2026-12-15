@@ -76,7 +76,7 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Pre-alpha · 15 December 2026** &nbsp;·&nbsp; **Production routing is disabled.**
 
-**What happens if only half a change succeeds?** In the lab, EdgeGate checks a new TCP connection through the proposed firewall rules and routes before confirming either change. If only one side confirms, the appliance restricts access to the recovery path and requires console intervention.
+**What happens if only half a change succeeds?** In the lab, the firewall and routing helpers each check a signed reply over the proposed path. If only one helper commits, EdgeGate restricts access to recovery. An operator can sign in at the local console and restore the previous rules and routes together.
 
 | Area | What we’ve verified |
 | :--- | :--- |
@@ -88,18 +88,18 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 | **Recovery** | Local traffic continued through a controller replacement. In a separate test, the surviving appliance restored forwarding under its own identity after a service interruption. |
 | **Credentials** | Appliances rejected replayed key deliveries. After certificate renewal, services rejected the old certificates even after a restart. |
 
-**Latest lab results · 15 December 2026** &nbsp;·&nbsp; **109/109** checks across **13** routing scenarios passed. All **10** service lifecycle checks, **11** PostgreSQL integration suites and **47** frontend tests passed. The Go race detector completed across **35** tested packages.
+**Latest lab results · 15 December 2026** &nbsp;·&nbsp; **123/123** checks across **14** routing scenarios passed. All **10** service lifecycle checks, **11** PostgreSQL integration suites and **47** frontend tests passed. The Go race detector completed across **37** tested packages.
 
-**Next up** — Authenticate operator confirmation over the new path and test recovery after physical power loss. The current results come from virtual appliances.
+**Next up** — Connect the lab signer to managed operator identities and test physical power loss. Four abrupt stops of a virtual appliance tested guest recovery while the host stayed powered.
 
 ### Recent updates
 
+- **2026-12-15 · Signed confirmation** — Both helpers checked a signed reply over the proposed path. An unrecognised signer triggered rollback.
 - **2026-12-15 · Recovery verification** — A fresh process rolled back both pending changes after the coordinator stopped. All 13 routing scenarios used the same verified worker build.
 - **2026-12-15 · Combined changes** — A fresh TCP connection verified both firewall and routing changes in the lab. A broken return path restored the previous rules and routes.
 - **2026-12-15 · Verification record** — Matched the tested service and key delivery binaries to the builds used in appliance recovery tests.
 - **2026-12-15 · Appliance takeover** — Verified encrypted key delivery, certificate renewal and routing recovery under a new identity after a fenced failure.
 - **2026-12-15 · Service verification** — Confirmed that the packaged services passed six lifecycle checks using the same binaries as the two-appliance tests.
-- **2026-12-15 · Routing recovery** — Verified one-time evidence requests, supervised service restarts and recovery across separate virtual appliances.
 
 ---
 
