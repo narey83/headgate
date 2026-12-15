@@ -94,12 +94,12 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 ### Recent updates
 
+- **2026-12-15 · Recovery evidence** — The signature saved before the interruption matched the one recovered on both disks. The checker rejected logs missing any of the three interruption checks.
 - **2026-12-15 · Interrupted replication** — The standby kept the signed intent after a disconnect and refused to report a completed repair. Retrying with the original records restored the full history.
 - **2026-12-15 · Receipt verification** — An independent check read both disks and matched the recovered receipts to the originals. It rejected a missing completion record on either disk.
 - **2026-12-15 · Two-host audit recovery** — The publishing VM stopped before its peer could reply. The peer restarted from disk and a clean replacement recovered both original signed receipts.
 - **2026-12-15 · Lost receipts** — The restarted sender waited for both signed receipts. A fresh process retrieved them from the archive and delivery resumed without repeating the repair.
 - **2026-12-15 · Audit retention** — The lab archived signed repair records outside the guest and the project checkout. A fresh reader verified the records after the signing key was retired.
-- **2026-12-15 · Independent audit** — A host outside the guest signed the repair request and the reported completion. Verification rejected altered records and a missing completion.
 
 ---
 
