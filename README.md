@@ -90,16 +90,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Latest lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Test missed routing updates while the routing manager still responds. Production routing stays disabled. Physical power-loss testing is deferred.
+**Next up** — Assess appliance kernel and routing software release requirements. Production routing stays disabled. Physical power-loss testing is deferred.
 
 ### Recent updates
 
+- **2026-12-15 · Silent routing failures** — In isolated IPv6 tests, the guard caught missing and stale routes even while the routing manager answered health checks. Both networks recovered on their original TCP connections.
 - **2026-12-15 · Recovery after a stall** — Both original TCP connections resumed after each lab outage. The guard cleared stale return routes in 4.12 to 4.40 seconds across four trials.
 - **2026-12-15 · Unresponsive routing manager** — In the lab, a routing process stayed alive but stopped answering requests. The guard stopped it and removed both learned IPv6 return routes within five seconds.
 - **2026-12-15 · Traffic after recovery** — Both original TCP connections resumed after each outage. Removing both return routes temporarily paused traffic even in the network whose peer still advertised its route.
 - **2026-12-15 · Extended routing outages** — In isolated tests, a guard removed both learned IPv6 return routes within five seconds of a routing manager crash or suspension. Unrelated static routes stayed in place.
 - **2026-12-15 · Rebuilding missing routes** — After both IPv6 return routes were deliberately removed in the lab, the routing manager rebuilt them in 1.03 seconds from relaunch. Both TCP connections resumed without reconnecting.
-- **2026-12-15 · Shared routing manager restart** — After restart, the stale IPv6 route was gone from one network and the other network passed its forwarding checks. Both authenticated BGP sessions stayed up.
 
 ---
 
