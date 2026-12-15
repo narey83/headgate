@@ -94,12 +94,12 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 ### Recent updates
 
+- **2026-12-15 · Restart recovery** — The simulator recovered a staged replacement key after a restart. A different simulated TPM could not use the saved records.
 - **2026-12-15 · Operator key rotation** — After separate processes reopened two TPM keys, the lab switched to the replacement key. The old key could no longer approve a pending change.
 - **2026-12-15 · Lab setup** — Corrected launch permissions that prevented the recovery test from booting in a fresh checkout. The repeated test passed all six boots.
 - **2026-12-15 · Recovery evidence** — The lab now checks firewall and routing state across six guest boots. The final boot also verifies that the interrupted repair and the successful retry have separate audit records.
 - **2026-12-15 · Interrupted repair** — After an abrupt guest stop during console repair, forwarding stayed off until a fresh login and successful recovery. The audit record survived another stop.
 - **2026-12-15 · Hardware signing** — A temporary key in the development machine’s TPM signed the lab confirmation. Both helpers verified the reply.
-- **2026-12-15 · Failover verification** — The surviving appliance staged the same rules and routes once and rejected a late write from the former owner.
 
 ---
 
