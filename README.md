@@ -94,12 +94,12 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 ### Recent updates
 
+- **2026-12-15 · Traffic after recovery** — Both original TCP connections resumed after each outage. Removing both return routes temporarily paused traffic even in the network whose peer still advertised its route.
 - **2026-12-15 · Extended routing outages** — In isolated tests, a guard removed both learned IPv6 return routes within five seconds of a routing manager crash or suspension. Unrelated static routes stayed in place.
 - **2026-12-15 · Rebuilding missing routes** — After both IPv6 return routes were deliberately removed in the lab, the routing manager rebuilt them in 1.03 seconds from relaunch. Both TCP connections resumed without reconnecting.
 - **2026-12-15 · Shared routing manager restart** — After restart, the stale IPv6 route was gone from one network and the other network passed its forwarding checks. Both authenticated BGP sessions stayed up.
 - **2026-12-15 · Recovery timing** — Both networks refreshed their routes within 240 ms of the signal to resume BGP in two lab runs. When the completion marker was withheld, the receiver disabled the incomplete session at its five-second deadline.
 - **2026-12-15 · IPv6 changes during restart** — Two isolated networks completed authenticated route refreshes while a separate IPv6 prefix in each network was repeatedly announced and withdrawn.
-- **2026-12-15 · Graceful restart and expiry** — One IPv6 route stayed installed through a 2.34-second restart. In the other network, a wrong key failed to extend the stale route’s lifetime. The forward and return routes expired after about eight seconds.
 
 ---
 
