@@ -90,16 +90,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Latest lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Check how long stale routes can survive a peer failure. Production routing stays disabled. Physical power-loss testing is deferred.
+**Next up** — Test a peer that reconnects but never finishes its route update. Production routing stays disabled. Physical power-loss testing is deferred.
 
 ### Recent updates
 
+- **2026-12-15 · Graceful restart** — An authenticated IPv6 peer recovered in under three seconds. The receiving kernel kept its route throughout the restart.
 - **2026-12-15 · Route removal** — With graceful restart off, stopping one IPv6 peer removed its route from the receiving kernel. The other session stayed up on its new key.
 - **2026-12-15 · IPv6 routing isolation** — Two lab networks reused the same IPv6 peer addresses and key IDs. Each rejected the other network’s secret and learned only its own route.
 - **2026-12-15 · Peer recovery** — After one guest restarted from an older disk, both peers kept their identities and skipped the interrupted key generation. Both old secrets were rejected.
 - **2026-12-15 · TCP-AO key retirement** — After rollover the lab daemon removed the old key from the session and listener. A new connection using that key failed while the original session carried a route withdrawal.
 - **2026-12-15 · Active and passive BGP** — A clean build of the modified FRR daemon accepted an authenticated session and initiated another with BIRD. Both tests passed a live key change.
-- **2026-12-15 · Independent peer keys** — Each guest now contributes fresh private material and derives matching TCP-AO keys after boot. The shared boot image contains no peer keys.
 
 ---
 
