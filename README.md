@@ -94,12 +94,12 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 ### Recent updates
 
+- **2026-12-15 · Repeated failover** — A pending rollback report survived two PostgreSQL promotions with simulated fencing. The final owner recorded one outcome, and the rebuilt standby verified it.
 - **2026-12-15 · Queue recovery** — A damaged report held up delivery. The lab preserved the damaged file, restored the exact signed copy and delivered both reports in order.
 - **2026-12-15 · Continuous delivery** — The sender reconnected after the receiver restarted. The lab verified that both workers stopped cleanly after delivering the remaining reports.
 - **2026-12-15 · Crash recovery** — A supervisor stopped just before saving a rollback report and again before saving a confirmation. Fresh processes verified both outcomes and delivered the reports.
 - **2026-12-15 · Failover verification** — The successor rejected a mismatched takeover record. The rebuilt standby verified the same signed report that the original appliance accepted.
 - **2026-12-15 · Signed deployment reports** — The lab kept a report after its receipt was lost, then delivered the original recovery warning before the console repair record.
-- **2026-12-15 · Console recovery** — After a split confirmation, the lab restored the previous revisions. The history kept both the time recovery became necessary and the time the repair was reported.
 
 ---
 
