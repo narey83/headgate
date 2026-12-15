@@ -90,16 +90,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Latest lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Test authenticated peer interoperability on the Debian candidate. Production routing stays disabled. Physical power-loss testing is deferred.
+**Next up** — Assess a maintainable FRR integration and offline configuration validation. Production routing stays disabled. Physical power-loss testing is deferred.
 
 ### Recent updates
 
+- **2026-12-15 · Authenticated Debian peers** — BIRD accepted a route and its withdrawal across a live TCP-AO key change. Unsigned attempts, wrong secrets and unknown key IDs failed.
 - **2026-12-15 · Routing recovery on Debian** — The lab restored both firewall and routing revisions after a failed final check. Three boots verified recovery with temporarily unavailable keys. Production routing remains disabled.
 - **2026-12-15 · Debian appliance trial** — A disposable guest passed all four firewall cases and both NAT checks. Eight established TCP flows survived fenced failover and the survivor served four new flows.
 - **2026-12-15 · Routing software review** — A source review of FRR 10.7.1 found no native BGP TCP-AO implementation. The release still requires a supported routing daemon and a qualified appliance kernel.
 - **2026-12-15 · Kernel release checks** — Two Debian 13 kernels lacked TCP-AO. A Debian backport passed IPv4 and IPv6 socket checks for authentication, key selection and retirement in isolated guests.
 - **2026-12-15 · Route consistency checks** — Across eight lab trials, containment took 3.13 to 3.39 seconds. The guard temporarily removed both return routes because the networks shared one routing manager.
-- **2026-12-15 · Silent routing failures** — In isolated IPv6 tests, the guard caught missing and stale routes even while the routing manager answered health checks. Both networks recovered on their original TCP connections.
 
 ---
 
