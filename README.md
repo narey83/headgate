@@ -94,12 +94,12 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 ### Recent updates
 
+- **2026-12-16 · FRR recovery checks** — The new configuration check passed through six peer identity checkpoints. Two IPv6 networks restored their routes while established TCP connections stayed open.
 - **2026-12-16 · Native TCP-AO configuration** — A dedicated FRR lab build now checks the configured peer before opening a session. Offline tests rejected 14 invalid or unsafe inputs without peer keys.
 - **2026-12-15 · Debian routing recovery** — The patched lab daemon passed identity recovery in both connection directions. Two isolated IPv6 networks restored their routes while keeping established TCP connections.
 - **2026-12-15 · Authenticated Debian peers** — BIRD accepted a route and its withdrawal across a live TCP-AO key change. Unsigned attempts, wrong secrets and unknown key IDs failed.
 - **2026-12-15 · Routing recovery on Debian** — The lab restored both firewall and routing revisions after a failed final check. Three boots verified recovery with temporarily unavailable keys. Production routing remains disabled.
 - **2026-12-15 · Debian appliance trial** — A disposable guest passed all four firewall cases and both NAT checks. Eight established TCP flows survived fenced failover and the survivor served four new flows.
-- **2026-12-15 · Routing software review** — A source review of FRR 10.7.1 found no native BGP TCP-AO implementation. The release still requires a supported routing daemon and a qualified appliance kernel.
 
 ---
 
