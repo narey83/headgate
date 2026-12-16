@@ -90,16 +90,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Latest lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Verify the installed appliance disk and boot inputs against a signed manifest. Production routing stays disabled. Physical power-loss testing is deferred.
+**Next up** — Test automatic fallback between signed installed appliance disks. Production routing stays disabled. Physical power-loss testing is deferred.
 
 ### Recent updates
 
+- **2026-12-16 · Signed installed appliance** — The lab appliance booted twice from verified disk and boot files. Each of eight single-byte changes blocked launch.
 - **2026-12-16 · Installed service recovery** — Both firewall and platform helpers recovered automatically after forced exits. The test appliance also handled repeated failures and started both services again on its next boot.
 - **2026-12-16 · Authenticated appliance health checks** — A read-only helper now checks the management address during trial boots. Removing that address while the helper stayed running returned the test appliance to its previous image.
 - **2026-12-16 · Service health before promotion** — A signed trial image passed two rounds of live checks. Five separate service and network failures each returned the lab appliance to its previous image.
 - **2026-12-16 · Disposable A/B trials** — A timed-out trial returned to the previous image automatically. A successful candidate stayed selected across boots, and a corrupted candidate triggered fallback.
 - **2026-12-16 · Signed boot artifacts** — Both disposable images booted from verified copies. Swapped signatures and modified image files blocked startup.
-- **2026-12-16 · Independent build verification** — An offline virtual machine rebuilt the routing guest with pinned dependencies. A second computer checked the kernel and modules and reproduced the manifest digest.
 
 ---
 
