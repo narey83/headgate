@@ -90,16 +90,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Latest lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Test a running Zebra process that stops responding on the patched FRR 10.7.1 build. Production routing stays disabled. Physical power-loss testing is deferred.
+**Next up** — Test silent route installation failures on the patched FRR 10.7.1 build. Production routing stays disabled. Physical power-loss testing is deferred.
 
 ### Recent updates
 
+- **2026-12-16 · Unresponsive Zebra** — When the routing daemon stopped answering, the lab guard detected the stall within a second and removed both learned IPv6 return routes within five seconds. TCP connections resumed without reconnecting.
 - **2026-12-16 · Extended Zebra outages** — A lab guard removed both learned IPv6 return routes within five seconds of Zebra exiting or being suspended. Established TCP connections resumed after recovery.
 - **2026-12-16 · Shared Zebra recovery** — A lab fix restored both IPv6 return routes within 1.03 seconds of restarting Zebra, without new BGP updates. All four TCP connections survived across two runs.
 - **2026-12-16 · BGP restart under route churn** — Across two lab runs, all four IPv6 route refreshes completed within 440 ms of the resume signal while routes kept changing. Established TCP connections survived.
 - **2026-12-16 · BGP restart recovery** — Both IPv6 domains relearned routes in both directions after cold restarts. A short graceful restart preserved forwarding, and a longer outage cleared stale routes in about eight seconds.
 - **2026-12-16 · Bidirectional IPv6 routing** — Two isolated domains learned routes in both directions through shared Zebra on the patched FRR 10.7.1 build. Withdrawing either return route left the other domain forwarding.
-- **2026-12-16 · IPv6 forwarding** — Four TCP connections survived BGP restarts across two lab runs. When a route expired, replies paused for about 2.35 seconds on that path while the other kept carrying traffic.
 
 ---
 
