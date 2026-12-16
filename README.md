@@ -90,16 +90,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Latest lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Test independent IPv4 and IPv6 upstream outages. Production routing stays disabled. Physical power-loss testing is deferred.
+**Next up** — Test intermittent probe failures and recovery. Production routing stays disabled. Physical power-loss testing is deferred.
 
 ### Recent updates
 
+- **2026-12-16 · Independent WAN failover** — When one address family lost upstream connectivity, only that family switched to the backup. IPv4 and IPv6 each recovered automatically across signed upgrades and rollback.
 - **2026-12-16 · Upstream outages** — With both links up and the gateway reachable, new IPv4 and IPv6 flows switched to the backup and returned after recovery. The same checks passed across upgrade and automatic rollback.
 - **2026-12-16 · Automatic WAN failover** — New TCP and UDP flows switched to the backup when the primary link went down and returned when it recovered. IPv4 and IPv6 passed after upgrade and automatic rollback.
 - **2026-12-16 · Two active WAN links** — IPv4 and IPv6 swapped paths while both links stayed up. New TCP and UDP flows used the selected link’s source address after upgrade and automatic rollback.
 - **2026-12-16 · Automatic source address selection** — New TCP and UDP flows used the replacement WAN addresses on IPv4 and IPv6 without a rule change. The same checks passed after upgrade and automatic rollback.
 - **2026-12-16 · UDP address translation through rollback** — Both IPv4 and IPv6 clients received replies through the updated UDP mappings after automatic rollback and another reboot.
-- **2026-12-16 · Address translation through rollback** — Updated source addresses and destination ports survived automatic rollback for IPv4 and IPv6 TCP traffic. The compiler now separates IPv6 addresses from translated ports.
 
 ---
 
