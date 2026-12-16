@@ -90,16 +90,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Latest lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Evaluate automatic retry after the restart limit expires. Production routing stays disabled. Physical power-loss testing is deferred.
+**Next up** — Test detection of a stalled WAN monitor. Production routing stays disabled. Physical power-loss testing is deferred.
 
 ### Recent updates
 
+- **2026-12-16 · Automatic WAN retry** — After the restart limit expired, the monitor recovered automatically across signed upgrades and rollback. The appliance allowed one delayed retry per boot and kept the test service blocked until connectivity returned.
 - **2026-12-16 · WAN monitor recovery** — After the restart limit expired, the monitor stayed idle until a normal start succeeded without a reset. Traffic stayed blocked until connectivity returned across signed upgrades and rollback.
 - **2026-12-16 · WAN monitor restart limits** — A second failure stopped automatic restarts. Traffic stayed blocked through a controlled reset and resumed when upstream connectivity returned. The same checks passed across signed upgrade and rollback.
 - **2026-12-16 · WAN monitor restart** — With both upstream paths down, the test service stayed blocked while the WAN monitor restarted automatically. IPv4 and IPv6 traffic resumed after connectivity returned across signed upgrades and rollback.
 - **2026-12-16 · Offline startup** — With both upstream paths unavailable at startup, new IPv4 and IPv6 connections to the test service stayed blocked. Traffic resumed on the backup and returned to the primary across signed upgrades and rollback.
 - **2026-12-16 · Both WAN paths down** — With both upstream paths unavailable, the appliance blocked new IPv4 and IPv6 traffic to the test service. Traffic resumed on the backup and returned to the primary across signed upgrades and rollback.
-- **2026-12-16 · WAN stability** — One or two missed probes kept traffic on the primary WAN. Brief replies during an outage kept traffic on the backup. Sustained loss and recovery switched IPv4 and IPv6 once each way across signed upgrades and rollback.
 
 ---
 
