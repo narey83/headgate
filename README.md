@@ -90,16 +90,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Latest lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Review the remaining release requirements for authenticated BGP on the appliance. Production routing stays disabled. Physical power-loss testing is deferred.
+**Next up** — Test a lab port of the TCP-AO changes to FRR 10.7.1 and verify offline configuration checks. Production routing stays disabled. Physical power-loss testing is deferred.
 
 ### Recent updates
 
+- **2026-12-16 · BGP release review** — The candidate kernel passed IPv4 and IPv6 TCP-AO checks. Two source conflicts prevent applying the development patch directly to FRR 10.7.1.
 - **2026-12-16 · Interrupted audit replication** — Both lab VMs stopped halfway through storing six signed decisions. After restart, the archive kept the partial batch private and verified all six on retry.
 - **2026-12-16 · Routing audit recovery after host loss** — A replacement VM recovered all six signed decisions from its peer after the source VM stopped before receiving acknowledgment. Both disks matched the original inventory.
 - **2026-12-16 · Routing audit recovery** — After both lab databases were removed, all six signed decisions still verified against the original enrollment fingerprints. The tests used simulated operator approvals.
 - **2026-12-16 · Managed routing approvals** — The lab now checks the current login, customer role and device permission before signing. Revocation blocked a waiting approval in three database tests.
 - **2026-12-16 · Operator approval recovery** — Both peer roles passed enrollment, restart and interrupted recovery with simulated approvals. Each guest returned the approved plan over mutual TLS after checking its live connection.
-- **2026-12-16 · Authenticated routing delivery** — The lab now delivers a routing revision over mutual TLS and checks a separate operator signature before startup. Tests rejected replay and a signature made with the management certificate.
 
 ---
 
