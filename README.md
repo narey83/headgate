@@ -83,23 +83,23 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 | **Management** | Operators can submit firewall and routing revisions from the web console and CLI, inspect audit history and select an earlier firewall revision. |
 | **Firewall & failover** | Two virtual appliances delivered and restored firewall rules. Separate failover tests kept established TCP and UDP connections alive during takeover. |
 | **Dynamic routing** | Real FRRouting processes exchanged IPv4 routes using eBGP and OSPFv2. Tests checked client traffic, rollback and isolation between customers with overlapping networks. |
-| **BGP validation** | FRRouting’s offline parser checked generated configuration before activation. Production BGP requires TCP-AO, which the test platform lacks. |
+| **BGP validation** | A patched FRRouting lab build checked configuration offline and used TCP-AO on a candidate kernel. Production BGP remains disabled. |
 | **Operator review** | The web console and CLI let administrators approve the exact firewall and routing revisions together. The history distinguishes an accepted signature from confirmation by both helpers. |
 | **Recovery** | Local traffic continued through a controller replacement. In a separate test, the surviving appliance restored forwarding under its own identity after a service interruption. |
 | **Credentials** | Appliances rejected replayed key deliveries. After certificate renewal, services rejected the old certificates even after a restart. |
 
 **Latest lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Connect lab TCP-AO approvals to managed operator identities and durable audit records. Production routing stays disabled. Physical power-loss testing is deferred.
+**Next up** — Test recovery of signed routing decisions when the management host fails. Production routing stays disabled. Physical power-loss testing is deferred.
 
 ### Recent updates
 
+- **2026-12-16 · Managed routing approvals** — The lab now checks the current login, customer role and device permission before signing. Revocation blocked a waiting approval in three database tests.
 - **2026-12-16 · Operator approval recovery** — Both peer roles passed enrollment, restart and interrupted recovery with simulated approvals. Each guest returned the approved plan over mutual TLS after checking its live connection.
 - **2026-12-16 · Authenticated routing delivery** — The lab now delivers a routing revision over mutual TLS and checks a separate operator signature before startup. Tests rejected replay and a signature made with the management certificate.
 - **2026-12-16 · Live routing verification** — In six recovery tests, the lab matched the running FRR peer and its authenticated connection to the expected routing revision and a fresh key generation.
 - **2026-12-16 · Routing revision checks** — A second configuration passed the FRR grammar check but changed a timer. The lab launcher rejected it before starting the daemon.
 - **2026-12-16 · FRR recovery checks** — The new configuration check passed through six peer identity checkpoints. Two IPv6 networks restored their routes while established TCP connections stayed open.
-- **2026-12-16 · Native TCP-AO configuration** — A dedicated FRR lab build now checks the configured peer before opening a session. Offline tests rejected 14 invalid or unsafe inputs without peer keys.
 
 ---
 
