@@ -94,12 +94,12 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 ### Recent updates
 
+- **2026-12-16 · Routing audit recovery** — After both lab databases were removed, all six signed decisions still verified against the original enrollment fingerprints. The tests used simulated operator approvals.
 - **2026-12-16 · Managed routing approvals** — The lab now checks the current login, customer role and device permission before signing. Revocation blocked a waiting approval in three database tests.
 - **2026-12-16 · Operator approval recovery** — Both peer roles passed enrollment, restart and interrupted recovery with simulated approvals. Each guest returned the approved plan over mutual TLS after checking its live connection.
 - **2026-12-16 · Authenticated routing delivery** — The lab now delivers a routing revision over mutual TLS and checks a separate operator signature before startup. Tests rejected replay and a signature made with the management certificate.
 - **2026-12-16 · Live routing verification** — In six recovery tests, the lab matched the running FRR peer and its authenticated connection to the expected routing revision and a fresh key generation.
 - **2026-12-16 · Routing revision checks** — A second configuration passed the FRR grammar check but changed a timer. The lab launcher rejected it before starting the daemon.
-- **2026-12-16 · FRR recovery checks** — The new configuration check passed through six peer identity checkpoints. Two IPv6 networks restored their routes while established TCP connections stayed open.
 
 ---
 
