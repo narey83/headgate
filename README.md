@@ -90,16 +90,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Latest lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Test cold and graceful BGP restarts with dynamically learned IPv6 routes in both directions. Production routing stays disabled. Physical power-loss testing is deferred.
+**Next up** — Test bounded BGP restart recovery while IPv6 routes change on the patched FRR 10.7.1 build. Production routing stays disabled. Physical power-loss testing is deferred.
 
 ### Recent updates
 
+- **2026-12-16 · BGP restart recovery** — Both IPv6 domains relearned routes in both directions after cold restarts. A short graceful restart preserved forwarding, and a longer outage cleared stale routes in about eight seconds.
 - **2026-12-16 · Bidirectional IPv6 routing** — Two isolated domains learned routes in both directions through shared Zebra on the patched FRR 10.7.1 build. Withdrawing either return route left the other domain forwarding.
 - **2026-12-16 · IPv6 forwarding** — Four TCP connections survived BGP restarts across two lab runs. When a route expired, replies paused for about 2.35 seconds on that path while the other kept carrying traffic.
 - **2026-12-16 · IPv6 graceful restart** — One routing domain recovered in 2.71 seconds without losing its route. The other expired its stale route in 7.87 seconds despite a retry with the wrong key.
 - **2026-12-16 · IPv6 route isolation** — Two routing domains reused the same peer addresses and rejected each other’s keys. Withdrawing either route left the other session established.
 - **2026-12-16 · TCP-AO restart recovery** — Both IPv4 peer roles recovered when one disk reverted to an earlier checkpoint. All six signed lab approvals matched the observed plans.
-- **2026-12-16 · FRR 10.7.1 lab port** — A patched build passed offline configuration checks and authenticated IPv4 sessions in both connection directions. The lab rejected substituted configurations in both roles.
 
 ---
 
