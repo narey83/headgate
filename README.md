@@ -90,16 +90,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Latest lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Test automatic source address selection across upgrades and rollback. Production routing stays disabled. Physical power-loss testing is deferred.
+**Next up** — Test source address selection with multiple WAN interfaces. Production routing stays disabled. Physical power-loss testing is deferred.
 
 ### Recent updates
 
+- **2026-12-16 · Automatic source address selection** — New TCP and UDP flows used the replacement WAN addresses on IPv4 and IPv6 without a rule change. The same checks passed after upgrade and automatic rollback.
 - **2026-12-16 · UDP address translation through rollback** — Both IPv4 and IPv6 clients received replies through the updated UDP mappings after automatic rollback and another reboot.
 - **2026-12-16 · Address translation through rollback** — Updated source addresses and destination ports survived automatic rollback for IPv4 and IPv6 TCP traffic. The compiler now separates IPv6 addresses from translated ports.
 - **2026-12-16 · TCP and UDP on shared ports** — The firewall allowed TCP and blocked UDP on one port, with the reverse on another. Updated rules survived automatic rollback for IPv4 and IPv6.
 - **2026-12-16 · UDP traffic through upgrades and rollback** — IPv4 and IPv6 datagrams reached the permitted port on both software versions. After automatic rollback, the firewall kept the updated rules and dropped traffic to the previously open port.
 - **2026-12-16 · IPv4 and IPv6 traffic through rollback** — Real TCP connections followed the updated policy after automatic rollback. Both address families reached the newly permitted port and the firewall dropped traffic to the old port.
-- **2026-12-16 · Managed firewall policy survives rollback** — The lab appliance retained a firewall change across automatic rollback and another boot. Editing firewall policy kept management settings intact.
 
 ---
 
