@@ -90,16 +90,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Latest lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Test IPv6 graceful restart and stale route expiry on the patched FRR 10.7.1 build. Production routing stays disabled. Physical power-loss testing is deferred.
+**Next up** — Check IPv6 forwarding and established TCP connections during restarts on the patched FRR 10.7.1 build. Production routing stays disabled. Physical power-loss testing is deferred.
 
 ### Recent updates
 
+- **2026-12-16 · IPv6 graceful restart** — One routing domain recovered in 2.71 seconds without losing its route. The other expired its stale route in 7.87 seconds despite a retry with the wrong key.
 - **2026-12-16 · IPv6 route isolation** — Two routing domains reused the same peer addresses and rejected each other’s keys. Withdrawing either route left the other session established.
 - **2026-12-16 · TCP-AO restart recovery** — Both IPv4 peer roles recovered when one disk reverted to an earlier checkpoint. All six signed lab approvals matched the observed plans.
 - **2026-12-16 · FRR 10.7.1 lab port** — A patched build passed offline configuration checks and authenticated IPv4 sessions in both connection directions. The lab rejected substituted configurations in both roles.
 - **2026-12-16 · BGP release review** — The candidate kernel passed IPv4 and IPv6 TCP-AO checks. Two source conflicts prevent applying the development patch directly to FRR 10.7.1.
 - **2026-12-16 · Interrupted audit replication** — Both lab VMs stopped halfway through storing six signed decisions. After restart, the archive kept the partial batch private and verified all six on retry.
-- **2026-12-16 · Routing audit recovery after host loss** — A replacement VM recovered all six signed decisions from its peer after the source VM stopped before receiving acknowledgment. Both disks matched the original inventory.
 
 ---
 
