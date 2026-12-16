@@ -90,16 +90,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Latest lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Check appliance service health before promoting a trial image. Production routing stays disabled. Physical power-loss testing is deferred.
+**Next up** — Replace the lab platform observer with a read-only platform helper health check. Production routing stays disabled. Physical power-loss testing is deferred.
 
 ### Recent updates
 
+- **2026-12-16 · Service health before promotion** — A signed trial image passed two rounds of live checks. Five separate service and network failures each returned the lab appliance to its previous image.
 - **2026-12-16 · Disposable A/B trials** — A timed-out trial returned to the previous image automatically. A successful candidate stayed selected across boots, and a corrupted candidate triggered fallback.
 - **2026-12-16 · Signed boot artifacts** — Both disposable images booted from verified copies. Swapped signatures and modified image files blocked startup.
 - **2026-12-16 · Independent build verification** — An offline virtual machine rebuilt the routing guest with pinned dependencies. A second computer checked the kernel and modules and reproduced the manifest digest.
 - **2026-12-16 · Disposable appliance manifest** — Two local builds produced the same routing guest manifest. A modified library blocked boot, and the previous verification image passed a separate firewall check.
 - **2026-12-16 · Authenticated routing release review** — One lab build passed IPv4 peering and IPv6 restart tests. Production routing stays disabled pending a maintained software stack and a verified appliance update and rollback path.
-- **2026-12-16 · Silent routing failures** — Lab tests caught missing IPv6 routes and stale routes that still carried traffic after withdrawal. Both routing domains paused during cleanup, then existing TCP connections resumed.
 
 ---
 
