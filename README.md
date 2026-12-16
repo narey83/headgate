@@ -90,16 +90,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Latest lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Define the package and build manifest for a disposable routing appliance. Production routing stays disabled. Physical power-loss testing is deferred.
+**Next up** — Reproduce the disposable routing guest on an independent builder. Production routing stays disabled. Physical power-loss testing is deferred.
 
 ### Recent updates
 
+- **2026-12-16 · Disposable appliance manifest** — Two local builds produced the same routing guest manifest. A modified library blocked boot, and the previous verification image passed a separate firewall check.
 - **2026-12-16 · Authenticated routing release review** — One lab build passed IPv4 peering and IPv6 restart tests. Production routing stays disabled pending a maintained software stack and a verified appliance update and rollback path.
 - **2026-12-16 · Silent routing failures** — Lab tests caught missing IPv6 routes and stale routes that still carried traffic after withdrawal. Both routing domains paused during cleanup, then existing TCP connections resumed.
 - **2026-12-16 · Unresponsive Zebra** — When the routing daemon stopped answering, the lab guard detected the stall within a second and removed both learned IPv6 return routes within five seconds. TCP connections resumed without reconnecting.
 - **2026-12-16 · Extended Zebra outages** — A lab guard removed both learned IPv6 return routes within five seconds of Zebra exiting or being suspended. Established TCP connections resumed after recovery.
 - **2026-12-16 · Shared Zebra recovery** — A lab fix restored both IPv6 return routes within 1.03 seconds of restarting Zebra, without new BGP updates. All four TCP connections survived across two runs.
-- **2026-12-16 · BGP restart under route churn** — Across two lab runs, all four IPv6 route refreshes completed within 440 ms of the resume signal while routes kept changing. Established TCP connections survived.
 
 ---
 
