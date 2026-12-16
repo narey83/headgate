@@ -94,16 +94,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Package the services for each role and test first access on disposable disks. Connect OSPF deployment to managed operator approval. Physical power-loss testing is deferred.
+**Next up** — Package the services for each role and test first access on disposable disks. Add an operator review screen for OSPF changes. Physical power-loss testing is deferred.
 
 ### Recent updates
 
+- **2026-12-16 · OSPF approval and restart** — A managed test account approved exact routing revisions. Across three virtual appliance boots, both routers restored confirmed routes. One router also rolled back a pending change and rejected reused approvals.
 - **2026-12-16 · OSPF rollback** — Two virtual routers confirmed authenticated OSPF routes and carried client traffic. An unconfirmed change interrupted traffic. The watchdog restored the previous revision and connectivity after the deployment helper exited.
 - **2026-12-16 · OSPF deployment** — A transaction test with a simulated driver applied and confirmed an authenticated OSPF revision without BGP. Appliance integration remains open.
 - **2026-12-16 · Confirmed installation** — The lab installer checks the whole disk, asks you to type its serial number and waits for a separate confirmation. The installed system verifies its role at startup. These minimal images have no controller or firewall services yet.
 - **2026-12-16 · Read-only installer** — HeadGate, EdgeGate and Home / Lab are selectable from the same bootable ISO. The lab build stops at storage review before installing any software.
 - **2026-12-16 · Installer design** — An offline walkthrough previews a single ISO with HeadGate, EdgeGate and a combined Home / Lab option. It includes disk safeguards and simulated PPPoE setup. The bootable installer and live PPPoE are planned.
-- **2026-12-16 · Repeated WAN monitor stalls** — The appliance recovered from two stalls on each signed upgrade and rollback test boot. After the second stall, it blocked test traffic and waited at least two minutes before one automatic retry restored backup forwarding.
 
 ---
 
