@@ -90,16 +90,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Latest lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Validate permitted and blocked UDP traffic across upgrades and rollback. Production routing stays disabled. Physical power-loss testing is deferred.
+**Next up** — Check independent TCP and UDP rules on shared ports. Production routing stays disabled. Physical power-loss testing is deferred.
 
 ### Recent updates
 
+- **2026-12-16 · UDP traffic through upgrades and rollback** — IPv4 and IPv6 datagrams reached the permitted port on both software versions. After automatic rollback, the firewall kept the updated rules and dropped traffic to the previously open port.
 - **2026-12-16 · IPv4 and IPv6 traffic through rollback** — Real TCP connections followed the updated policy after automatic rollback. Both address families reached the newly permitted port and the firewall dropped traffic to the old port.
 - **2026-12-16 · Managed firewall policy survives rollback** — The lab appliance retained a firewall change across automatic rollback and another boot. Editing firewall policy kept management settings intact.
 - **2026-12-16 · Management settings survive rollback** — The test appliance kept its management link and address through a signed upgrade. When the newer version timed out, the previous version recovered the latest approved settings.
 - **2026-12-16 · Signed software upgrades** — The lab appliance upgraded to a version that detects loss of the management link. A timed-out trial and later disk damage each triggered automatic rollback. Both versions used preconfigured test settings.
 - **2026-12-16 · Automatic appliance fallback** — A timed-out trial and a damaged installation each triggered a verified return to the previous signed disk. Both test disks used the same software version.
-- **2026-12-16 · Signed installed appliance** — The lab appliance booted twice from verified disk and boot files. Each of eight single-byte changes blocked launch.
 
 ---
 
