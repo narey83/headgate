@@ -90,16 +90,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Latest lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Assess a maintainable FRR integration and offline configuration validation. Production routing stays disabled. Physical power-loss testing is deferred.
+**Next up** — Bind the lab validator to exact managed routing revisions and verify runtime state. Production routing stays disabled. Physical power-loss testing is deferred.
 
 ### Recent updates
 
+- **2026-12-16 · Native TCP-AO configuration** — A dedicated FRR lab build now checks the configured peer before opening a session. Offline tests rejected 14 invalid or unsafe inputs without peer keys.
 - **2026-12-15 · Debian routing recovery** — The patched lab daemon passed identity recovery in both connection directions. Two isolated IPv6 networks restored their routes while keeping established TCP connections.
 - **2026-12-15 · Authenticated Debian peers** — BIRD accepted a route and its withdrawal across a live TCP-AO key change. Unsigned attempts, wrong secrets and unknown key IDs failed.
 - **2026-12-15 · Routing recovery on Debian** — The lab restored both firewall and routing revisions after a failed final check. Three boots verified recovery with temporarily unavailable keys. Production routing remains disabled.
 - **2026-12-15 · Debian appliance trial** — A disposable guest passed all four firewall cases and both NAT checks. Eight established TCP flows survived fenced failover and the survivor served four new flows.
 - **2026-12-15 · Routing software review** — A source review of FRR 10.7.1 found no native BGP TCP-AO implementation. The release still requires a supported routing daemon and a qualified appliance kernel.
-- **2026-12-15 · Kernel release checks** — Two Debian 13 kernels lacked TCP-AO. A Debian backport passed IPv4 and IPv6 socket checks for authentication, key selection and retirement in isolated guests.
 
 ---
 
