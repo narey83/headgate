@@ -90,16 +90,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Latest lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Test whether operator settings survive upgrades and rollback. Production routing stays disabled. Physical power-loss testing is deferred.
+**Next up** — Test managed firewall policy persistence across software upgrades. Production routing stays disabled. Physical power-loss testing is deferred.
 
 ### Recent updates
 
+- **2026-12-16 · Management settings survive rollback** — The test appliance kept its management link and address through a signed upgrade. When the newer version timed out, the previous version recovered the latest approved settings.
 - **2026-12-16 · Signed software upgrades** — The lab appliance upgraded to a version that detects loss of the management link. A timed-out trial and later disk damage each triggered automatic rollback. Both versions used preconfigured test settings.
 - **2026-12-16 · Automatic appliance fallback** — A timed-out trial and a damaged installation each triggered a verified return to the previous signed disk. Both test disks used the same software version.
 - **2026-12-16 · Signed installed appliance** — The lab appliance booted twice from verified disk and boot files. Each of eight single-byte changes blocked launch.
 - **2026-12-16 · Installed service recovery** — Both firewall and platform helpers recovered automatically after forced exits. The test appliance also handled repeated failures and started both services again on its next boot.
 - **2026-12-16 · Authenticated appliance health checks** — A read-only helper now checks the management address during trial boots. Removing that address while the helper stayed running returned the test appliance to its previous image.
-- **2026-12-16 · Service health before promotion** — A signed trial image passed two rounds of live checks. Five separate service and network failures each returned the lab appliance to its previous image.
 
 ---
 
