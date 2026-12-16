@@ -90,16 +90,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Latest lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Bind the lab validator to exact managed routing revisions and verify runtime state. Production routing stays disabled. Physical power-loss testing is deferred.
+**Next up** — Test authenticated delivery and approval of the TCP-AO routing profile in the lab. Production routing stays disabled. Physical power-loss testing is deferred.
 
 ### Recent updates
 
+- **2026-12-16 · Routing revision checks** — A second configuration passed the FRR grammar check but changed a timer. The lab launcher rejected it before starting the daemon.
 - **2026-12-16 · FRR recovery checks** — The new configuration check passed through six peer identity checkpoints. Two IPv6 networks restored their routes while established TCP connections stayed open.
 - **2026-12-16 · Native TCP-AO configuration** — A dedicated FRR lab build now checks the configured peer before opening a session. Offline tests rejected 14 invalid or unsafe inputs without peer keys.
 - **2026-12-15 · Debian routing recovery** — The patched lab daemon passed identity recovery in both connection directions. Two isolated IPv6 networks restored their routes while keeping established TCP connections.
 - **2026-12-15 · Authenticated Debian peers** — BIRD accepted a route and its withdrawal across a live TCP-AO key change. Unsigned attempts, wrong secrets and unknown key IDs failed.
 - **2026-12-15 · Routing recovery on Debian** — The lab restored both firewall and routing revisions after a failed final check. Three boots verified recovery with temporarily unavailable keys. Production routing remains disabled.
-- **2026-12-15 · Debian appliance trial** — A disposable guest passed all four firewall cases and both NAT checks. Eight established TCP flows survived fenced failover and the survivor served four new flows.
 
 ---
 
