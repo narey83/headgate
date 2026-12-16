@@ -88,20 +88,20 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 | **Recovery** | Local traffic continued through a controller replacement. In a separate test, the surviving appliance restored forwarding under its own identity after a service interruption. |
 | **Credentials** | Appliances rejected replayed key deliveries. After certificate renewal, services rejected the old certificates even after a restart. |
 
-**WAN lab results · 16 December 2026** — Eight signed appliance boots passed 224 translated exchanges and 96 expected timeouts across 16 monitor stalls.
+**WAN lab results · 16 December 2026** — Nine signed appliance boots passed 324 translated exchanges and 144 expected timeouts across 27 monitor stalls. Ordinary recovery still worked after the single delayed retry was spent.
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Check what happens if the WAN monitor stalls again after its delayed retry. Production routing stays disabled. Physical power-loss testing is deferred.
+**Next up** — Test the graphical and serial installer screens in a VM before enabling disk writes. Production routing stays disabled. Physical power-loss testing is deferred.
 
 ### Recent updates
 
+- **2026-12-16 · Installer design** — An offline walkthrough previews a single ISO with HeadGate, EdgeGate and a combined Home / Lab option. It includes disk safeguards and simulated PPPoE setup. The bootable installer and live PPPoE are planned.
 - **2026-12-16 · Repeated WAN monitor stalls** — The appliance recovered from two stalls on each signed upgrade and rollback test boot. After the second stall, it blocked test traffic and waited at least two minutes before one automatic retry restored backup forwarding.
 - **2026-12-16 · Backup WAN recovery** — IPv4 and IPv6 traffic used the backup link while the monitor was stalled. The appliance blocked test traffic during restart and restored backup forwarding before the primary returned. This passed across signed upgrades and rollback.
 - **2026-12-16 · WAN watchdog** — In signed upgrade and rollback tests, the appliance detected a stalled IPv4 monitor even while IPv6 checks continued. It blocked the test service during restart and restored traffic through the backup link, then the primary.
 - **2026-12-16 · Automatic WAN retry** — After the restart limit expired, the monitor recovered automatically across signed upgrades and rollback. The appliance allowed one delayed retry per boot and kept the test service blocked until connectivity returned.
 - **2026-12-16 · WAN monitor recovery** — After the restart limit expired, the monitor stayed idle until a normal start succeeded without a reset. Traffic stayed blocked until connectivity returned across signed upgrades and rollback.
-- **2026-12-16 · WAN monitor restart limits** — A second failure stopped automatic restarts. Traffic stayed blocked through a controlled reset and resumed when upstream connectivity returned. The same checks passed across signed upgrade and rollback.
 
 ---
 
