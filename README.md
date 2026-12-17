@@ -94,16 +94,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Validate provider discovery and authentication against an isolated PPPoE peer. Physical power-loss tests remain deferred.
+**Next up** — Test tagged PPPoE service and VLAN isolation. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-17 · PPPoE connectivity** — Signed lab appliances exchanged IPv4 packets with an isolated provider at 1452, 1492 and 1500 bytes. Operators can test a saved connection by device name and distinguish a rejected login from a missing reply.
 - **2026-12-17 · WAN setup** — Administrators can save DHCP, static IPv4 and PPPoE settings by device name. In isolated tests the settings survived reboot and rollback. The editor keeps management separate and leaves the Internet connection inactive.
 - **2026-12-17 · Lost replacement key** — If an approved key disappears before EdgeGate receives its certificate, an administrator can revoke it and approve a fresh key for the same named device. The original manager and reporting history stay in place.
 - **2026-12-17 · Interrupted replacement** — EdgeGate keeps its new key through a restart. Before approval, the operator verifies the same fingerprint with a fresh code. After approval, EdgeGate can retrieve the certificate and rebuild its reporting files without another approval.
 - **2026-12-17 · Device key recovery** — Administrators can revoke a key and approve its replacement by device name. The operator verifies a fresh fingerprint and code at the trusted console. EdgeGate keeps its original manager and reporting history.
 - **2026-12-17 · EdgeGate certificate renewal** — After interrupted setup, Harbour kept its name and key and received a fresh pairing code. In both Home / Lab and separate virtual appliances, EdgeGate recovered a missed certificate delivery and renewed once without a second claim.
-- **2026-12-17 · EdgeGate ownership** — An administrator claimed a named device on separate VMs and in Home / Lab, where the dashboard and reporting service shared one VM. Both recovered after reboot. Revoking the device stopped reporting and left the dashboard available.
 
 ---
 
