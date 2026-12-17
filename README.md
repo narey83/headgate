@@ -88,22 +88,22 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 | **Recovery** | Local traffic continued through a controller replacement. In a separate test, the surviving appliance restored forwarding under its own identity after a service interruption. |
 | **Credentials** | Appliances rejected replayed key deliveries. After certificate renewal, services rejected the old certificates even after a restart. |
 
-**Installer lab results · 17 December 2026** — All three roles installed and booted from temporary disks through both graphical and serial setup. Some virtual machines stalled before setup, so the checks took separate runs.
+**Installer lab results · 17 December 2026** — All three roles installed and booted from temporary disks through both graphical and serial setup. Earlier firmware stalls did not recur in the latest test groups.
 
 **WAN lab results · 16 December 2026** — Nine signed appliance boots passed 324 translated exchanges and 144 expected timeouts across 27 monitor stalls. Ordinary recovery still worked after the single delayed retry was spent.
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Connect first access to the platform database and dashboard. Investigate intermittent firmware stalls. Physical power-loss tests remain deferred.
+**Next up** — Test EdgeGate ownership enrollment and run management and reporting together in Home / Lab. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-17 · Dashboard access** — HeadGate and Home / Lab now store platform accounts in PostgreSQL. After reboot, administrators could resume their dashboard sessions. Signing out revoked access, and readers could view the dashboard without being able to manage users.
 - **2026-12-17 · First administrator** — On HeadGate and Home / Lab, a console code let an operator create a named appliance account in the browser. After reboot, the same account could sign in and the used code was refused.
 - **2026-12-17 · Installed OSPF reporting** — EdgeGate and Home / Lab kept two reports through a service restart and a reboot. Both delivered the reports in order when the test manager recovered. A further boot sent no duplicates.
 - **2026-12-17 · OSPF report recovery** — Two virtual routers saved reports while management was unreachable. After restart and reconnection, the dashboard received both confirmations and a later rollback in order. Client traffic recovered while management was still offline.
 - **2026-12-17 · OSPF dashboard** — Operators can approve changes by router name and follow each trial. In a virtual appliance test, a route withdrawal interrupted traffic. The watchdog restored connectivity, and the dashboard showed which router rolled back and which stayed confirmed.
 - **2026-12-17 · OSPF web approval** — Operators can select customers and routers by name. In a virtual appliance test, signing out or losing administrator access blocked delivery. Fresh approvals let both routers apply the reviewed changes and carry client traffic.
-- **2026-12-16 · OSPF approval and restart** — A managed test account approved exact routing revisions. Across three virtual appliance boots, both routers restored confirmed routes. One router also rolled back a pending change and rejected reused approvals.
 
 ---
 
