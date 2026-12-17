@@ -94,16 +94,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Package the services for each role and test first access on disposable disks. Report OSPF application and confirmation back to the operator. Physical power-loss testing is deferred.
+**Next up** — Package the services for each role and test first access on disposable disks. Retain and retry OSPF reports across management outages. Physical power-loss testing is deferred.
 
 ### Recent updates
 
+- **2026-12-17 · OSPF dashboard** — Operators can approve changes by router name and follow each trial. In a virtual appliance test, a route withdrawal interrupted traffic. The watchdog restored connectivity, and the dashboard showed which router rolled back and which stayed confirmed.
 - **2026-12-17 · OSPF web approval** — Operators can select customers and routers by name. In a virtual appliance test, signing out or losing administrator access blocked delivery. Fresh approvals let both routers apply the reviewed changes and carry client traffic.
 - **2026-12-16 · OSPF approval and restart** — A managed test account approved exact routing revisions. Across three virtual appliance boots, both routers restored confirmed routes. One router also rolled back a pending change and rejected reused approvals.
 - **2026-12-16 · OSPF rollback** — Two virtual routers confirmed authenticated OSPF routes and carried client traffic. An unconfirmed change interrupted traffic. The watchdog restored the previous revision and connectivity after the deployment helper exited.
 - **2026-12-16 · OSPF deployment** — A transaction test with a simulated driver applied and confirmed an authenticated OSPF revision without BGP. Appliance integration remains open.
 - **2026-12-16 · Confirmed installation** — The lab installer checks the whole disk, asks you to type its serial number and waits for a separate confirmation. The installed system verifies its role at startup. These minimal images have no controller or firewall services yet.
-- **2026-12-16 · Read-only installer** — HeadGate, EdgeGate and Home / Lab are selectable from the same bootable ISO. The lab build stops at storage review before installing any software.
 
 ---
 
