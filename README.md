@@ -94,16 +94,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Extend persistent PPPoE to manage delegated IPv6 prefixes. Physical power-loss tests remain deferred.
+**Next up** — Advertise delegated prefixes to LAN clients from the persistent PPPoE service. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-17 · Persistent IPv6 delegation** — A signed appliance renewed its IPv6 range, switched provider servers and recovered after expiry without a new PPPoE login. On reboot it obtained a fresh range before management opened.
 - **2026-12-17 · Persistent PPPoE** — Signed lab appliances automatically connected to an isolated provider at boot and reconnected after the provider ended the session or stopped replying. Administrators can start, restart or stop the connection by device name. A saved stop survived reboot.
 - **2026-12-17 · Delayed IPv6 recovery** — A computer that missed the scheduled router announcements reconnected five seconds after its peer reached the provider on a new prefix. It retired its old route and reached the provider without another PPPoE login.
 - **2026-12-17 · IPv6 reconnection** — When one computer was disconnected during a provider prefix change, the other reached the provider from its new address. On reconnecting, the first computer retired its old route and reached the provider without a new PPPoE login.
 - **2026-12-17 · Two IPv6 clients** — Two virtual computers joined a signed appliance at different times and learned their own IPv6 addresses. When only one could reach the provider, the appliance reported incomplete confirmation and released the lease.
 - **2026-12-17 · IPv6 router discovery** — A computer that joined late found the signed lab appliance and reached the test provider. When the network dropped an announcement or a withdrawal, the appliance repeated it and the computer switched to the new prefix.
-- **2026-12-17 · IPv6 LAN renumbering** — A separate virtual computer learned its IPv6 address and default route from a signed appliance. When the provider changed the prefix, the computer selected a new address and reached the test provider again.
 
 ---
 
