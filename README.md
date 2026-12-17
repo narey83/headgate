@@ -94,16 +94,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Test IPv6 prefix changes with a separate LAN client. Physical power-loss tests remain deferred.
+**Next up** — Test router discovery when a client joins late or misses an advertisement. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-17 · IPv6 LAN renumbering** — A separate virtual computer learned its IPv6 address and default route from a signed appliance. When the provider changed the prefix, the computer selected a new address and reached the test provider again.
 - **2026-12-17 · IPv6 lease recovery** — A signed lab appliance renewed its IPv6 prefix, accepted a replacement from a second simulated DHCPv6 server and recovered from expiry. Traffic resumed from the replacement range without reconnecting PPPoE.
 - **2026-12-17 · IPv6 over PPPoE** — Signed lab appliances requested IPv6 prefixes from three provider profiles, exchanged traffic using the delegated addresses and released the leases. The dual-stack test repeated after reboot.
 - **2026-12-17 · PPPoE VLAN isolation** — Signed appliances reached three provider profiles on separate VLANs. Tagged connections ignored offers and replies arriving untagged or on the wrong VLAN.
 - **2026-12-17 · PPPoE connectivity** — Signed lab appliances exchanged IPv4 packets with an isolated provider at 1452, 1492 and 1500 bytes. Operators can test a saved connection by device name and distinguish a rejected login from a missing reply.
 - **2026-12-17 · WAN setup** — Administrators can save DHCP, static IPv4 and PPPoE settings by device name. In isolated tests the settings survived reboot and rollback. The editor keeps management separate and leaves the Internet connection inactive.
-- **2026-12-17 · Lost replacement key** — If an approved key disappears before EdgeGate receives its certificate, an administrator can revoke it and approve a fresh key for the same named device. The original manager and reporting history stay in place.
 
 ---
 
