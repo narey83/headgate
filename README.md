@@ -94,16 +94,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Investigate intermittent firmware stalls and test first access and enrollment on disposable disks. Physical power-loss testing is deferred.
+**Next up** — Connect first access to the platform database and dashboard. Investigate intermittent firmware stalls. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-17 · First administrator** — On HeadGate and Home / Lab, a console code let an operator create a named appliance account in the browser. After reboot, the same account could sign in and the used code was refused.
 - **2026-12-17 · Installed OSPF reporting** — EdgeGate and Home / Lab kept two reports through a service restart and a reboot. Both delivered the reports in order when the test manager recovered. A further boot sent no duplicates.
 - **2026-12-17 · OSPF report recovery** — Two virtual routers saved reports while management was unreachable. After restart and reconnection, the dashboard received both confirmations and a later rollback in order. Client traffic recovered while management was still offline.
 - **2026-12-17 · OSPF dashboard** — Operators can approve changes by router name and follow each trial. In a virtual appliance test, a route withdrawal interrupted traffic. The watchdog restored connectivity, and the dashboard showed which router rolled back and which stayed confirmed.
 - **2026-12-17 · OSPF web approval** — Operators can select customers and routers by name. In a virtual appliance test, signing out or losing administrator access blocked delivery. Fresh approvals let both routers apply the reviewed changes and carry client traffic.
 - **2026-12-16 · OSPF approval and restart** — A managed test account approved exact routing revisions. Across three virtual appliance boots, both routers restored confirmed routes. One router also rolled back a pending change and rejected reused approvals.
-- **2026-12-16 · OSPF rollback** — Two virtual routers confirmed authenticated OSPF routes and carried client traffic. An unconfirmed change interrupted traffic. The watchdog restored the previous revision and connectivity after the deployment helper exited.
 
 ---
 
