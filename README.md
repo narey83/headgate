@@ -94,16 +94,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Check how the dashboard reports WAN connectivity and delegated IPv6 ranges. Physical power-loss tests remain deferred.
+**Next up** — Check how the WAN dashboard handles loss and recovery of management contact. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-17 · WAN dashboard** — Administrators can now see each appliance and Edge Domain by name, check the PPPoE session and follow changes to the provider’s IPv6 range and the subnet advertised on the LAN.
 - **2026-12-17 · Linux and OpenBSD reconnection** — Both guests lost their links while the provider changed the IPv6 prefix twice. They returned on the latest subnet without a new PPPoE login or manual network settings.
 - **2026-12-17 · Shared IPv6 network** — Linux and OpenBSD guests shared one signed appliance. Both switched subnets when the provider changed its allocation and regained connectivity after missing the same router announcement.
 - **2026-12-17 · OpenBSD client** — An OpenBSD guest discovered the signed appliance, switched IPv6 subnets when the provider changed its allocation and recovered after missing the first announcement of a replacement.
 - **2026-12-17 · Lost router replies** — Two computers reconnected after their network changed twice. Even when both router replies and the first scheduled announcement were lost, the next announcement restored connectivity without another PPPoE login.
 - **2026-12-17 · Simultaneous IPv6 recovery** — Two computers went offline together while their provider changed the network prefix twice. Both reconnected on the latest subnet and reached the test provider without another PPPoE login.
-- **2026-12-17 · Returning IPv6 clients** — A disconnected computer missed the withdrawal of its old network and two announcements of the replacement. When it returned, it learned the new address and reached the test provider without a new PPPoE login.
 
 ---
 
