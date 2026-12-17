@@ -94,16 +94,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Check IPv6 recovery with a different client operating system. Physical power-loss tests remain deferred.
+**Next up** — Check mixed-client IPv6 recovery on a shared LAN. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-17 · OpenBSD client** — An OpenBSD guest discovered the signed appliance, switched IPv6 subnets when the provider changed its allocation and recovered after missing the first announcement of a replacement.
 - **2026-12-17 · Lost router replies** — Two computers reconnected after their network changed twice. Even when both router replies and the first scheduled announcement were lost, the next announcement restored connectivity without another PPPoE login.
 - **2026-12-17 · Simultaneous IPv6 recovery** — Two computers went offline together while their provider changed the network prefix twice. Both reconnected on the latest subnet and reached the test provider without another PPPoE login.
 - **2026-12-17 · Returning IPv6 clients** — A disconnected computer missed the withdrawal of its old network and two announcements of the replacement. When it returned, it learned the new address and reached the test provider without a new PPPoE login.
 - **2026-12-17 · Automatic LAN renumbering** — Two virtual computers learned new IPv6 addresses and reached the isolated provider after a prefix change and lease expiry. The signed appliance resumed advertising after a restart without waiting for an administrator to log in.
 - **2026-12-17 · Persistent IPv6 delegation** — A signed appliance renewed its IPv6 range, switched provider servers and recovered after expiry without a new PPPoE login. On reboot it obtained a fresh range before management opened.
-- **2026-12-17 · Persistent PPPoE** — Signed lab appliances automatically connected to an isolated provider at boot and reconnected after the provider ended the session or stopped replying. Administrators can start, restart or stop the connection by device name. A saved stop survived reboot.
 
 ---
 
