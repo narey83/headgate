@@ -88,22 +88,22 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 | **Recovery** | Local traffic continued through a controller replacement. In a separate test, the surviving appliance restored forwarding under its own identity after a service interruption. |
 | **Credentials** | Appliances rejected replayed key deliveries. After certificate renewal, services rejected the old certificates even after a restart. |
 
-**Installer lab results · 16 December 2026** — All three roles booted from temporary disks after installation through both the graphical and serial consoles. The installer refused undersized disks and detected data added after review.
+**Installer lab results · 17 December 2026** — All three roles installed and booted from temporary disks through both graphical and serial setup. Some virtual machines stalled before setup, so the checks took separate runs.
 
 **WAN lab results · 16 December 2026** — Nine signed appliance boots passed 324 translated exchanges and 144 expected timeouts across 27 monitor stalls. Ordinary recovery still worked after the single delayed retry was spent.
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Package the services for each role and test first access on disposable disks. Physical power-loss testing is deferred.
+**Next up** — Investigate intermittent firmware stalls and test first access and enrollment on disposable disks. Physical power-loss testing is deferred.
 
 ### Recent updates
 
+- **2026-12-17 · Installed OSPF reporting** — EdgeGate and Home / Lab kept two reports through a service restart and a reboot. Both delivered the reports in order when the test manager recovered. A further boot sent no duplicates.
 - **2026-12-17 · OSPF report recovery** — Two virtual routers saved reports while management was unreachable. After restart and reconnection, the dashboard received both confirmations and a later rollback in order. Client traffic recovered while management was still offline.
 - **2026-12-17 · OSPF dashboard** — Operators can approve changes by router name and follow each trial. In a virtual appliance test, a route withdrawal interrupted traffic. The watchdog restored connectivity, and the dashboard showed which router rolled back and which stayed confirmed.
 - **2026-12-17 · OSPF web approval** — Operators can select customers and routers by name. In a virtual appliance test, signing out or losing administrator access blocked delivery. Fresh approvals let both routers apply the reviewed changes and carry client traffic.
 - **2026-12-16 · OSPF approval and restart** — A managed test account approved exact routing revisions. Across three virtual appliance boots, both routers restored confirmed routes. One router also rolled back a pending change and rejected reused approvals.
 - **2026-12-16 · OSPF rollback** — Two virtual routers confirmed authenticated OSPF routes and carried client traffic. An unconfirmed change interrupted traffic. The watchdog restored the previous revision and connectivity after the deployment helper exited.
-- **2026-12-16 · OSPF deployment** — A transaction test with a simulated driver applied and confirmed an authenticated OSPF revision without BGP. Appliance integration remains open.
 
 ---
 
