@@ -98,12 +98,12 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 ### Recent updates
 
+- **2026-12-18 · Lab Storage** — Appliance builds now stop when old test disks need cleanup. A lock prevents two guarded runs from creating disks at the same time.
 - **2026-12-18 · Standby Startup** — Checking software while the operator confirmed the ports helped TCP traffic resume in 6.7 to 7.2 seconds across four lab takeovers. The previous schedule took up to 13.8 seconds. All eight conversations survived.
 - **2026-12-18 · Storage Verification** — Three disk checks took under a second in each lab takeover, down from nearly five seconds. The supervisor checked every byte on both disks. All eight conversations resumed.
 - **2026-12-18 · Faster Failover** — Checking both disks in parallel and starting services earlier helped TCP traffic resume in about 14 seconds instead of 28. IPv4 and IPv6 UDP replies returned in about 11 seconds. All eight connections survived both lab takeovers.
 - **2026-12-18 · Running Standby** — A second appliance started with forwarding disabled and took over only after the first had stopped. In two lab failovers, UDP recovered about four seconds sooner than with a cold start. TCP still took about 27 seconds.
 - **2026-12-18 · Failover Measurements** — During two lab failovers, all eight connections survived. TCP replies resumed after about 28 seconds and every message arrived. UDP replies resumed after 21 to 23 seconds, with 1,680 of 2,959 requests lost across both measurement windows.
-- **2026-12-18 · Connection Continuity** — Eight TCP and UDP conversations resumed after two lab failovers without reconnecting. IPv4 and IPv6 clients kept their translated addresses and ports. Traffic paused during each restart.
 
 ---
 
