@@ -94,16 +94,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Let operators select and verify a named management port from the graphical or serial console. Physical power-loss tests remain deferred.
+**Next up** — Configure management addressing and test reachability from the local console. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-18 · Management ports** — Choose and verify a named port on screen or over serial. Home / Lab can share management with the LAN on a two-port machine or use a dedicated third port.
 - **2026-12-18 · Installation review** — We verified that an operator can cancel management setup, reboot the same temporary disk and create the first administrator. Home / Lab still requires a separate step to claim the local firewall.
 - **2026-12-18 · Live IPv6 changes** — While one site was out of management contact, the other received a new IPv6 range. Its dashboard and both LAN clients switched to the new network without another PPPoE login.
 - **2026-12-17 · Independent site reporting** — Two EdgeGate sites shared one dashboard. When either site lost management contact, the other kept reporting its PPPoE session and IPv6 ranges. Each disconnected site recovered automatically.
 - **2026-12-17 · Management outages** — The dashboard clears stale WAN details when contact is lost. It automatically shows the current IPv6 range when contact returns, even if the provider changed the range during the outage.
 - **2026-12-17 · WAN dashboard** — Administrators can now see each appliance and Edge Domain by name, check the PPPoE session and follow changes to the provider’s IPv6 range and the subnet advertised on the LAN.
-- **2026-12-17 · Linux and OpenBSD reconnection** — Both guests lost their links while the provider changed the IPv6 prefix twice. They returned on the latest subnet without a new PPPoE login or manual network settings.
 
 ---
 
