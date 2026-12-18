@@ -94,16 +94,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Reduce the delay between standby release and forwarding, then measure TCP retransmission delays. Independent physical storage remains unverified. Physical power-loss tests remain deferred.
+**Next up** — Investigate two slower takeovers and qualify VRRP and CARP address ownership. Independent physical storage remains unverified. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-18 · TCP Recovery** — Median TCP recovery fell from 13.81 to 6.95 seconds across eight loaded lab takeovers. Two still took nearly 14 seconds. All 5,836 TCP writes received replies.
 - **2026-12-18 · Faster HA Checks** — Across eight loaded lab takeovers, median disk comparison time fell from 4.37 to 1.75 seconds. UDP losses fell from 457 to 312 per takeover. All 6,331 TCP writes received replies. Both virtual disk tests shared one host.
 - **2026-12-18 · Virtual HA Disks** — Eight lab takeovers passed with separate virtual disks for both appliances and the journal. All 7,645 TCP writes received replies. UDP lost 3,656 of 7,643 requests. Both runs shared one host.
 - **2026-12-18 · Independent Storage** — Neither network storage layout passed all four failovers. One hit a dashboard timeout. In the other, full disk checks delayed recovery and forwarding remained unconfirmed.
 - **2026-12-18 · Management Recovery** — All 160 dashboard requests completed across 20 lab takeovers. Recovery now writes only changed pages and verifies both disks in full. Storage delays and UDP loss remain.
 - **2026-12-18 · Failover Under Load** — Three lab profiles passed. A fourth hit a dashboard timeout after a storage delay. Its repeat preserved all eight connections, with TCP recovery taking up to 13.8 seconds.
-- **2026-12-18 · Lab Storage** — Appliance builds now stop when old test disks need cleanup. A lock prevents two guarded runs from creating disks at the same time.
 
 ---
 
