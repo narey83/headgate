@@ -98,12 +98,12 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 ### Recent updates
 
+- **2026-12-18 · Home Setup** — Home / Lab keeps one organization and supports multiple named firewalls. Operators can verify a new management address and recover from a failed change through the console.
 - **2026-12-18 · Production Review** — We prioritised the gaps between installation and verified firewall traffic. The plan includes live policy editing and a permission-controlled packet capture page.
 - **2026-12-18 · LAN Services** — Proposed DHCP reservations and CoreDNS so operators can reserve a device address and look it up by name even when the Internet is down.
 - **2026-12-18 · Offline LAN and Network Time** — Home / Lab now shows HeadGate + EdgeGate. A client can open setup over IPv4 and IPv6 with WAN disconnected. The PPPoE lab uses provider DNS to find a time server and correct the guest clock.
 - **2026-12-18 · General Setup** — The redesigned console saves the host name, domain, time zone, NTP server and DNS preferences across reboot. The lab records the time server without synchronizing the clock.
 - **2026-12-18 · HA ports** — The graphical and serial setup wizard can reserve a dedicated link for a future HA pair. Home / Lab can share a trusted management connection with an explicit warning. Pairing and takeover remain off.
-- **2026-12-18 · Management ports** — Choose and verify a named port on screen or over serial. Home / Lab can share management with the LAN on a two-port machine or use a dedicated third port.
 
 ---
 
