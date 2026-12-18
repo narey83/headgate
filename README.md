@@ -94,16 +94,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Test whether established connections survive a firewall takeover. Physical power-loss tests remain deferred.
+**Next up** — Measure packet loss and recovery time during failover under sustained traffic. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-18 · Connection Continuity** — Eight TCP and UDP conversations resumed after two lab failovers without reconnecting. IPv4 and IPv6 clients kept their translated addresses and ports. Traffic paused during each restart.
 - **2026-12-18 · Appliance Failover** — Two installed lab appliances took turns serving the same site. The dashboard session and firewall rules survived both cold takeovers. The previous writer had to stop before its partner could take over.
 - **2026-12-18 · Packet Capture** — Administrators can monitor named firewall rules and download filtered captures from the dashboard. Lab tests showed the same Office client before and after address translation.
 - **2026-12-18 · Administrator Recovery** — Operators can reset a lost administrator password at the console. In the lab, a replacement appliance restored firewall rules and local DNS from an encrypted backup and rejected old sessions.
 - **2026-12-18 · Upgrade Recovery** — When a signed update lost management access in the lab, the previous release started automatically. The firewall rules, reserved address and local DNS still worked.
 - **2026-12-18 · Firewall Policies** — Operators can edit named rules and preview traffic decisions. In the lab, changing one policy reversed which IPv4 and IPv6 connections reached a second machine.
-- **2026-12-18 · Network Services** — Operators can reserve addresses, manage local DNS and configure IPv6 in the dashboard. A separate lab client verified DNS over IPv4 and IPv6 before Internet setup.
 
 ---
 
