@@ -94,16 +94,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Measure failover with separate durable storage for each member and the supervisor journal. Physical power-loss tests remain deferred.
+**Next up** — Retest failover with separate low-latency block devices after two network storage layouts failed. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-18 · Independent Storage** — Neither network storage layout passed all four failovers. One hit a dashboard timeout. In the other, full disk checks delayed recovery and forwarding remained unconfirmed.
 - **2026-12-18 · Management Recovery** — All 160 dashboard requests completed across 20 lab takeovers. Recovery now writes only changed pages and verifies both disks in full. Storage delays and UDP loss remain.
 - **2026-12-18 · Failover Under Load** — Three lab profiles passed. A fourth hit a dashboard timeout after a storage delay. Its repeat preserved all eight connections, with TCP recovery taking up to 13.8 seconds.
 - **2026-12-18 · Lab Storage** — Appliance builds now stop when old test disks need cleanup. A lock prevents two guarded runs from creating disks at the same time.
 - **2026-12-18 · Standby Startup** — Checking software while the operator confirmed the ports helped TCP traffic resume in 6.7 to 7.2 seconds across four lab takeovers. The previous schedule took up to 13.8 seconds. All eight conversations survived.
 - **2026-12-18 · Storage Verification** — Three disk checks took under a second in each lab takeover, down from nearly five seconds. The supervisor checked every byte on both disks. All eight conversations resumed.
-- **2026-12-18 · Faster Failover** — Checking both disks in parallel and starting services earlier helped TCP traffic resume in about 14 seconds instead of 28. IPv4 and IPv6 UDP replies returned in about 11 seconds. All eight connections survived both lab takeovers.
 
 ---
 
