@@ -94,16 +94,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Configure management addressing and test reachability from the local console. Physical power-loss tests remain deferred.
+**Next up** — Add optional WAN setup after first-boot LAN verification. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-18 · Offline LAN and Network Time** — Home / Lab now shows HeadGate + EdgeGate. A client can open setup over IPv4 and IPv6 with WAN disconnected. The PPPoE lab uses provider DNS to find a time server and correct the guest clock.
 - **2026-12-18 · General Setup** — The redesigned console saves the host name, domain, time zone, NTP server and DNS preferences across reboot. The lab records the time server without synchronizing the clock.
 - **2026-12-18 · HA ports** — The graphical and serial setup wizard can reserve a dedicated link for a future HA pair. Home / Lab can share a trusted management connection with an explicit warning. Pairing and takeover remain off.
 - **2026-12-18 · Management ports** — Choose and verify a named port on screen or over serial. Home / Lab can share management with the LAN on a two-port machine or use a dedicated third port.
 - **2026-12-18 · Installation review** — We verified that an operator can cancel management setup, reboot the same temporary disk and create the first administrator. Home / Lab still requires a separate step to claim the local firewall.
 - **2026-12-18 · Live IPv6 changes** — While one site was out of management contact, the other received a new IPv6 range. Its dashboard and both LAN clients switched to the new network without another PPPoE login.
-- **2026-12-17 · Independent site reporting** — Two EdgeGate sites shared one dashboard. When either site lost management contact, the other kept reporting its PPPoE session and IPv6 ranges. Each disconnected site recovered automatically.
 
 ---
 
