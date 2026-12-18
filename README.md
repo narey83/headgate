@@ -94,16 +94,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Connect the firewall editor to live objects, zones, rules and NAT. Physical power-loss tests remain deferred.
+**Next up** — Test the full installation through management loss, a signed upgrade and rollback with settings intact. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-18 · Firewall Policies** — Operators can edit named rules and preview traffic decisions. In the lab, changing one policy reversed which IPv4 and IPv6 connections reached a second machine.
 - **2026-12-18 · Network Services** — Operators can reserve addresses, manage local DNS and configure IPv6 in the dashboard. A separate lab client verified DNS over IPv4 and IPv6 before Internet setup.
 - **2026-12-18 · Home Setup** — Home / Lab keeps one organization and supports multiple named firewalls. Operators can verify a new management address and recover from a failed change through the console.
 - **2026-12-18 · Production Review** — We prioritised the gaps between installation and verified firewall traffic. The plan includes live policy editing and a permission-controlled packet capture page.
 - **2026-12-18 · LAN Services** — Proposed DHCP reservations and CoreDNS so operators can reserve a device address and look it up by name even when the Internet is down.
 - **2026-12-18 · Offline LAN and Network Time** — Home / Lab now shows HeadGate + EdgeGate. A client can open setup over IPv4 and IPv6 with WAN disconnected. The PPPoE lab uses provider DNS to find a time server and correct the guest clock.
-- **2026-12-18 · General Setup** — The redesigned console saves the host name, domain, time zone, NTP server and DNS preferences across reboot. The lab records the time server without synchronizing the clock.
 
 ---
 
