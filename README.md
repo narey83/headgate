@@ -94,16 +94,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Integrate durable fencing recovery into signed appliance installations. VRRP and CARP remain planned. Independent physical storage remains unverified. Physical power-loss tests remain deferred.
+**Next up** — Connect signed EdgeGate hot standby to the shared setup wizard and managed pairing. VRRP and CARP remain planned. Independent physical storage remains unverified. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-19 · Signed EdgeGate Recovery** — North and South recovered their saved ownership and fencing records across seven signed KVM boots. All 48 IPv4 and IPv6 connections recovered through four failovers, including a restart of the fencing authority during the third transfer.
 - **2026-12-19 · Fencing Authority Recovery** — North and South completed four failovers in KVM. The authority restarted midway through the third fence and confirmed North had stopped before South took over. All 48 original IPv4 and IPv6 sockets recovered.
 - **2026-12-19 · Second Fenced Takeover** — All 48 IPv4 and IPv6 sockets recovered as traffic moved from North to South and back in KVM. Each takeover required a separate positive fence. New connections resumed after the standby verified the live firewall and NAT state.
 - **2026-12-18 · Standby Recovery** — North rejoined twice in KVM, including after the ownership lease expired. South accepted new IPv4 and IPv6 connections after each verified return. All 48 original sockets recovered across one fenced takeover and both returns.
 - **2026-12-18 · Synchronised Firewall Admission** — In KVM, North held new TCP and UDP traffic until South verified its NAT mappings. Blocking receipts stopped all four new IPv4 and IPv6 attempts. All 48 established sockets survived fenced takeover. New sessions stay closed without a ready standby.
 - **2026-12-18 · Firewall State Delivery** — South applied a delayed IPv6 update after North froze. A separate test recovered 48 changes after lost updates and receipts. All 48 original sockets survived each fenced takeover.
-- **2026-12-18 · IPv6 Hot Standby** — All 48 IPv4 and IPv6 TCP and UDP sockets recovered in a sustained KVM trial after one positive fence. The standby blocked fresh UDP mappings on the test port. Signed installer integration remains open.
 
 ---
 
