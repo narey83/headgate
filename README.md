@@ -88,7 +88,7 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 | **Recovery** | Local traffic continued through a controller replacement. In a separate test, the surviving appliance restored forwarding under its own identity after a service interruption. |
 | **Credentials** | Appliances rejected replayed key deliveries. After certificate renewal, services rejected the old certificates even after a restart. |
 
-**Unattended HeadGate · 20 December 2026** — After administrator enrollment, a local operator can approve automatic startup on the verified management port. In KVM the dashboard recovered after a clean restart during failover. A changed adapter required manual setup.
+**Standby recovery · 20 December 2026** — In two loaded KVM runs, median time to verified standby fell from 25.42 to 11.11 seconds across five returns per image. This measures standby readiness, not traffic interruption. Host load varied.
 
 **Installer lab results · 18 December 2026** — All three roles installed and booted through graphical and serial setup in isolated virtual machines. First access still depends on fixed lab networking and a separate browser helper. Earlier firmware stalls remain under review.
 
@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Investigate standby delays and takeover refusals under host load. VRRP and CARP remain planned. Independent physical storage remains unverified. Physical power-loss tests remain deferred.
+**Next up** — Repeat the recovery drill under controlled storage contention. VRRP and CARP remain planned. Independent physical storage remains unverified. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-20 · Standby Recovery** — North and South completed four positively fenced takeovers under load. The signed pair synchronised 48 first packets and blocked new connections when standby confirmation was missing.
 - **2026-12-20 · Automatic Startup** — HeadGate restarted without console input. Both EdgeGate firewalls resumed live reporting across four fenced takeovers. The console override and return to manual startup passed.
 - **2026-12-20 · Management Restart** — The original browser session recovered after a clean HeadGate restart. The signed pair completed four positively fenced takeovers across seven boots and blocked new flows without standby confirmation.
 - **2026-12-20 · Certificate Rotation** — The signed pair completed four fenced takeovers across seven boots. HeadGate confirmed both replacement certificates. Earlier attempts included a takeover refusal and standby return timeouts.
 - **2026-12-20 · Live HA Dashboard** — Both firewalls reported directly to HeadGate. The browser showed the surviving member during each outage and verified both returns. The installation guide now includes seven screenshots.
 - **2026-12-19 · Managed EdgeGate Pairing** — One signed installer supplied HeadGate and both firewalls. The pair completed four fenced takeovers in KVM and blocked new connections when standby confirmation was missing.
-- **2026-12-19 · Signed EdgeGate Recovery** — North and South recovered their saved ownership and fencing records across seven signed KVM boots. All 48 IPv4 and IPv6 connections recovered through four failovers, including a restart of the fencing authority during the third transfer.
 
 ---
 
