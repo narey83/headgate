@@ -88,7 +88,7 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 | **Recovery** | Local traffic continued through a controller replacement. In a separate test, the surviving appliance restored forwarding under its own identity after a service interruption. |
 | **Credentials** | Appliances rejected replayed key deliveries. After certificate renewal, services rejected the old certificates even after a restart. |
 
-**HeadGate restart · 20 December 2026** — South took over while HeadGate was shut down in KVM. After console approval on the original disk, the open dashboard withheld saved roles until fresh reports arrived. North and South resumed reporting without another sign-in or pairing request.
+**Unattended HeadGate · 20 December 2026** — After administrator enrollment, a local operator can approve automatic startup on the verified management port. In KVM the dashboard recovered after a clean restart during failover. A changed adapter required manual setup.
 
 **Installer lab results · 18 December 2026** — All three roles installed and booted through graphical and serial setup in isolated virtual machines. First access still depends on fixed lab networking and a separate browser helper. Earlier firmware stalls remain under review.
 
@@ -100,12 +100,12 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 ### Recent updates
 
+- **2026-12-20 · Automatic Startup** — HeadGate restarted without console input. Both EdgeGate firewalls resumed live reporting across four fenced takeovers. The console override and return to manual startup passed.
 - **2026-12-20 · Management Restart** — The original browser session recovered after a clean HeadGate restart. The signed pair completed four positively fenced takeovers across seven boots and blocked new flows without standby confirmation.
 - **2026-12-20 · Certificate Rotation** — The signed pair completed four fenced takeovers across seven boots. HeadGate confirmed both replacement certificates. Earlier attempts included a takeover refusal and standby return timeouts.
 - **2026-12-20 · Live HA Dashboard** — Both firewalls reported directly to HeadGate. The browser showed the surviving member during each outage and verified both returns. The installation guide now includes seven screenshots.
 - **2026-12-19 · Managed EdgeGate Pairing** — One signed installer supplied HeadGate and both firewalls. The pair completed four fenced takeovers in KVM and blocked new connections when standby confirmation was missing.
 - **2026-12-19 · Signed EdgeGate Recovery** — North and South recovered their saved ownership and fencing records across seven signed KVM boots. All 48 IPv4 and IPv6 connections recovered through four failovers, including a restart of the fencing authority during the third transfer.
-- **2026-12-19 · Fencing Authority Recovery** — North and South completed four failovers in KVM. The authority restarted midway through the third fence and confirmed North had stopped before South took over. All 48 original IPv4 and IPv6 sockets recovered.
 
 ---
 
