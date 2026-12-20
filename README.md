@@ -88,7 +88,7 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 | **Recovery** | Local traffic continued through a controller replacement. In a separate test, the surviving appliance restored forwarding under its own identity after a service interruption. |
 | **Credentials** | Appliances rejected replayed key deliveries. After certificate renewal, services rejected the old certificates even after a restart. |
 
-**Standby Recovery · 20 December 2026** — North and South completed eight positively fenced takeovers across two signed KVM trials under storage load. All 48 original sockets survived each trial. The policy freshness limit stayed unchanged.
+**UDP Admission · 20 December 2026** — The median decision time for the second UDP flow in each pair fell from 62.7 to 6.6 milliseconds in two signed KVM samples. Both runs later failed standby verification. The previous verified installer remains in place.
 
 **Installer lab results · 18 December 2026** — All three roles installed and booted through graphical and serial setup in isolated virtual machines. First access still depends on fixed lab networking and a separate browser helper. Earlier firmware stalls remain under review.
 
@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Measure new connection delays under sustained short-lived UDP traffic. VRRP and CARP remain planned. Independent physical storage remains unverified. Physical power-loss tests remain deferred.
+**Next up** — Trace standby verification after UDP bursts and repeat the full recovery trial. VRRP and CARP remain planned. Independent physical storage remains unverified. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-20 · UDP Admission** — Pending firewall changes now go to the standby sooner. Each new flow still needs its own confirmation. All 48 UDP echoes arrived in each measured sample, but the slowest decision rose from 111 to 145 milliseconds.
 - **2026-12-20 · Standby Recovery** — South and North each verified two expired UDP mappings before taking over. Both trials blocked new Office connections when standby confirmation was missing.
 - **2026-12-20 · HA Diagnostics** — The test harness now records host CPU and storage pressure during each takeover. In one successful transfer, North needed 31 connection checks over 1.501 seconds before fencing.
 - **2026-12-20 · Direct HA Link** — The median longest TCP reply gap per transfer fell from 5.486 to 3.372 seconds. IPv6 addresses were ready within 254 milliseconds of claim. Both trials blocked new flows without standby confirmation.
 - **2026-12-20 · Failover Timing** — Connection checks took 2.578 to 11.000 milliseconds per transfer under alternating storage load. On the slowest transfer, detection to positive fencing took 5.850 seconds.
 - **2026-12-20 · Alternating Storage Load** — Median standby readiness was 11.09 seconds starting light and 12.08 seconds starting busy. Both trials blocked new Office flows without standby confirmation.
-- **2026-12-20 · Idle UDP Expiry** — The standby now checks signed lifetimes against kernel observations before retiring expired UDP mappings. All 48 first packets were synchronised in the targeted drill.
 
 ---
 
