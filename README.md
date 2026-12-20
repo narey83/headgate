@@ -88,7 +88,7 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 | **Recovery** | Local traffic continued through a controller replacement. In a separate test, the surviving appliance restored forwarding under its own identity after a service interruption. |
 | **Credentials** | Appliances rejected replayed key deliveries. After certificate renewal, services rejected the old certificates even after a restart. |
 
-**Storage contention · 20 December 2026** — North refused the fourth takeover when its kernel connection state differed from the replicated state. A repeat completed all four takeovers. Recovery under storage contention remains open.
+**Idle UDP expiry · 20 December 2026** — South verified two expired UDP mappings during a signed KVM takeover under competing disk writes. North and South completed four positively fenced transfers. The earlier refusal lacked enough detail to confirm the same cause.
 
 **Installer lab results · 18 December 2026** — All three roles installed and booted through graphical and serial setup in isolated virtual machines. First access still depends on fixed lab networking and a separate browser helper. Earlier firmware stalls remain under review.
 
@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Identify which connection state differs during takeover. VRRP and CARP remain planned. Independent physical storage remains unverified. Physical power-loss tests remain deferred.
+**Next up** — Repeat longer failover trials under varying storage load. VRRP and CARP remain planned. Independent physical storage remains unverified. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-20 · Idle UDP Expiry** — The standby now checks signed lifetimes against kernel observations before retiring expired UDP mappings. All 48 first packets were synchronised in the targeted drill.
 - **2026-12-20 · Storage Contention** — Under competing disk writes, both signed KVM runs blocked new flows without standby confirmation. The repeat passed four positive fences with standby readiness ranging from 12.07 to 45.85 seconds.
 - **2026-12-20 · Standby Recovery** — North and South completed four positively fenced takeovers under load. The signed pair synchronised 48 first packets and blocked new connections when standby confirmation was missing.
 - **2026-12-20 · Automatic Startup** — HeadGate restarted without console input. Both EdgeGate firewalls resumed live reporting across four fenced takeovers. The console override and return to manual startup passed.
 - **2026-12-20 · Management Restart** — The original browser session recovered after a clean HeadGate restart. The signed pair completed four positively fenced takeovers across seven boots and blocked new flows without standby confirmation.
 - **2026-12-20 · Certificate Rotation** — The signed pair completed four fenced takeovers across seven boots. HeadGate confirmed both replacement certificates. Earlier attempts included a takeover refusal and standby return timeouts.
-- **2026-12-20 · Live HA Dashboard** — Both firewalls reported directly to HeadGate. The browser showed the surviving member during each outage and verified both returns. The installation guide now includes seven screenshots.
 
 ---
 
