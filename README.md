@@ -88,7 +88,7 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 | **Recovery** | Local traffic continued through a controller replacement. In a separate test, the surviving appliance restored forwarding under its own identity after a service interruption. |
 | **Credentials** | Appliances rejected replayed key deliveries. After certificate renewal, services rejected the old certificates even after a restart. |
 
-**Firewall Storage Delays · 21 December 2026** — All 16 signed KVM takeovers passed. Twice, interrupting standby disk writes stretched detection to confirmed isolation to 8.29 seconds. All 48 sockets survived each run, though TCP replies paused for up to 13.45 seconds.
+**Standby Firewall Timing · 21 December 2026** — During a forced disk stall, the standby cut its measured lock wait from 7.53 seconds to under one microsecond. Saving the fencing reservation on that same disk still took about 7.57 seconds.
 
 **Installer lab results · 18 December 2026** — All three roles installed and booted through graphical and serial setup in isolated virtual machines. First access still depends on fixed lab networking and a separate browser helper. Earlier firmware stalls remain under review.
 
@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Measure how long the standby waits for each lock while saving firewall policy. VRRP and CARP remain planned. Independent physical storage remains unverified. Physical power-loss tests remain deferred.
+**Next up** — Test the fencing reservation on separate durable storage. VRRP and CARP remain planned. Independent physical storage remains unverified. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-21 · Standby Firewall Timing** — All 16 signed KVM transfers passed. Detection to confirmed isolation still took 8.18–8.26 seconds during two forced disk stalls on the updated firewall.
 - **2026-12-21 · Firewall Storage Delays** — Eight control takeovers took 276–626 ms from detection to confirmed isolation. During two forced disk stalls, the standby spent over 7.55 seconds waiting for locks.
 - **2026-12-21 · Firewall Failover** — South verified the live rules while a routine check was delayed. Detection to confirmed isolation of North fell from 4.54 to 0.60 seconds in this test.
 - **2026-12-21 · HA Failover Timing** — Median detection to positive fencing fell from 405 to 371 ms in the busy-first comparison. Concurrent policy checks improved on South and took longer on North.
 - **2026-12-21 · HA Storage Trials** — File and directory sync accounted for 99.3% of measured reservation time. Two additional attempts were excluded after a connection expiry refusal and a storage workload gap.
 - **2026-12-21 · HA Recovery** — The supervisor now continues interrupted exit checks within the original deadline. North requests a fresh firewall snapshot after UDP bursts. No authority refusals or snapshot timeouts occurred in three consecutive trials.
-- **2026-12-21 · Rolling UDP Expiry** — South verified four expired mappings and two live mappings in their final second during a delayed takeover. Other attempts encountered authority refusals or missed snapshots.
 
 ---
 
