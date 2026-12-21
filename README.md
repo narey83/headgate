@@ -88,7 +88,7 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 | **Recovery** | Local traffic continued through a controller replacement. In a separate test, the surviving appliance restored forwarding under its own identity after a service interruption. |
 | **Credentials** | Appliances rejected replayed key deliveries. After certificate renewal, services rejected the old certificates even after a restart. |
 
-**Immediate Failover · 21 December 2026** — South took over while two UDP mappings were in their final second. All 48 established sockets survived four positively fenced transfers in one signed KVM trial under storage load. Four other installations timed out before testing.
+**Installer Recovery · 21 December 2026** — The KVM installer recovered from a missing optical drive on a fresh guest. North and South completed eight positively fenced transfers across two signed trials under storage load. All 48 established sockets survived each trial.
 
 **Installer lab results · 18 December 2026** — All three roles installed and booted through graphical and serial setup in isolated virtual machines. First access still depends on fixed lab networking and a separate browser helper. Earlier firmware stalls remain under review.
 
@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Investigate installer console timeouts and repeat takeover across more expiry timings. VRRP and CARP remain planned. Independent physical storage remains unverified. Physical power-loss tests remain deferred.
+**Next up** — Investigate intermittent fencing authority refusals and missed firewall snapshots. VRRP and CARP remain planned. Independent physical storage remains unverified. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-21 · Rolling UDP Expiry** — South verified four expired mappings and two live mappings in their final second during a delayed takeover. Other attempts encountered authority refusals or missed snapshots.
 - **2026-12-21 · Immediate Failover** — South verified two live UDP mappings during takeover after 48 short-lived probes. Office blocked four new flows without standby confirmation.
 - **2026-12-21 · Standby Recovery** — A kernel event buffer overflow prevented North from verifying South’s connection state. Both signed recovery trials passed after increasing and verifying the buffers. All 48 established sockets survived each trial.
 - **2026-12-20 · UDP Admission** — Pending firewall changes now go to the standby sooner. Each new flow still needs its own confirmation. All 48 UDP echoes arrived in each measured sample, but the slowest decision rose from 111 to 145 milliseconds.
 - **2026-12-20 · Standby Recovery** — South and North each verified two expired UDP mappings before taking over. Both trials blocked new Office connections when standby confirmation was missing.
 - **2026-12-20 · HA Diagnostics** — The test harness now records host CPU and storage pressure during each takeover. In one successful transfer, North needed 31 connection checks over 1.501 seconds before fencing.
-- **2026-12-20 · Direct HA Link** — The median longest TCP reply gap per transfer fell from 5.486 to 3.372 seconds. IPv6 addresses were ready within 254 milliseconds of claim. Both trials blocked new flows without standby confirmation.
 
 ---
 
