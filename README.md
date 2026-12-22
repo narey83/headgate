@@ -88,7 +88,7 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 | **Recovery** | Local traffic continued through a controller replacement. In a separate test, the surviving appliance restored forwarding under its own identity after a service interruption. |
 | **Credentials** | Appliances rejected replayed key deliveries. After certificate renewal, services rejected the old certificates even after a restart. |
 
-**Firewall Failover · 22 December 2026** — Both signed KVM trials handed service back to North. Confirming isolation of South took 255 and 264 milliseconds from detection. All 48 established connections survived eight transfers.
+**Firewall Failover · 22 December 2026** — Four signed KVM trials completed 16 transfers under changing CPU and storage load. All 48 established connections survived each trial. Median detection to positive fencing was 355 ms. The longest client reply gap was 6.29 seconds.
 
 **Installer lab results · 18 December 2026** — All three roles installed and booted through graphical and serial setup in isolated virtual machines. First access still depends on fixed lab networking and a separate browser helper. Earlier firmware stalls remain under review.
 
@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Monitor handback under extended load. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Investigate client reply delays and a replication refusal in an excluded run. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-22 · Failover Monitoring** — The read-only monitor recovered from a four-second QEMU pause and rejected a prolonged stall. Two additional load trials were excluded for replication and storage coverage failures.
 - **2026-12-22 · Firewall Handback** — Fixed a race during Linux process cleanup in the KVM supervisor. All 4,800 exits in a stress run passed independent verification.
 - **2026-12-22 · Permanent Firewall Loss** — All 48 established connections survived eight transfers across two completed trials. New flows stayed blocked until a standby rejoined and synchronisation resumed.
 - **2026-12-22 · Lost Firewall Update** — South made no fencing attempt while proof was missing. All 48 established connections survived the subsequent failovers under both load schedules.
 - **2026-12-22 · Firewall Synchronisation** — All 48 established connections survived eight takeovers. During policy storage pauses, South confirmed isolation of North in 811 and 907 milliseconds from detection.
 - **2026-12-22 · Idle Network Storage** — All 48 established sockets survived eight takeovers in two signed KVM runs. An earlier run was excluded after the standby safely refused takeover.
-- **2026-12-22 · Firewall Failover** — The updated firewall completed eight virtual-disk takeovers and four with active network storage. All 48 established sockets survived each successful trial.
 
 ---
 
