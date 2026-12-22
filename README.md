@@ -88,7 +88,7 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 | **Recovery** | Local traffic continued through a controller replacement. In a separate test, the surviving appliance restored forwarding under its own identity after a service interruption. |
 | **Credentials** | Appliances rejected replayed key deliveries. After certificate renewal, services rejected the old certificates even after a restart. |
 
-**Firewall Failover · 22 December 2026** — When the standby confirms the latest firewall changes, the active firewall can send fresh signed evidence before the next scheduled heartbeat. Both signed KVM trials completed all four takeovers.
+**Firewall Failover · 22 December 2026** — When the final signed firewall update was lost, South refused to take over without proof. After North resumed and supplied fresh evidence, all eight subsequent takeovers passed across two signed KVM trials.
 
 **Installer lab results · 18 December 2026** — All three roles installed and booted through graphical and serial setup in isolated virtual machines. First access still depends on fixed lab networking and a separate browser helper. Earlier firmware stalls remain under review.
 
@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Test loss of the final signed update. The standby must still refuse takeover when it cannot verify the latest changes. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Review recovery options when the original firewall cannot return to supply missing evidence. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-22 · Lost Firewall Update** — South made no fencing attempt while proof was missing. All 48 established connections survived the subsequent failovers under both load schedules.
 - **2026-12-22 · Firewall Synchronisation** — All 48 established connections survived eight takeovers. During policy storage pauses, South confirmed isolation of North in 811 and 907 milliseconds from detection.
 - **2026-12-22 · Idle Network Storage** — All 48 established sockets survived eight takeovers in two signed KVM runs. An earlier run was excluded after the standby safely refused takeover.
 - **2026-12-22 · Firewall Failover** — The updated firewall completed eight virtual-disk takeovers and four with active network storage. All 48 established sockets survived each successful trial.
 - **2026-12-21 · Independent Fencing Storage** — North and South verified their reservation volumes through seven boots per trial. All eight takeovers passed and all 48 established sockets survived each run.
 - **2026-12-21 · Standby Firewall Timing** — All 16 signed KVM transfers passed. Detection to confirmed isolation still took 8.18–8.26 seconds during two forced disk stalls on the updated firewall.
-- **2026-12-21 · Firewall Storage Delays** — Eight control takeovers took 276–626 ms from detection to confirmed isolation. During two forced disk stalls, the standby spent over 7.55 seconds waiting for locks.
 
 ---
 
