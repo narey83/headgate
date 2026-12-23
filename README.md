@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Extend routing table management and verify isolation between networks with overlapping addresses. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Connect routing table allocation to managed appliance provisioning. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-23 · Named Routing Tables** — Operators can allocate a routing table automatically or choose a number. In KVM, two networks shared identical IPv4 and IPv6 addresses. Removing routes from one left the other reachable and prevented fallback through the system table.
 - **2026-12-23 · Internet VLAN** — The dedicated firewall now accepts a provider VLAN in the dashboard. In signed KVM tests, permitted IPv4 and IPv6 traffic crossed the selected VLAN. Untagged replies and replies on a different VLAN were blocked.
 - **2026-12-23 · Managed OSPFv2** — A browser operator configured two sites by name. After a deliberate route withdrawal in KVM, the appliance restored the confirmed configuration and client traffic in 58 seconds while management reporting was offline.
 - **2026-12-23 · Interfaces and Routes** — Operators can review named static routes and Internet settings alongside firewall rules. In KVM, IPv4 and IPv6 traffic reached the intended networks while the blocked port stayed closed. OSPFv2 and BGP drafts now use forms. Dynamic routing qualification remains open.
 - **2026-12-23 · Supervisor Storage** — The supervisor saved 12 journal updates on a separate SSD in a median of 25 ms. Both handbacks restored TCP replies within two seconds in the completed trial.
 - **2026-12-23 · Standby Recovery** — Two trials completed without replication refusals. New checks separate supervisor startup from the time needed to save each fencing decision.
-- **2026-12-23 · Firewall Failover** — The standby now ignores exact copies of previously applied updates without renewing their lifetime. New traffic measurements distinguish takeover from delays during rejoin.
 
 ---
 
