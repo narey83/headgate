@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Routing and interface configuration. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Verify managed routing changes from the dashboard through appliance deployment and rollback. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-23 · Interfaces and Routes** — Operators can review named static routes and Internet settings alongside firewall rules. In KVM, IPv4 and IPv6 traffic reached the intended networks while the blocked port stayed closed. OSPFv2 and BGP drafts now use forms. Dynamic routing qualification remains open.
 - **2026-12-23 · Supervisor Storage** — The supervisor saved 12 journal updates on a separate SSD in a median of 25 ms. Both handbacks restored TCP replies within two seconds in the completed trial.
 - **2026-12-23 · Standby Recovery** — Two trials completed without replication refusals. New checks separate supervisor startup from the time needed to save each fencing decision.
 - **2026-12-23 · Firewall Failover** — The standby now ignores exact copies of previously applied updates without renewing their lifetime. New traffic measurements distinguish takeover from delays during rejoin.
 - **2026-12-22 · Failover Monitoring** — The read-only monitor recovered from a four-second QEMU pause and rejected a prolonged stall. Two additional load trials were excluded for replication and storage coverage failures.
 - **2026-12-22 · Firewall Handback** — Fixed a race during Linux process cleanup in the KVM supervisor. All 4,800 exits in a stress run passed independent verification.
-- **2026-12-22 · Permanent Firewall Loss** — All 48 established connections survived eight transfers across two completed trials. New flows stayed blocked until a standby rejoined and synchronisation resumed.
 
 ---
 
