@@ -100,12 +100,12 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 ### Recent updates
 
+- **2026-12-23 · Separate Internet VLANs** — Operators can use different provider tags for IPv4 and IPv6 on one static Internet port. Signed KVM tests passed TCP and UDP on the intended tags and blocked replies that crossed between them.
 - **2026-12-23 · Named Routing Setup** — A KVM guest used the customer name to retrieve its approved routing scope and public verification key over an authenticated connection. Installed EdgeGate refused stale responses before fetching tables.
 - **2026-12-23 · Installed Routing Review** — HeadGate checks customer access on the installed dashboard. Home / Lab tests confirmed that a platform administrator needs a separate customer grant. Registering an appliance alone leaves routing unavailable.
 - **2026-12-23 · Routing table review** — Customer administrators can review every named table for a cluster member and approve delivery for five minutes. In isolated KVM tests, HeadGate refused replayed decisions, invalid device proofs and revoked permissions.
 - **2026-12-23 · Routing Key Registration** — Administrators can register or revoke a separate routing key for a named appliance. In KVM, registration survived a restart and certificate renewal required fresh approval. Registration leaves cluster authority unchanged.
 - **2026-12-23 · Installed Routing Tables** — EdgeGate and Home / Lab now check signed routing table assignments during startup after offline enrollment. Both roles rejected a changed assignment in KVM, kept management available and verified Ridge and Park again after a cold restart.
-- **2026-12-23 · Routing Table Reports** — Administrators can check when a cluster member last reported setting up a named routing table. In KVM, HeadGate withheld reports after fencing or a change to the assigned tables. Forwarding still needs a separate traffic check.
 
 ---
 
