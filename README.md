@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Verify installed cluster readiness and customer-approved table delivery together. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Verify shared cluster enrollment and approved table setup on installed appliances. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-23 · Routing Partner Checks** — The dashboard shows each EdgeGate role and explains when a partner blocks table delivery. Administrators review each member separately. A role change or new routing key registration requires fresh approval.
 - **2026-12-23 · Routing Enrollment** — Operators can select a site and customer on the console. In signed Home / Lab tests, the appliance reconnected after restart, refused a revoked key and required fresh registration after certificate renewal.
 - **2026-12-23 · Separate Internet VLANs** — Operators can use different provider tags for IPv4 and IPv6 on one static Internet port. Signed KVM tests passed TCP and UDP on the intended tags and blocked replies that crossed between them.
 - **2026-12-23 · Named Routing Setup** — A KVM guest used the customer name to retrieve its approved routing scope and public verification key over an authenticated connection. Installed EdgeGate refused stale responses before fetching tables.
 - **2026-12-23 · Installed Routing Review** — HeadGate checks customer access on the installed dashboard. Home / Lab tests confirmed that a platform administrator needs a separate customer grant. Registering an appliance alone leaves routing unavailable.
 - **2026-12-23 · Routing table review** — Customer administrators can review every named table for a cluster member and approve delivery for five minutes. In isolated KVM tests, HeadGate refused replayed decisions, invalid device proofs and revoked permissions.
-- **2026-12-23 · Routing Key Registration** — Administrators can register or revoke a separate routing key for a named appliance. In KVM, registration survived a restart and certificate renewal required fresh approval. Registration leaves cluster authority unchanged.
 
 ---
 
