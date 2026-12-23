@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Provision routing trust on managed appliances and verify eligibility before setup. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Connect private transport enrollment and local management startup to routing setup. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-23 · Named Routing Setup** — A KVM guest used the customer name to retrieve its approved routing scope and public verification key over an authenticated connection. Installed EdgeGate refused stale responses before fetching tables.
 - **2026-12-23 · Installed Routing Review** — HeadGate checks customer access on the installed dashboard. Home / Lab tests confirmed that a platform administrator needs a separate customer grant. Registering an appliance alone leaves routing unavailable.
 - **2026-12-23 · Routing table review** — Customer administrators can review every named table for a cluster member and approve delivery for five minutes. In isolated KVM tests, HeadGate refused replayed decisions, invalid device proofs and revoked permissions.
 - **2026-12-23 · Routing Key Registration** — Administrators can register or revoke a separate routing key for a named appliance. In KVM, registration survived a restart and certificate renewal required fresh approval. Registration leaves cluster authority unchanged.
 - **2026-12-23 · Installed Routing Tables** — EdgeGate and Home / Lab now check signed routing table assignments during startup after offline enrollment. Both roles rejected a changed assignment in KVM, kept management available and verified Ridge and Park again after a cold restart.
 - **2026-12-23 · Routing Table Reports** — Administrators can check when a cluster member last reported setting up a named routing table. In KVM, HeadGate withheld reports after fencing or a change to the assigned tables. Forwarding still needs a separate traffic check.
-- **2026-12-23 · Routing Table Recovery** — Routing drafts now select the table by site name. In KVM, EdgeGate resumed setup after the helper stopped midway through creating a routing table. It left a replacement network with the same name untouched and refused to repeat setup once ports were connected.
 
 ---
 
