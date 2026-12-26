@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Verify a reserved interface on both appliances before routing activation. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Add persistent interface attachment with confirmation and rollback. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-26 · Routing interface tests** — Both EdgeGate appliances verified a temporary virtual Ethernet interface on the named routing table and removed it before reporting. The KVM pair repeated the check after handback. Both ends stayed down.
 - **2026-12-26 · Routing interface reservations** — In KVM, separate administrators reserved and released a virtual interface by name. The OSPFv2 editor offered the accepted name. HeadGate rejected self-approval, a changed name and a repeated decision.
 - **2026-12-26 · Managed OSPFv2 keys** — A signed KVM pair rejected swapped key packages. HeadGate verified readable Ridge keys on North and South before and after handback and flagged the missing Transit interface.
 - **2026-12-26 · OSPFv2 key checks** — Routing reviews now show how many keys each domain requires. Signed appliances detected a missing second key in KVM and passed when the original reference was restored. HeadGate also verified missing keys on both members across handback.
 - **2026-12-26 · Named OSPFv2 key delivery** — Signed EdgeGate and Home / Lab installations accepted an encrypted initial key for Ridge, kept Park isolated and retained the same key generation after cold restart in KVM.
 - **2026-12-26 · Local routing inventory** — Installed EdgeGate members sign their empty routing table checks. In KVM, the dashboard identified the missing Transit interface and unverified key generation on North and South before and after handback.
-- **2026-12-26 · Check before OSPFv2 approval** — The routing companion now waits for the appliance to check the exact revision. KVM tests rejected a missing key, a down interface and the wrong routing domain. Automatic rollback restored client traffic in 56 seconds.
 
 ---
 
