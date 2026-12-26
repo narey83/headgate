@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Verify host route withdrawal on management loss and interrupted import before qualifying persistent deployment. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Continue managed routing and interface deployment with durable operator approval and restart recovery. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-26 · Verified route withdrawal** — EdgeGate now signs a separate kernel check after an operator stops host import. In signed KVM, South recovered from management loss and interruption of both import helpers while preserving static IPv4 and IPv6 routes.
 - **2026-12-26 · Renewable host import** — Operators can approve one tested OSPFv2 host route for up to five minutes. In signed KVM, South withdrew and restored the route as Harbour changed its advertisement. The peer stayed Full and the excluded host received no test traffic.
 - **2026-12-26 · OSPFv2 handover** — Operators can restore a standby interface without restarting monitoring. In signed KVM, Harbour saw South leave before North reached Full under a separate approval. All 48 established test sockets survived four fenced transfers.
 - **2026-12-26 · OSPFv2 session history** — The live panel distinguishes a peer returning from a monitor restart. In a signed KVM trial South recovered in one session after a 49-second peer pause. Earlier trials exposed intermittent restarts that remain under investigation.
 - **2026-12-26 · Live OSPFv2 monitoring** — Operators can start and stop a five-minute monitoring session on signed EdgeGate. In KVM the panel showed peer loss and recovery while the link stayed up. Intermittent reporting gaps remain under investigation.
 - **2026-12-26 · Interrupted route tests** — On signed appliances in KVM, South recovered a temporary host route after both trial helpers stopped. The dashboard confirmed removal and marked UDP unverified. Both static routes survived and the peer saw one challenge.
-- **2026-12-26 · Approved host route test** — On signed appliances in KVM, an operator selected a matched IPv4 host on the active EdgeGate. The dashboard confirmed a UDP reply and route removal. Another trial requires a fresh preview and approval.
 
 ---
 
