@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Check client access across every restored VLAN and extend routing readiness checks. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Review routing readiness for newly enrolled clusters and protect reservations against adapter conflicts. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-26 · Client Checks on Every VLAN** — Clients on eight tagged networks passed 24 KVM checks across the original appliance, encrypted replacement and cold restart. Each received its reserved IPv4 address and IPv6 prefix. Local DNS answered on both protocols and refused names outside the configured zones.
 - **2026-12-26 · Eight Networks Restored** — A replacement Home / Lab appliance in KVM recovered eight named VLANs from an encrypted backup. All eight returned the expected DNS answers before backup, after recovery and after a cold restart. Office and Workshop clients also verified DHCP leases and IPv6 address discovery.
 - **2026-12-26 · A Separate LAN for Workshop** — On a signed Home / Lab appliance in KVM, Workshop used LAN 2 while Office stayed on LAN. The firewall rejected untagged and incorrectly tagged traffic on LAN 2. Automatic rollback restored access, and both networks worked after restart. In a separate handback test, North and South reported Ridge again after fresh customer approval.
 - **2026-12-26 · Customer Routing Tables** — A Northwind administrator approved Ridge separately for North and South. Both signed EdgeGate appliances prepared empty routing tables and reported success on the dashboard in KVM. Closing setup removed eligibility. This test did not enable customer forwarding.
 - **2026-12-26 · Controlled Table Setup** — Platform administrators can open a five-minute window to prepare empty routing tables on a verified pair. Customer approval is still required. In KVM, changing owners suspended setup twice and the dashboard allowed both windows to be closed. Forwarding stayed unchanged.
 - **2026-12-26 · Routing Table Approval** — Installed HeadGate now checks for matching reports from both appliances before approving or delivering customer routing tables. Administrators can still revoke delivery while agreement is missing. Four signed KVM transfers verified the shared check. Full customer delivery on a newly enrolled pair remains open.
-- **2026-12-26 · Routing Agreement** — HeadGate shows when North and South independently confirm the same owner and returning standby. Signed appliances passed four transfers in KVM. The dashboard withheld agreement while either member was offline. Customer routing still requires separate approval.
 
 ---
 
