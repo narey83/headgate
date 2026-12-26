@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Trace intermittent monitor stops and verify safe restart after a change of authority. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Continue managed routing and interface workflows, including persistent route import and recovery. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-26 · OSPFv2 handover** — Operators can restore a standby interface without restarting monitoring. In signed KVM, Harbour saw South leave before North reached Full under a separate approval. All 48 established test sockets survived four fenced transfers.
 - **2026-12-26 · OSPFv2 session history** — The live panel distinguishes a peer returning from a monitor restart. In a signed KVM trial South recovered in one session after a 49-second peer pause. Earlier trials exposed intermittent restarts that remain under investigation.
 - **2026-12-26 · Live OSPFv2 monitoring** — Operators can start and stop a five-minute monitoring session on signed EdgeGate. In KVM the panel showed peer loss and recovery while the link stayed up. Intermittent reporting gaps remain under investigation.
 - **2026-12-26 · Interrupted route tests** — On signed appliances in KVM, South recovered a temporary host route after both trial helpers stopped. The dashboard confirmed removal and marked UDP unverified. Both static routes survived and the peer saw one challenge.
 - **2026-12-26 · Approved host route test** — On signed appliances in KVM, an operator selected a matched IPv4 host on the active EdgeGate. The dashboard confirmed a UDP reply and route removal. Another trial requires a fresh preview and approval.
 - **2026-12-26 · Automatic route cleanup** — In diskless KVM, a local monitor removed a temporary route after both supervising processes died. It preserved a competing static route and retried when the conflict cleared. Signed installations still offer previews only.
-- **2026-12-26 · Interrupted route recovery** — In diskless KVM, a fresh process removed a temporary route left after both supervising processes died. Recovery refused a changed interface assignment and competing routes. The route stayed usable until recovery began.
 
 ---
 
