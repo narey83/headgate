@@ -74,7 +74,7 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 ## Project status
 
-**Pre-alpha · 21 December 2026** &nbsp;·&nbsp; **Routing protocols are qualified separately.**
+**Pre-alpha · 26 December 2026** &nbsp;·&nbsp; **Routing protocols are qualified separately.**
 
 **What happens to an unfinished report during failover?** In the lab, the original appliance accepted a signed report but stopped before publishing the outcome. Its successor verified the replicated report and completed the record. The rebuilt standby checked that the signed report matched the original.
 
@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Extend VLAN configuration beyond the Internet port and verify shared cluster enrollment on installed appliances. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Extend LAN services to tagged networks and verify shared cluster enrollment on installed appliances. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-26 · LAN VLANs** — Home / Lab operators can put named VLANs on the dedicated LAN port. In a signed KVM trial, changing Workshop’s firewall zone blocked its traffic while untagged Office clients stayed online. Automatic rollback restored access and the configuration survived restart. Tagged clients currently need static addresses.
 - **2026-12-23 · VLAN Diagnostics** — Operators can check link counters and capture traffic by VLAN name and tag on a dedicated Home / Lab Internet trunk. The dashboard offers the configured address families and refuses stale selections.
 - **2026-12-23 · Named Internet VLANs** — Home / Lab operators can add up to eight VLANs on a dedicated static Internet trunk, assign firewall zones and select routes by interface name. A signed installation passed IPv4 and IPv6 traffic checks and rejected replies on the wrong tags.
 - **2026-12-23 · Routing Partner Checks** — The dashboard shows each EdgeGate role and explains when a partner blocks table delivery. Administrators review each member separately. A role change or new routing key registration requires fresh approval.
 - **2026-12-23 · Routing Enrollment** — Operators can select a site and customer on the console. In signed Home / Lab tests, the appliance reconnected after restart, refused a revoked key and required fresh registration after certificate renewal.
 - **2026-12-23 · Separate Internet VLANs** — Operators can use different provider tags for IPv4 and IPv6 on one static Internet port. Signed KVM tests passed TCP and UDP on the intended tags and blocked replies that crossed between them.
-- **2026-12-23 · Named Routing Setup** — A KVM guest used the customer name to retrieve its approved routing scope and public verification key over an authenticated connection. Installed EdgeGate refused stale responses before fetching tables.
 
 ---
 
