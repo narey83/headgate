@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Require fresh agreement when reviewing and delivering customer routing tables on installed pairs. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Connect installed cluster readiness to customer routing setup and verify delivery on both members. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-26 · Routing Table Approval** — Installed HeadGate now checks for matching reports from both appliances before approving or delivering customer routing tables. Administrators can still revoke delivery while agreement is missing. Four signed KVM transfers verified the shared check. Full customer delivery on a newly enrolled pair remains open.
 - **2026-12-26 · Routing Agreement** — HeadGate shows when North and South independently confirm the same owner and returning standby. Signed appliances passed four transfers in KVM. The dashboard withheld agreement while either member was offline. Customer routing still requires separate approval.
 - **2026-12-26 · Verified Fencing** — HeadGate now checks a separate supervisor signature before marking a reported takeover as verified. Signed KVM appliances passed four transfers, including recovery after the supervisor stopped mid-operation. Customer routing still requires quorum and approval.
 - **2026-12-26 · Routing Identity Through Failover** — North and South proved their separate routing keys at startup and after each of four fenced takeovers in KVM. The signed appliances kept both registrations across seven boots. HeadGate continued to withhold customer routing authority.
 - **2026-12-26 · Named Routing Reviews** — Customer administrators can review each appliance by name, see which partner needs attention and check who reported table setup. The routing companion verified separate approvals for Harbour and Summit in KVM. Installed cluster readiness remains open.
 - **2026-12-26 · Cluster Enrollment** — HeadGate can enroll two named EdgeGate appliances in one cluster. Signed KVM installations of North and South verified separate certificates and routing keys. HeadGate rejected a stale selection and duplicate pair approval. Routing still requires independent cluster and customer authorization.
-- **2026-12-26 · VLAN Services** — Home / Lab operators can select a named LAN VLAN to configure DHCP reservations, local DNS and IPv6 router advertisements. In signed KVM tests, Office and Workshop clients received separate leases and resolved their own records before and after reboot. Tagged DNS currently supports local records only.
 
 ---
 
