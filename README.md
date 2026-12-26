@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Verify customer table recovery across another handover and a member restart, then extend interface configuration. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Test a full set of named VLANs and recovery of their network services from backup. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-26 · A Separate LAN for Workshop** — On a signed Home / Lab appliance in KVM, Workshop used LAN 2 while Office stayed on LAN. The firewall rejected untagged and incorrectly tagged traffic on LAN 2. Automatic rollback restored access, and both networks worked after restart. In a separate handback test, North and South reported Ridge again after fresh customer approval.
 - **2026-12-26 · Customer Routing Tables** — A Northwind administrator approved Ridge separately for North and South. Both signed EdgeGate appliances prepared empty routing tables and reported success on the dashboard in KVM. Closing setup removed eligibility. This test did not enable customer forwarding.
 - **2026-12-26 · Controlled Table Setup** — Platform administrators can open a five-minute window to prepare empty routing tables on a verified pair. Customer approval is still required. In KVM, changing owners suspended setup twice and the dashboard allowed both windows to be closed. Forwarding stayed unchanged.
 - **2026-12-26 · Routing Table Approval** — Installed HeadGate now checks for matching reports from both appliances before approving or delivering customer routing tables. Administrators can still revoke delivery while agreement is missing. Four signed KVM transfers verified the shared check. Full customer delivery on a newly enrolled pair remains open.
 - **2026-12-26 · Routing Agreement** — HeadGate shows when North and South independently confirm the same owner and returning standby. Signed appliances passed four transfers in KVM. The dashboard withheld agreement while either member was offline. Customer routing still requires separate approval.
 - **2026-12-26 · Verified Fencing** — HeadGate now checks a separate supervisor signature before marking a reported takeover as verified. Signed KVM appliances passed four transfers, including recovery after the supervisor stopped mid-operation. Customer routing still requires quorum and approval.
-- **2026-12-26 · Routing Identity Through Failover** — North and South proved their separate routing keys at startup and after each of four fenced takeovers in KVM. The signed appliances kept both registrations across seven boots. HeadGate continued to withhold customer routing authority.
 
 ---
 
