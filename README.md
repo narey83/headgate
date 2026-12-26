@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Review routing deployment readiness and remaining protocol support gaps. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Connect the installed dashboard to verified OSPFv2 deployment prerequisites. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-26 · Review Routing Changes** — Operators can inspect named interfaces and peers before saving a replacement. Editing the draft requires another review. Signed HeadGate shows when it can only save the configuration. The separate OSPFv2 service refused mixed BGP revisions and restored traffic in 60 and 61 seconds across two KVM rollback tests.
 - **2026-12-26 · Routing Table Setup Status** — HeadGate now explains why setup is unavailable for a named pair. During four KVM handovers, the dashboard withheld new setup while a member was offline. Operators could close a suspended window before reviewing the new active member.
 - **2026-12-26 · DHCP Reservation Checks** — Native LAN and Workshop rejected reservations using the appliance’s LAN adapter identity. The operator corrected Bench in the same draft. Clients on all eight VLANs passed the KVM checks before backup, after replacement and after restart.
 - **2026-12-26 · Client Checks on Every VLAN** — Clients on eight tagged networks passed 24 KVM checks across the original appliance, encrypted replacement and cold restart. Each received its reserved IPv4 address and IPv6 prefix. Local DNS answered on both protocols and refused names outside the configured zones.
 - **2026-12-26 · Eight Networks Restored** — A replacement Home / Lab appliance in KVM recovered eight named VLANs from an encrypted backup. All eight returned the expected DNS answers before backup, after recovery and after a cold restart. Office and Workshop clients also verified DHCP leases and IPv6 address discovery.
 - **2026-12-26 · A Separate LAN for Workshop** — On a signed Home / Lab appliance in KVM, Workshop used LAN 2 while Office stayed on LAN. The firewall rejected untagged and incorrectly tagged traffic on LAN 2. Automatic rollback restored access, and both networks worked after restart. In a separate handback test, North and South reported Ridge again after fresh customer approval.
-- **2026-12-26 · Customer Routing Tables** — A Northwind administrator approved Ridge separately for North and South. Both signed EdgeGate appliances prepared empty routing tables and reported success on the dashboard in KVM. Closing setup removed eligibility. This test did not enable customer forwarding.
 
 ---
 
