@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Verify route recovery when both the supervisor and cleanup process fail. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Automate recovery of interrupted route trials before signed appliance integration. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-26 · Interrupted route recovery** — In diskless KVM, a fresh process removed a temporary route left after both supervising processes died. Recovery refused a changed interface assignment and competing routes. The route stayed usable until recovery began.
 - **2026-12-26 · Route supervisor recovery** — In diskless KVM, an independent process withdrew a temporary host route when its supervisor died or stalled. UDP access ended and a separate static route survived both tests.
 - **2026-12-26 · Temporary OSPFv2 host route** — In isolated KVM tests, Ridge reached only the selected host over UDP. The route disappeared on learner failure or five-second expiry. The trial preserved an existing static route. Signed appliances still offer previews only.
 - **2026-12-26 · Named import policy previews** — Operators can review exact IPv4 prefixes against routes learned from an authenticated OSPFv2 neighbour. In KVM, the signed appliance dashboard showed one match and an excluded route. Neither entered the kernel routing table.
 - **2026-12-26 · OSPFv2 route checks** — Signed EdgeGate learned a test route from Harbour without installing it in the kernel. A separate KVM test interrupted the helper after learning and verified dual-stack traffic afterward, then repeated the test successfully.
 - **2026-12-26 · Live OSPFv2 neighbour test** — An operator started a bounded test from the dashboard on signed EdgeGate in KVM. South and Harbour both reported Full adjacency. A separate two-guest test rejected mismatched keys. Forwarding remained disabled on the tested EdgeGate link.
-- **2026-12-26 · Saved OSPFv2 checks** — North and South checked the saved Ridge configuration with their own local keys on signed KVM installations. The dashboard showed South’s offline check after restart. Live neighbour verification remains open.
 
 ---
 
