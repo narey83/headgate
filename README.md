@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Bind temporary host route trials to explicit operator approval on signed appliances. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Verify interrupted host route cleanup on signed EdgeGate installations. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-26 · Approved host route test** — On signed appliances in KVM, an operator selected a matched IPv4 host on the active EdgeGate. The dashboard confirmed a UDP reply and route removal. Another trial requires a fresh preview and approval.
 - **2026-12-26 · Automatic route cleanup** — In diskless KVM, a local monitor removed a temporary route after both supervising processes died. It preserved a competing static route and retried when the conflict cleared. Signed installations still offer previews only.
 - **2026-12-26 · Interrupted route recovery** — In diskless KVM, a fresh process removed a temporary route left after both supervising processes died. Recovery refused a changed interface assignment and competing routes. The route stayed usable until recovery began.
 - **2026-12-26 · Route supervisor recovery** — In diskless KVM, an independent process withdrew a temporary host route when its supervisor died or stalled. UDP access ended and a separate static route survived both tests.
 - **2026-12-26 · Temporary OSPFv2 host route** — In isolated KVM tests, Ridge reached only the selected host over UDP. The route disappeared on learner failure or five-second expiry. The trial preserved an existing static route. Signed appliances still offer previews only.
 - **2026-12-26 · Named import policy previews** — Operators can review exact IPv4 prefixes against routes learned from an authenticated OSPFv2 neighbour. In KVM, the signed appliance dashboard showed one match and an excluded route. Neither entered the kernel routing table.
-- **2026-12-26 · OSPFv2 route checks** — Signed EdgeGate learned a test route from Harbour without installing it in the kernel. A separate KVM test interrupted the helper after learning and verified dual-stack traffic afterward, then repeated the test successfully.
 
 ---
 
