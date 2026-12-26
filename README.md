@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Verify authenticated OSPFv2 neighbours on the signed managed EdgeGate profile. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Verify OSPFv2 route controls and recovery from interrupted neighbour tests. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-26 · Live OSPFv2 neighbour test** — An operator started a bounded test from the dashboard on signed EdgeGate in KVM. South and Harbour both reported Full adjacency. A separate two-guest test rejected mismatched keys. Forwarding remained disabled on the tested EdgeGate link.
 - **2026-12-26 · Saved OSPFv2 checks** — North and South checked the saved Ridge configuration with their own local keys on signed KVM installations. The dashboard showed South’s offline check after restart. Live neighbour verification remains open.
 - **2026-12-26 · Signed EdgeGate routing package** — North and South verified the OSPFv2 software offline across seven signed KVM boots. Live routing remains in the separate test environment, where traffic recovered in 57 seconds after withdrawal.
 - **2026-12-26 · Dedicated OSPFv2 links** — Harbour and Hilltop established authenticated routing over two dedicated virtual adapters in the KVM routing test. The browser workflow showed automatic rollback and client traffic recovered in 56 seconds.
 - **2026-12-26 · IPv4 and IPv6 host routes** — Both signed KVM appliances reached Summit through Harbour. South restored its routes after restart. North removed both routes during a management outage.
 - **2026-12-26 · External IPv4 and IPv6** — North and South exchanged UDP traffic with Harbour over dedicated KVM links. South restored its addresses after restart. North brought its link down and removed its addresses during offline rollback.
-- **2026-12-26 · Dedicated routing interfaces** — South restored Transit on Routing 1 after restart. North returned its adapter automatically after an unconfirmed trial during a management outage. Both signed KVM appliances kept the adapters down.
 
 ---
 
