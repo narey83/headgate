@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Configure persistent interface addresses and verify routed traffic. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Verify routing between separate appliances. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-26 · Routed interface trials** — South restored its approved addresses after restart and verified IPv4 and IPv6 traffic through a private gateway. North rolled back an unconfirmed trial while disconnected from management. Both ran in KVM.
 - **2026-12-26 · Live interface checks** — The dashboard shows separate IPv4 and IPv6 results. Both KVM appliances exchanged UDP packets with an isolated local peer before and after handback and verified removal of the temporary interfaces.
 - **2026-12-26 · Offline rollback** — With management disconnected, EdgeGate preserved an unexpected virtual link during trial expiry. Once the test removed that link, EdgeGate cleaned up the trial locally and reported removal after reconnection.
 - **2026-12-26 · Interface confirmation and rollback** — In KVM, South restored a confirmed virtual interface after restart with fresh approval. North automatically removed an unconfirmed trial after 45 seconds. Both interfaces stayed down.
 - **2026-12-26 · Routing interface tests** — Both EdgeGate appliances verified a temporary virtual Ethernet interface on the named routing table and removed it before reporting. The KVM pair repeated the check after handback. Both ends stayed down.
 - **2026-12-26 · Routing interface reservations** — In KVM, separate administrators reserved and released a virtual interface by name. The OSPFv2 editor offered the accepted name. HeadGate rejected self-approval, a changed name and a repeated decision.
-- **2026-12-26 · Managed OSPFv2 keys** — A signed KVM pair rejected swapped key packages. HeadGate verified readable Ridge keys on North and South before and after handback and flagged the missing Transit interface.
 
 ---
 
