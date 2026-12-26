@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Bind local OSPFv2 key provisioning to named routing domains. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Check required OSPFv2 key references against installed local generations. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-26 · Named OSPFv2 key delivery** — Signed EdgeGate and Home / Lab installations accepted an encrypted initial key for Ridge, kept Park isolated and retained the same key generation after cold restart in KVM.
 - **2026-12-26 · Local routing inventory** — Installed EdgeGate members sign their empty routing table checks. In KVM, the dashboard identified the missing Transit interface and unverified key generation on North and South before and after handback.
 - **2026-12-26 · Check before OSPFv2 approval** — The routing companion now waits for the appliance to check the exact revision. KVM tests rejected a missing key, a down interface and the wrong routing domain. Automatic rollback restored client traffic in 56 seconds.
 - **2026-12-26 · Named appliance checks** — Routing reviews show registered members and their verified roles. Across four KVM handovers, the customer view withheld roles during each outage and identified the active and standby appliances after recovery. Deployment remains blocked without general cluster readiness.
 - **2026-12-26 · Check saved routing changes** — Customer administrators can check named interfaces and areas against saved routing changes. A signed KVM installation verified access restrictions and recovery after an interrupted refresh. These checks leave forwarding unchanged.
 - **2026-12-26 · Review Routing Changes** — Operators can inspect named interfaces and peers before saving a replacement. Editing the draft requires another review. Signed HeadGate shows when it can only save the configuration. The separate OSPFv2 service refused mixed BGP revisions and restored traffic in 60 and 61 seconds across two KVM rollback tests.
-- **2026-12-26 · Routing Table Setup Status** — HeadGate now explains why setup is unavailable for a named pair. During four KVM handovers, the dashboard withheld new setup while a member was offline. Operators could close a suspended window before reviewing the new active member.
 
 ---
 
