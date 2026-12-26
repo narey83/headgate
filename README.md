@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Verify routed destinations beyond a dedicated external peer. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Verify authenticated OSPFv2 adjacency on a dedicated interface. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-26 · IPv4 and IPv6 host routes** — Both signed KVM appliances reached Summit through Harbour. South restored its routes after restart. North removed both routes during a management outage.
 - **2026-12-26 · External IPv4 and IPv6** — North and South exchanged UDP traffic with Harbour over dedicated KVM links. South restored its addresses after restart. North brought its link down and removed its addresses during offline rollback.
 - **2026-12-26 · Dedicated routing interfaces** — South restored Transit on Routing 1 after restart. North returned its adapter automatically after an unconfirmed trial during a management outage. Both signed KVM appliances kept the adapters down.
 - **2026-12-26 · External port inventory** — The dashboard identified idle, missing and mismatched adapters on North and South across four KVM transfers. HeadGate withdrew both signed reports when management contact was lost.
 - **2026-12-26 · External routing ports** — Two administrators reserved and released Harbour on Routing 1 through the signed KVM dashboard. HeadGate refused a switch to Routing 2, self-approval and replay. Reservations leave live networking unchanged.
 - **2026-12-26 · Routed traffic between guests** — Ridge reached Harbour over a private KVM link. Removing either the IPv4 or IPv6 route left the other working. Both recovered after their routes were restored. This used a test fixture.
-- **2026-12-26 · Routed interface trials** — South restored its approved addresses after restart and verified IPv4 and IPv6 traffic through a private gateway. North rolled back an unconfirmed trial while disconnected from management. Both ran in KVM.
 
 ---
 
