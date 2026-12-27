@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Show the effective route and next hop for an IPv4 or IPv6 destination. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Show the active routing table alongside configured routes and identify differences. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-27 · Look up a destination** — Static Routes now shows the active interface, VLAN, matching prefix, next hop and metric for IPv4 or IPv6. Signed Home / Lab tests verified default gateways, more-specific routes and automatic rollback without applying draft edits.
 - **2026-12-27 · Recover a confirmed adapter** — When management disconnected in signed KVM testing, the appliance returned the adapter to idle and both peer checks stopped. Reconnecting left it idle. Fresh approval restored IPv4 and IPv6 checks.
 - **2026-12-27 · Confirm reserved addresses** — A 45-second trial lets operators check IPv4 and IPv6 peers before keeping the addresses. In signed KVM testing an unconfirmed adapter returned idle automatically. A confirmed adapter continued reporting past the deadline until the operator returned it.
 - **2026-12-27 · Save peer addresses by adapter** — Operators can save, edit and remove IPv4 and IPv6 settings without activating the link. Signed KVM testing verified both peers after a fresh approval. Changing one appliance’s adapter blocked reuse on its partner.
 - **2026-12-27 · Check both peers on a reserved adapter** — Operators can approve temporary IPv4 and IPv6 addresses and see the replies by appliance name. In signed KVM testing the adapter returned idle after an interrupted check. A new approval verified both peers with forwarding off.
 - **2026-12-27 · Test a reserved adapter** — Operators can check that a named adapter joins its assigned routing table while the link stays down. In signed KVM testing the appliance returned the adapter after an interruption and required fresh approval before reporting a successful check.
-- **2026-12-27 · Check reserved adapters by appliance** — Routing Interfaces now shows signed checks for each member. In KVM the replacement adapter needed review while its partner stayed verified. Loss of management contact cleared both readings.
 
 ---
 
