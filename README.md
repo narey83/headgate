@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Extend installed OSPFv2 delivery beyond the current interface trials. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Verify revocation and handover during live OSPFv2 monitoring across multiple interfaces. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-27 · Live OSPFv2 neighbours** — The dashboard tracked Summit and Transit across two areas in one KVM session. When Cliff paused OSPF, Summit lost its neighbour while Transit stayed Full. Summit recovered in the same session. Stopping monitoring kept the confirmed addresses.
 - **2026-12-27 · OSPFv2 dashboard delivery** — Customer administrators can now review and approve table setup directly from a saved routing revision. In KVM, North and South reported their interface checks through the dashboard. After handback, the old reviews were refused and South recovered with fresh approval.
 - **2026-12-27 · Lost confirmation recovery** — When South missed an address change confirmation, the dashboard showed which IPv4 and IPv6 addresses it kept on Summit and Transit. In KVM, an operator saved those verified settings and retried the change successfully.
 - **2026-12-27 · Safer interface changes** — Operators can review and test new IPv4 and IPv6 addresses while keeping the original addresses in place. In KVM, South kept its original settings after a failed check and management outage, handled cancellation and restored a confirmed change after restart with fresh approval.
 - **2026-12-27 · Isolated peer failures** — A separate KVM router withheld IPv4 and IPv6 replies in turn on Summit and Transit. The live dashboard identified the affected interface and address family each time. The other three checks kept passing, and each recovery produced a fresh signed report.
 - **2026-12-27 · Live interface status** — The dashboard hides stale probe results and distinguishes delayed and missing reports. Signed KVM verified recovery after a reporting stall and management loss with an independent supervisor SSD. Local startup and takeover timing failures remain open.
-- **2026-12-27 · Ongoing address checks** — With separate platform and customer approvals, South continued reporting IPv4 and IPv6 reachability on Summit and Transit after sign-out and setup expiry. Signed KVM tests verified three distinct reports, rejected changes and confirmed that customer revocation stopped delivery.
 
 ---
 
