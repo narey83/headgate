@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Preserve active gateway selection during firewall-only policy changes. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Review network change and recovery workflows during gateway outages. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-27 · Keep backup gateways during firewall edits** — With both preferred gateways offline, signed Home / Lab tests kept IPv4 and IPv6 traffic on the backup paths through cancellation, timeout and confirmation. Switching resumes after the trial. Existing connections can still be interrupted.
 - **2026-12-27 · Switch static routes automatically** — Home / Lab operators can enable switching between named gateways for the same destination. Signed KVM tests verified IPv4 and IPv6 failover, firewall enforcement and the return to preferred paths. Checks cover the local gateway only.
 - **2026-12-27 · Monitor confirmed gateways** — Home / Lab checks named gateways even with the dashboard closed. Signed KVM trials verified separate IPv4 and IPv6 outages, recovery and draft retention when status updates stopped. Monitoring leaves route selection unchanged.
 - **2026-12-27 · Check gateways before confirming** — Home / Lab checks enabled next hops again when saving network changes. In signed KVM tests, losing either IPv4 or IPv6 replies blocked confirmation without extending the rollback timer. Firewall-only edits remained available.
 - **2026-12-27 · Choose an alternate gateway** — Operators can change the preferred IPv4 or IPv6 route in a trial. Captures at two KVM gateways verified that only IPv4 moved when its preference changed. Disabling both primary routes moved both families. Rollback restored the confirmed paths.
 - **2026-12-27 · Match ports to cables** — Home / Lab shows each port’s hardware address and PCI slot beside its VLAN assignments. Signed KVM tests kept Internet and Workshop separate while both used VLAN 37 on different ports, including after restart.
-- **2026-12-27 · Check interface status** — Operators can refresh link state, MTU and traffic totals beside named interface settings. Signed Home / Lab tests tracked traffic across VLANs and showed the Internet link going down and recovering while LAN stayed up.
 
 ---
 
