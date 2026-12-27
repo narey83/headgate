@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Expand the named routing interface inventory and assignment workflow. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Show current hardware status for both members during port assignment. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-27 · Four routing ports** — Signed KVM appliances reported four dedicated positions. Routing 4 carried IPv4 and IPv6 traffic and reached Full OSPFv2 adjacency. A repeat run verified temporary route withdrawal after an inconclusive first result.
 - **2026-12-27 · Managed route approvals** — Two signed-in browsers could not reuse each other’s approval. In signed KVM tests, the route recovered after management and helper interruptions. Revocation removed it and an earlier approval could not restore it.
 - **2026-12-27 · OSPFv2 action approval** — Signed KVM appliances rejected missing, substituted and replayed approvals. After an earlier fencing timeout, a repeat run reached Full adjacency, verified UDP over a temporary host route and withdrew it.
 - **2026-12-27 · Routing comparison** — HeadGate shows saved and proposed values side by side. Signed KVM tests verified that a blank replacement revealed an omitted peer and a failed lookup prevented saving.
 - **2026-12-27 · Edit saved routing** — In signed KVM tests, a customer administrator removed one named BGP peer and edited another while preserving OSPFv2. HeadGate rejected a stale edit from a second tab. BGP deployment remains unavailable.
 - **2026-12-27 · Interrupted client trials** — In a memory-backed KVM test, IPv4 and IPv6 permissions expired while the helper was paused. EdgeGate recovered offline after termination, kept both static routes and required fresh approval before forwarding again.
-- **2026-12-27 · One-time client forwarding** — Signed appliances in a memory-backed KVM lab forwarded IPv4 and IPv6 UDP replies to a client. The operator cancelled one trial and a separate trial closed automatically. A mismatched adapter blocked approval after takeover.
 
 ---
 
