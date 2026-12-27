@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Configure alternate static routes and verify which next hop is active. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Check next-hop reachability before confirming a static route change. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-27 · Choose an alternate gateway** — Operators can change the preferred IPv4 or IPv6 route in a trial. Captures at two KVM gateways verified that only IPv4 moved when its preference changed. Disabling both primary routes moved both families. Rollback restored the confirmed paths.
 - **2026-12-27 · Match ports to cables** — Home / Lab shows each port’s hardware address and PCI slot beside its VLAN assignments. Signed KVM tests kept Internet and Workshop separate while both used VLAN 37 on different ports, including after restart.
 - **2026-12-27 · Check interface status** — Operators can refresh link state, MTU and traffic totals beside named interface settings. Signed Home / Lab tests tracked traffic across VLANs and showed the Internet link going down and recovering while LAN stayed up.
 - **2026-12-27 · Compare active routes** — Home / Lab shows installed IPv4 and IPv6 routes beside draft changes. During a trial, operators can compare the running paths with the last confirmed settings. Signed KVM tests verified rollback and restart on tagged and untagged networks.
 - **2026-12-27 · Look up a destination** — Static Routes now shows the active interface, VLAN, matching prefix, next hop and metric for IPv4 or IPv6. Signed Home / Lab tests verified default gateways, more-specific routes and automatic rollback without applying draft edits.
 - **2026-12-27 · Recover a confirmed adapter** — When management disconnected in signed KVM testing, the appliance returned the adapter to idle and both peer checks stopped. Reconnecting left it idle. Fresh approval restored IPv4 and IPv6 checks.
-- **2026-12-27 · Confirm reserved addresses** — A 45-second trial lets operators check IPv4 and IPv6 peers before keeping the addresses. In signed KVM testing an unconfirmed adapter returned idle automatically. A confirmed adapter continued reporting past the deadline until the operator returned it.
 
 ---
 
