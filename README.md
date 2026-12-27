@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Connect named adapter plans to routing reservations with independent approval. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Check a reservation across failover and changed adapter hardware. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-27 · Reserve a tested adapter pair** — A platform administrator can propose a named pair for a customer. A different administrator approves the reservation. The KVM trial verified that the plan stayed locked until release and neither port became available for live routing.
 - **2026-12-27 · Recover an interrupted adapter test** — When a helper stopped during isolation, the virtual adapter returned idle. The dashboard kept the incomplete result visible and guided the operator through a fresh test. Both appliances then verified the return.
 - **2026-12-27 · Test a named adapter pair** — Administrators can approve a separate isolation test for two saved ports. Both virtual appliances signed their results after returning the ports down and unaddressed. The test grants no permission to forward traffic.
 - **2026-12-27 · Local adapter checks** — EdgeGate checked protected interfaces and kept an unlisted idle adapter and a replacement out of the planner in KVM. A separate address trial passed on repeat after an unexplained refusal.
 - **2026-12-27 · Routing port plans** — Operators can plan one routing position using different named adapters on each firewall. The KVM trial flagged a replacement for review and withdrew verification during management loss. Saving a plan leaves forwarding unchanged.
 - **2026-12-27 · Routing port review** — Platform administrators can compare adapter names across both firewalls. In KVM, both Transit adapters stayed verified after a spare changed. Customer administrators saw only the assigned positions and their status.
-- **2026-12-27 · Named network adapters** — Operators can save names on each firewall. After a simulated replacement at the same PCI location, HeadGate flagged North Uplink for review and kept South Uplink verified.
 
 ---
 
