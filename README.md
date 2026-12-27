@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Verify planned adapters locally before any routing port changes. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Connect verified port plans to explicit approval for isolated interface trials. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-27 · Local adapter checks** — EdgeGate checked protected interfaces and kept an unlisted idle adapter and a replacement out of the planner in KVM. A separate address trial passed on repeat after an unexplained refusal.
 - **2026-12-27 · Routing port plans** — Operators can plan one routing position using different named adapters on each firewall. The KVM trial flagged a replacement for review and withdrew verification during management loss. Saving a plan leaves forwarding unchanged.
 - **2026-12-27 · Routing port review** — Platform administrators can compare adapter names across both firewalls. In KVM, both Transit adapters stayed verified after a spare changed. Customer administrators saw only the assigned positions and their status.
 - **2026-12-27 · Named network adapters** — Operators can save names on each firewall. After a simulated replacement at the same PCI location, HeadGate flagged North Uplink for review and kept South Uplink verified.
 - **2026-12-27 · Network adapters** — Operators can check PCI location, driver, MAC address and usage by appliance. In KVM, North and South showed their own extra adapters across four transfers. Neither adapter replaced a missing or mismatched routing port.
 - **2026-12-27 · Route history after handover** — In a repeat KVM trial, South after revocation and North after handover each started with fresh route history. The first trial reported a neighbour conflict that remains under investigation.
-- **2026-12-27 · Live OSPFv2 route previews** — The dashboard showed an approved route disappear and return on Summit while Transit kept its route. Both neighbours stayed connected. The preview leaves forwarding unchanged.
 
 ---
 
