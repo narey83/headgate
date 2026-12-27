@@ -74,7 +74,7 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 ## Project status
 
-**Pre-alpha · 26 December 2026** &nbsp;·&nbsp; **Routing protocols are qualified separately.**
+**Pre-alpha · 27 December 2026** &nbsp;·&nbsp; **Routing protocols are qualified separately.**
 
 **What happens to an unfinished report during failover?** In the lab, the original appliance accepted a signed report but stopped before publishing the outcome. Its successor verified the replicated report and completed the record. The rebuilt standby checked that the signed report matched the original.
 
@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Investigate missed routing votes under storage load and verify appliance restart recovery. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Address routing interruptions under load and verify appliance restart recovery. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-27 · Standby management loss** — When the standby lost management contact, the active appliance could no longer renew an approved route. Signed virtual appliances recovered after reconnection. Two unexpected restarts earlier in the trial remain open.
 - **2026-12-26 · Routing refusal details** — The dashboard shows where a request failed and the last accepted sample. One signed appliance trial passed five minutes without a restart. A separate run exceeded the recovery limit after missed votes.
 - **2026-12-26 · Routing history** — The dashboard shows why each named member missed a routing vote. A signed appliance trial verified both member views and recovery after management loss. One unexpected session restart remains under investigation.
 - **2026-12-26 · Routing approval expiry checks** — After setup expired, a signed virtual appliance recovered the approved route and removed it on revocation. Two unexpected session restarts interrupted routing during the test.
 - **2026-12-26 · Managed host import** — Platform and customer administrators can approve a tested host route beyond sign-out. Signed virtual appliances recovered after management and helper interruptions and verified withdrawal on request. Forwarding stayed off.
 - **2026-12-26 · Verified route withdrawal** — EdgeGate now signs a separate kernel check after an operator stops host import. In signed KVM, South recovered from management loss and interruption of both import helpers while preserving static IPv4 and IPv6 routes.
-- **2026-12-26 · Renewable host import** — Operators can approve one tested OSPFv2 host route for up to five minutes. In signed KVM, South withdrew and restored the route as Harbour changed its advertisement. The peer stayed Full and the excluded host received no test traffic.
 
 ---
 
