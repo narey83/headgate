@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Let operators name and verify adapters on each firewall. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Review named adapters together when planning routing ports across a pair. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-27 · Named network adapters** — Operators can save names on each firewall. After a simulated replacement at the same PCI location, HeadGate flagged North Uplink for review and kept South Uplink verified.
 - **2026-12-27 · Network adapters** — Operators can check PCI location, driver, MAC address and usage by appliance. In KVM, North and South showed their own extra adapters across four transfers. Neither adapter replaced a missing or mismatched routing port.
 - **2026-12-27 · Route history after handover** — In a repeat KVM trial, South after revocation and North after handover each started with fresh route history. The first trial reported a neighbour conflict that remains under investigation.
 - **2026-12-27 · Live OSPFv2 route previews** — The dashboard showed an approved route disappear and return on Summit while Transit kept its route. Both neighbours stayed connected. The preview leaves forwarding unchanged.
 - **2026-12-27 · Route policy preview** — The dashboard showed different exact route matches on Summit and Transit without changing the routing table. In KVM, both routers advertised extra hosts. EdgeGate reported exclusions without disclosing those addresses and withheld the preview when a neighbour was missing.
 - **2026-12-27 · OSPFv2 handover** — Both KVM routers saw South leave after an operator revoked delivery. Checking its existing addresses kept OSPF stopped. After renewed approval and a fenced handover, North reached Full on both interfaces with its own approvals.
-- **2026-12-27 · Live OSPFv2 neighbours** — The dashboard tracked Summit and Transit across two areas in one KVM session. When Cliff paused OSPF, Summit lost its neighbour while Transit stayed Full. Summit recovered in the same session. Stopping monitoring kept the confirmed addresses.
 
 ---
 
