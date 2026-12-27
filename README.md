@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Confirm and restore a complete set of verified interface addresses. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Review and test OSPFv2 neighbours on confirmed multi-interface configurations. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-27 · Confirm and restore addresses** — One unreachable IPv6 peer blocked confirmation of both interfaces. After correction, South confirmed the group and restored it through a fresh trial after restart. The first signed KVM run stopped at a fencing deadline. The repeat completed four transfers.
 - **2026-12-27 · Dual-stack interface trials** — Operators can configure and test IPv4 and IPv6 peers on several named interfaces together. A separate KVM peer confirmed replies across four links. North removed the trial addresses while management was offline.
 - **2026-12-27 · Timed interface trials** — Operators can try several dedicated interfaces together with links down. Signed KVM tests verified early return on South and automatic return on North during management loss. Recovery preserved an unrelated pair of interfaces.
 - **2026-12-27 · Multi-interface review** — Both signed KVM members verified two named ports and checked two OSPFv2 areas offline. The first handback stopped on stale policy. The repeat rejected old approvals and returned fresh reports after four fences. The ports stayed down.
 - **2026-12-27 · Live port checks** — Operators can compare both members during port assignment. Signed KVM tests verified that customer administrators saw only relevant positions and that readings expired on management loss and returned after reconnection.
 - **2026-12-27 · Four routing ports** — Signed KVM appliances reported four dedicated positions. Routing 4 carried IPv4 and IPv6 traffic and reached Full OSPFv2 adjacency. A repeat run verified temporary route withdrawal after an inconclusive first result.
-- **2026-12-27 · Managed route approvals** — Two signed-in browsers could not reuse each other’s approval. In signed KVM tests, the route recovered after management and helper interruptions. Revocation removed it and an earlier approval could not restore it.
 
 ---
 
