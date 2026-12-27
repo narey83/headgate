@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Connect client forwarding trials to reviewed interface and route assignments. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Add a separately approved, time-limited client forwarding test on installed appliances. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-27 · Client port checks** — The dashboard now checks a reserved client port and both static host routes. Signed appliances in a memory-backed KVM lab distinguished an idle port from a mismatched adapter after takeover. The client port stayed down.
 - **2026-12-27 · Client forwarding trial** — In isolated KVM tests, a client reached both IPv4 and IPv6 hosts through a named routing table. Removing either route left the other working. The firewall blocked both paths after permission expired or was revoked. Installed setup still keeps this forwarding off.
 - **2026-12-27 · Routing after takeover** — In KVM, North rejected the old approval and required a fresh route test. The peer saw South leave before North connected. North verified UDP to the approved host and confirmed route removal on request.
 - **2026-12-27 · Standby interface recovery** — After a fenced restart, the operator restored both static routes on the returning standby. A signed report and an independent kernel check confirmed the learned host route was absent.
 - **2026-12-27 · Standby management loss** — When the standby lost management contact, the active appliance could no longer renew an approved route. Signed virtual appliances recovered after reconnection. Two unexpected restarts earlier in the trial remain open.
 - **2026-12-26 · Routing refusal details** — The dashboard shows where a request failed and the last accepted sample. One signed appliance trial passed five minutes without a restart. A separate run exceeded the recovery limit after missed votes.
-- **2026-12-26 · Routing history** — The dashboard shows why each named member missed a routing vote. A signed appliance trial verified both member views and recovery after management loss. One unexpected session restart remains under investigation.
 
 ---
 
