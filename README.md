@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Verify IPv4 and IPv6 peer traffic on approved reserved adapters with automatic return. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Review and save named adapter address pairs for repeat checks across appliance changes. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-27 · Check both peers on a reserved adapter** — Operators can approve temporary IPv4 and IPv6 addresses and see the replies by appliance name. In signed KVM testing the adapter returned idle after an interrupted check. A new approval verified both peers with forwarding off.
 - **2026-12-27 · Test a reserved adapter** — Operators can check that a named adapter joins its assigned routing table while the link stays down. In signed KVM testing the appliance returned the adapter after an interruption and required fresh approval before reporting a successful check.
 - **2026-12-27 · Check reserved adapters by appliance** — Routing Interfaces now shows signed checks for each member. In KVM the replacement adapter needed review while its partner stayed verified. Loss of management contact cleared both readings.
 - **2026-12-27 · Keep a reservation through failover** — In a signed KVM trial, a named adapter pair stayed reserved through four transfers and a management outage. Replacing one adapter required review. Operators released the reservation and saved the same routing settings against the updated interface list.
 - **2026-12-27 · Reserve a tested adapter pair** — A platform administrator can propose a named pair for a customer. A different administrator approves the reservation. The KVM trial verified that the plan stayed locked until release and neither port became available for live routing.
 - **2026-12-27 · Recover an interrupted adapter test** — When a helper stopped during isolation, the virtual adapter returned idle. The dashboard kept the incomplete result visible and guided the operator through a fresh test. Both appliances then verified the return.
-- **2026-12-27 · Test a named adapter pair** — Administrators can approve a separate isolation test for two saved ports. Both virtual appliances signed their results after returning the ports down and unaddressed. The test grants no permission to forward traffic.
 
 ---
 
