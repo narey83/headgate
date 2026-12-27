@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Verify independent IPv4 and IPv6 peer failures in the live interface dashboard. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Review and safely change confirmed interface addresses with recovery if a trial fails. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-27 · Isolated peer failures** — A separate KVM router withheld IPv4 and IPv6 replies in turn on Summit and Transit. The live dashboard identified the affected interface and address family each time. The other three checks kept passing, and each recovery produced a fresh signed report.
 - **2026-12-27 · Live interface status** — The dashboard hides stale probe results and distinguishes delayed and missing reports. Signed KVM verified recovery after a reporting stall and management loss with an independent supervisor SSD. Local startup and takeover timing failures remain open.
 - **2026-12-27 · Ongoing address checks** — With separate platform and customer approvals, South continued reporting IPv4 and IPv6 reachability on Summit and Transit after sign-out and setup expiry. Signed KVM tests verified three distinct reports, rejected changes and confirmed that customer revocation stopped delivery.
 - **2026-12-27 · Named OSPFv2 results** — The dashboard now shows the last neighbour check beside each interface. In signed KVM, Summit showed No Neighbour while Transit showed Full. Both showed Full after recovery. All 48 established flows survived four fenced transfers.
 - **2026-12-27 · Two active OSPFv2 neighbours** — In signed KVM tests all four IPv4 and IPv6 checks passed, yet South correctly reported Failed when only Harbour reached Full. After Cliff started OSPFv2, a fresh approval verified both neighbours at Full together across two areas. The routing table stayed unchanged.
 - **2026-12-27 · OSPFv2 group review** — Operators can review active peers and passive links together. In signed KVM, Transit reached Full without changing the routing table. An independent peer observed OSPF only on Transit and UDP on both Transit and Summit.
-- **2026-12-27 · Confirm and restore addresses** — One unreachable IPv6 peer blocked confirmation of both interfaces. After correction, South confirmed the group and restored it through a fresh trial after restart. The first signed KVM run stopped at a fencing deadline. The repeat completed four transfers.
 
 ---
 
