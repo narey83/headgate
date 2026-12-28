@@ -100,12 +100,12 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 ### Recent updates
 
+- **2026-12-28 · Automatic interface recovery** — A standalone EdgeGate can remember authorised physical ports and restore its latest confirmed settings. Signed KVM tests blocked a changed spare, recovered LACP and dual-stack traffic without console input, and verified revocation.
 - **2026-12-28 · Managed interfaces** — HeadGate can assign spare ports on a standalone EdgeGate by name. Signed KVM installations passed LACP and active-backup link loss, LLDP, MTU, secondary address, rollback and restart checks with IPv4 and IPv6 traffic.
 - **2026-12-28 · Interface management** — Home / Lab gained named LACP and active-backup bonds, LLDP, interface MTU and secondary addresses. In KVM, IPv4 and IPv6 traffic used the surviving link, and a silent partner prevented confirmation when two links were required.
 - **2026-12-28 · Check Both Links** — South can temporarily check Quay alongside Transit and Summit with forwarding off. In KVM, an interrupted check returned Quay to idle, preserved the confirmed addresses and required fresh approval before both address families passed.
 - **2026-12-28 · Planned receiver verification** — The dashboard matches signed IPv4 and IPv6 replies to a named service destination. A signed KVM trial rejected partial checks, verified separate sender and receiver results after restart and expired the display. Forwarding stays off.
 - **2026-12-28 · Planned service sender checks** — The dashboard matches a reserved sender to a named firewall rule. Signed KVM tests verified IPv4 and IPv6 peer replies, return to idle and rejection of old approvals after restart. Forwarding stays off.
-- **2026-12-28 · Recovering a saved service** — A restarted EdgeGate shows the saved service separately and rejects approvals from the previous boot. In signed KVM tests, restoring addresses left forwarding closed until a new TCP trial began. IPv4 and IPv6 traffic then passed.
 
 ---
 
