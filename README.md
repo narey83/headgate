@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Verify platform withdrawal and loss of management during continuing service, then address restart recovery. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Recover a named service after restart with fresh operator approval and verified peer reachability. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-28 · Graphical sign-out and service withdrawal** — In signed KVM tests, an approved UDP service continued over IPv4 and IPv6 after graphical sign-out and setup expiry. Platform withdrawal stopped both streams. After management connectivity returned, the service stayed closed until a fresh trial.
 - **2026-12-28 · Continuing service approval** — A platform administrator can let a customer administrator keep one tested service available after setup. In signed KVM tests, IPv4 and IPv6 TCP replies continued after sign-out and setup expiry. Revoking delivery stopped both streams. Restart still requires fresh approval.
 - **2026-12-28 · Managed service trials** — Operators can try, confirm and stop a single TCP or UDP service on a named pair of routing interfaces during setup. Separate signed KVM runs verified IPv4 and IPv6 traffic, expiry, withdrawal, management loss and denial of the other protocol, adjacent port and reverse connections.
 - **2026-12-28 · Named firewall review** — Operators can review a dedicated interface policy by name, save it and restore the preceding revision. Signed KVM appliances checked the restored firewall before a bounded IPv4 and IPv6 UDP test. The neighbouring port stayed blocked.
 - **2026-12-28 · Offline forwarding recovery** — The signed KVM appliance stopped IPv4 and IPv6 test traffic while its helper was frozen. South removed the rules without management contact, retained both interface configurations and reported the interruption after reconnecting. A fresh approval passed.
 - **2026-12-28 · Dedicated interface forwarding test** — South passed IPv4 and IPv6 traffic between Summit and Transit for a single approved UDP test. Independent KVM peers verified replies, adjacent-port isolation and automatic closure. Both interface configurations survived the test.
-- **2026-12-28 · Clarify adapter recovery** — The dashboard separates saved addresses from fresh peer replies. Confirmation disappears when proof expires. Signed KVM checks covered management loss, reboot and fresh approval without extending the trial deadline.
 
 ---
 
