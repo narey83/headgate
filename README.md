@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Validate loss of both customer links and recovery with a stricter LACP minimum. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Check takeover when the incoming member has insufficient working links. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-28 · Complete uplink loss** — Signed KVM tests disconnected all four customer cables. Active-backup recovered on one link. LACP required both links when configured with a minimum of two. All 48 established flows recovered through outages and four fenced transfers.
 - **2026-12-28 · Cable recovery** — In a signed KVM trial, each EdgeGate customer cable was disconnected in turn during four fenced takeovers. LACP and active-backup recovered, and all 48 established flows survived.
 - **2026-12-28 · Paired uplinks** — HeadGate now approves LACP or active-backup bonds, LLDP and named secondary addresses for paired EdgeGate appliances. In signed KVM tests, both addresses moved through four fenced transfers and all 48 established flows survived.
 - **2026-12-28 · Paired port recovery** — HeadGate can approve different port layouts for two EdgeGate members. In signed KVM tests, seven boots restored the approved ports and trunk MTU. All 48 established IPv4 and IPv6 flows survived four positively fenced takeovers.
 - **2026-12-28 · Automatic interface recovery** — A standalone EdgeGate can remember authorised physical ports and restore its latest confirmed settings. Signed KVM tests blocked a changed spare, recovered LACP and dual-stack traffic without console input, and verified revocation.
 - **2026-12-28 · Managed interfaces** — HeadGate can assign spare ports on a standalone EdgeGate by name. Signed KVM installations passed LACP and active-backup link loss, LLDP, MTU, secondary address, rollback and restart checks with IPv4 and IPv6 traffic.
-- **2026-12-28 · Interface management** — Home / Lab gained named LACP and active-backup bonds, LLDP, interface MTU and secondary addresses. In KVM, IPv4 and IPv6 traffic used the surviving link, and a silent partner prevented confirmation when two links were required.
 
 ---
 
