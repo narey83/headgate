@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Verify upstream checks beyond the directly connected service peer and test physical switches. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Design approval for operator-selected monitoring targets and verify physical switch behaviour. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-28 · Remote connectivity** — The paired EdgeGate dashboard shows IPv4 and IPv6 reachability one hop beyond the service peer. Signed KVM tests distinguished remote Office and Warehouse outages from peer failures through four positively fenced transfers.
 - **2026-12-28 · Upstream connectivity** — Paired EdgeGate dashboards distinguish local link failures from missing upstream replies. Signed KVM trials isolated Office IPv4 and Warehouse IPv6 outages while both uplinks stayed ready. Four fenced takeovers preserved synchronised flow admission.
 - **2026-12-28 · High availability dashboard** — Each EdgeGate now shows its customer uplink separately from its ownership role. The dashboard identifies unavailable and degraded links and hides stale readings. Signed KVM tests verified both repair orders and the two-link LACP minimum.
 - **2026-12-28 · Takeover with unavailable links** — Four signed KVM takeovers kept the incoming customer uplink unavailable through positive fencing. All 48 established flows recovered after repair. New flows required a verified standby.
 - **2026-12-28 · Complete uplink loss** — Signed KVM tests disconnected all four customer cables. Active-backup recovered on one link. LACP required both links when configured with a minimum of two. All 48 established flows recovered through outages and four fenced transfers.
 - **2026-12-28 · Cable recovery** — In a signed KVM trial, each EdgeGate customer cable was disconnected in turn during four fenced takeovers. LACP and active-backup recovered, and all 48 established flows survived.
-- **2026-12-28 · Paired uplinks** — HeadGate now approves LACP or active-backup bonds, LLDP and named secondary addresses for paired EdgeGate appliances. In signed KVM tests, both addresses moved through four fenced transfers and all 48 established flows survived.
 
 ---
 
