@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Extend interface and service review to planned physical ports with verified hardware assignments. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Verify the dedicated receiver for a planned service before enabling any forwarding trial. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-28 · Planned service sender checks** — The dashboard matches a reserved sender to a named firewall rule. Signed KVM tests verified IPv4 and IPv6 peer replies, return to idle and rejection of old approvals after restart. Forwarding stays off.
 - **2026-12-28 · Recovering a saved service** — A restarted EdgeGate shows the saved service separately and rejects approvals from the previous boot. In signed KVM tests, restoring addresses left forwarding closed until a new TCP trial began. IPv4 and IPv6 traffic then passed.
 - **2026-12-28 · Graphical sign-out and service withdrawal** — In signed KVM tests, an approved UDP service continued over IPv4 and IPv6 after graphical sign-out and setup expiry. Platform withdrawal stopped both streams. After management connectivity returned, the service stayed closed until a fresh trial.
 - **2026-12-28 · Continuing service approval** — A platform administrator can let a customer administrator keep one tested service available after setup. In signed KVM tests, IPv4 and IPv6 TCP replies continued after sign-out and setup expiry. Revoking delivery stopped both streams. Restart still requires fresh approval.
 - **2026-12-28 · Managed service trials** — Operators can try, confirm and stop a single TCP or UDP service on a named pair of routing interfaces during setup. Separate signed KVM runs verified IPv4 and IPv6 traffic, expiry, withdrawal, management loss and denial of the other protocol, adjacent port and reverse connections.
 - **2026-12-28 · Named firewall review** — Operators can review a dedicated interface policy by name, save it and restore the preceding revision. Signed KVM appliances checked the restored firewall before a bounded IPv4 and IPv6 UDP test. The neighbouring port stayed blocked.
-- **2026-12-28 · Offline forwarding recovery** — The signed KVM appliance stopped IPv4 and IPv6 test traffic while its helper was frozen. South removed the rules without management contact, retained both interface configurations and reported the interruption after reconnecting. A fresh approval passed.
 
 ---
 
