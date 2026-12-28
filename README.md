@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Extend managed routing workflows for approved EdgeGate ports. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Exercise interrupted forwarding tests and management loss on installed appliances. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-28 · Dedicated interface forwarding test** — South passed IPv4 and IPv6 traffic between Summit and Transit for a single approved UDP test. Independent KVM peers verified replies, adjacent-port isolation and automatic closure. Both interface configurations survived the test.
 - **2026-12-28 · Clarify adapter recovery** — The dashboard separates saved addresses from fresh peer replies. Confirmation disappears when proof expires. Signed KVM checks covered management loss, reboot and fresh approval without extending the trial deadline.
 - **2026-12-28 · Recover saved peer addresses** — Signed KVM tests verified that a restarted EdgeGate kept its named reservation, rejected old approvals and reached both IPv4 and IPv6 peers after fresh approval. The adapter stayed idle until approved.
 - **2026-12-28 · Review route impact** — Home / Lab shows which routes a trial adds, removes or reinstalls. Signed KVM tests verified warnings for unavailable gateways and recovery of live readings without losing the draft.
 - **2026-12-27 · Restore backup routes after network trials** — Signed Home / Lab tests rejected confirmation while preferred gateways were unreachable. Cancellation and timeout restored the original MTU and verified IPv4 and IPv6 backup paths. Traffic returned to the preferred gateways after recovery.
 - **2026-12-27 · Keep backup gateways during firewall edits** — With both preferred gateways offline, signed Home / Lab tests kept IPv4 and IPv6 traffic on the backup paths through cancellation, timeout and confirmation. Switching resumes after the trial. Existing connections can still be interrupted.
-- **2026-12-27 · Switch static routes automatically** — Home / Lab operators can enable switching between named gateways for the same destination. Signed KVM tests verified IPv4 and IPv6 failover, firewall enforcement and the return to preferred paths. Checks cover the local gateway only.
 
 ---
 
