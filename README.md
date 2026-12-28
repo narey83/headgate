@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Qualify physical switch compatibility and paired EdgeGate interface delivery. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Qualify physical switches and extend paired interface settings beyond the single tagged customer trunk. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-28 · Paired port recovery** — HeadGate can approve different port layouts for two EdgeGate members. In signed KVM tests, seven boots restored the approved ports and trunk MTU. All 48 established IPv4 and IPv6 flows survived four positively fenced takeovers.
 - **2026-12-28 · Automatic interface recovery** — A standalone EdgeGate can remember authorised physical ports and restore its latest confirmed settings. Signed KVM tests blocked a changed spare, recovered LACP and dual-stack traffic without console input, and verified revocation.
 - **2026-12-28 · Managed interfaces** — HeadGate can assign spare ports on a standalone EdgeGate by name. Signed KVM installations passed LACP and active-backup link loss, LLDP, MTU, secondary address, rollback and restart checks with IPv4 and IPv6 traffic.
 - **2026-12-28 · Interface management** — Home / Lab gained named LACP and active-backup bonds, LLDP, interface MTU and secondary addresses. In KVM, IPv4 and IPv6 traffic used the surviving link, and a silent partner prevented confirmation when two links were required.
 - **2026-12-28 · Check Both Links** — South can temporarily check Quay alongside Transit and Summit with forwarding off. In KVM, an interrupted check returned Quay to idle, preserved the confirmed addresses and required fresh approval before both address families passed.
 - **2026-12-28 · Planned receiver verification** — The dashboard matches signed IPv4 and IPv6 replies to a named service destination. A signed KVM trial rejected partial checks, verified separate sender and receiver results after restart and expired the display. Forwarding stays off.
-- **2026-12-28 · Planned service sender checks** — The dashboard matches a reserved sender to a named firewall rule. Signed KVM tests verified IPv4 and IPv6 peer replies, return to idle and rejection of old approvals after restart. Forwarding stays off.
 
 ---
 
