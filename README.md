@@ -80,7 +80,7 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 | Area | What we’ve verified |
 | :--- | :--- |
-| **Management** | Operators can submit firewall and routing revisions from the web console and CLI, inspect audit history and select an earlier firewall revision. |
+| **Management** | The dashboard and CLI share firewall, interface, LAN and WAN settings. Operators can review firewall and routing revisions, inspect history and restore earlier settings. |
 | **Firewall & failover** | Two virtual appliances delivered and restored firewall rules. Separate failover tests kept established TCP and UDP connections alive during takeover. |
 | **Dynamic routing** | Real FRRouting processes exchanged IPv4 routes using eBGP and OSPFv2. Tests checked client traffic, rollback and isolation between customers with overlapping networks. |
 | **BGP validation** | A patched FRRouting lab build checked configuration offline and used TCP-AO on a candidate kernel. Production BGP remains disabled. |
@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Extend named configuration and credential handling to WAN profiles. Installer console timeouts and standby admission failures under load remain open. Physical power-loss tests remain deferred.
+**Next up** — Extend live WAN testing beyond isolated provider profiles and protect credentials at rest. Installer console timeouts and standby admission failures under load remain open. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-29 · CLI and WAN** — Operators can now use hierarchical commands across administration, firewall, routing, interfaces, LAN and WAN. Signed virtual appliances passed live DHCP, static IPv4 and PPPoE tests. Existing scripts need the new syntax.
 - **2026-12-29 · LAN services** — Edit DHCP pools, reservations, CoreDNS and IPv6 settings by name across SSH and the dashboard. Signed KVM tests checked separate native and tagged networks, DHCPv6 leases, DNS and recovery after an unconfirmed change.
 - **2026-12-29 · Physical ports and bonding** — SSH and the dashboard show the named adapters forwarding traffic. Signed multi-port KVM tests covered active-backup, LACP, cable loss, tagged IPv4 and IPv6 traffic and automatic rollback after reassignment to an unused port.
 - **2026-12-29 · Configuration editing** — Administrators can now edit the shared firewall policy by name without imports, including defaults, IPv6 NAT, port assignment, bonding and LLDP. Signed KVM tests checked related edits in one draft and automatic rollback. New settings require CLI and dashboard controls together.
 - **2026-12-29 · SSH configuration** — Edit named firewall policies by section over SSH. Review the same draft in the dashboard, commit with a deadline and confirm from either interface. Signed KVM tests checked live traffic and automatic rollback after an SSH disconnect.
 - **2026-12-29 · Shared configuration** — Administrators can start a firewall change in the dashboard and finish it in the Go terminal, or the reverse. Signed KVM tests covered validation, preview, confirmation, rollback and automatic recovery when the browser closed.
-- **2026-12-29 · Automatic failover recovery** — In signed KVM tests the standby recovered after the fencing supervisor came back while the original firewall stayed down. It checked that policy and connection state were still fresh and verified the fence before taking over. New flows waited for a synchronised standby.
 
 ---
 
