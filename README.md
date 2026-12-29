@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Extend shared candidate review to additional services. Installer console timeouts and standby admission failures under load remain open. Physical power-loss tests remain deferred.
+**Next up** — Verify named port selection on multi-port appliances and extend shared editing to LAN services. Installer console timeouts and standby admission failures under load remain open. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-29 · Configuration editing** — Administrators can now edit the shared firewall policy by name without imports, including defaults, IPv6 NAT, port assignment, bonding and LLDP. Signed KVM tests checked related edits in one draft and automatic rollback. New settings require CLI and dashboard controls together.
 - **2026-12-29 · SSH configuration** — Edit named firewall policies by section over SSH. Review the same draft in the dashboard, commit with a deadline and confirm from either interface. Signed KVM tests checked live traffic and automatic rollback after an SSH disconnect.
 - **2026-12-29 · Shared configuration** — Administrators can start a firewall change in the dashboard and finish it in the Go terminal, or the reverse. Signed KVM tests covered validation, preview, confirmation, rollback and automatic recovery when the browser closed.
 - **2026-12-29 · Automatic failover recovery** — In signed KVM tests the standby recovered after the fencing supervisor came back while the original firewall stayed down. It checked that policy and connection state were still fresh and verified the fence before taking over. New flows waited for a synchronised standby.
 - **2026-12-29 · Fencing authority recovery** — In signed KVM tests the standby refused takeover when the supervisor was unreachable. After recovery and a fresh firewall snapshot, a later failure triggered a positively fenced takeover. All 48 established flows recovered.
 - **2026-12-29 · Standby recovery** — In signed KVM tests the incoming EdgeGate missed a monitoring confirmation. After positive fencing it took over using its previous targets. Restoring management delivery switched it to the confirmed IPv4 and IPv6 destinations without a reboot or another approval.
-- **2026-12-29 · Monitoring during takeover** — In signed KVM tests the standby took over with the confirmed IPv4 and IPv6 targets while the former owner was still disconnected. Four positively fenced transfers preserved all 48 established connections. New flows required standby receipts.
 
 ---
 
