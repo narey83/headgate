@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Investigate intermittent installer console timeouts. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Extend named configuration editing across the terminal and dashboard. Installer console timeouts and standby admission failures under load remain open. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-29 · Shared configuration** — Administrators can start a firewall change in the dashboard and finish it in the Go terminal, or the reverse. Signed KVM tests covered validation, preview, confirmation, rollback and automatic recovery when the browser closed.
 - **2026-12-29 · Automatic failover recovery** — In signed KVM tests the standby recovered after the fencing supervisor came back while the original firewall stayed down. It checked that policy and connection state were still fresh and verified the fence before taking over. New flows waited for a synchronised standby.
 - **2026-12-29 · Fencing authority recovery** — In signed KVM tests the standby refused takeover when the supervisor was unreachable. After recovery and a fresh firewall snapshot, a later failure triggered a positively fenced takeover. All 48 established flows recovered.
 - **2026-12-29 · Standby recovery** — In signed KVM tests the incoming EdgeGate missed a monitoring confirmation. After positive fencing it took over using its previous targets. Restoring management delivery switched it to the confirmed IPv4 and IPv6 destinations without a reboot or another approval.
 - **2026-12-29 · Monitoring during takeover** — In signed KVM tests the standby took over with the confirmed IPv4 and IPv6 targets while the former owner was still disconnected. Four positively fenced transfers preserved all 48 established connections. New flows required standby receipts.
 - **2026-12-29 · Interrupted confirmation** — In signed KVM tests the active EdgeGate missed a confirmed monitoring change. After its trial expired it resumed the earlier checks. When management returned it applied the confirmed IPv4 and IPv6 targets without a reboot or another approval.
-- **2026-12-29 · Monitoring recovery** — Signed KVM tests verified manual rollback and a 61-second management outage. The active EdgeGate resumed IPv4 and IPv6 checks of the original destinations before reconnecting. Both members then reported the restored settings.
 
 ---
 
