@@ -100,12 +100,12 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 ### Recent updates
 
+- **2026-12-29 · Standby recovery** — In signed KVM tests the incoming EdgeGate missed a monitoring confirmation. After positive fencing it took over using its previous targets. Restoring management delivery switched it to the confirmed IPv4 and IPv6 destinations without a reboot or another approval.
 - **2026-12-29 · Monitoring during takeover** — In signed KVM tests the standby took over with the confirmed IPv4 and IPv6 targets while the former owner was still disconnected. Four positively fenced transfers preserved all 48 established connections. New flows required standby receipts.
 - **2026-12-29 · Interrupted confirmation** — In signed KVM tests the active EdgeGate missed a confirmed monitoring change. After its trial expired it resumed the earlier checks. When management returned it applied the confirmed IPv4 and IPv6 targets without a reboot or another approval.
 - **2026-12-29 · Monitoring recovery** — Signed KVM tests verified manual rollback and a 61-second management outage. The active EdgeGate resumed IPv4 and IPv6 checks of the original destinations before reconnecting. Both members then reported the restored settings.
 - **2026-12-29 · Live monitoring** — Administrators can test new IPv4 and IPv6 monitoring targets on an installed EdgeGate pair. Signed KVM tests verified automatic rollback after 45 seconds and confirmed settings across three subsequent transfers.
 - **2026-12-28 · Named monitoring targets** — Operators can now approve IPv4 and IPv6 destinations for each network during EdgeGate pairing. Signed KVM trials verified both members used the selected targets through four fenced transfers. Later changes require reprovisioning.
-- **2026-12-28 · Remote connectivity** — The paired EdgeGate dashboard shows IPv4 and IPv6 reachability one hop beyond the service peer. Signed KVM tests distinguished remote Office and Warehouse outages from peer failures through four positively fenced transfers.
 
 ---
 
