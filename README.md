@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Qualify hardware key custody and more provider profiles. Installer console timeouts and standby admission failures under load remain open. Physical power-loss tests remain deferred.
+**Next up** — Qualify more provider profiles and appliance hardware. Installer console timeouts and standby admission failures under load remain open. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-29 · Internet key protection** — The dashboard and CLI can enroll a TPM to protect PPPoE credentials. Signed virtual appliances reconnected across migration and automatic rollback. A separate physical TPM test checked key creation and reload.
 - **2026-12-29 · Internet key recovery** — Operators can export and verify an encrypted WAN key backup, recover saved PPPoE credentials under a replacement key and migrate older passwords. Signed virtual appliances tested both the dashboard and CLI.
 - **2026-12-29 · Internet changes** — Operators can test a live WAN change in the dashboard or CLI. Signed virtual appliances restored the previous settings after timeout and reboot. PPPoE passwords are encrypted using a key held separately from the appliance disk.
 - **2026-12-29 · CLI and WAN** — Operators can now use hierarchical commands across administration, firewall, routing, interfaces, LAN and WAN. Signed virtual appliances passed live DHCP, static IPv4 and PPPoE tests. Existing scripts need the new syntax.
 - **2026-12-29 · LAN services** — Edit DHCP pools, reservations, CoreDNS and IPv6 settings by name across SSH and the dashboard. Signed KVM tests checked separate native and tagged networks, DHCPv6 leases, DNS and recovery after an unconfirmed change.
 - **2026-12-29 · Physical ports and bonding** — SSH and the dashboard show the named adapters forwarding traffic. Signed multi-port KVM tests covered active-backup, LACP, cable loss, tagged IPv4 and IPv6 traffic and automatic rollback after reassignment to an unused port.
-- **2026-12-29 · Configuration editing** — Administrators can now edit the shared firewall policy by name without imports, including defaults, IPv6 NAT, port assignment, bonding and LLDP. Signed KVM tests checked related edits in one draft and automatic rollback. New settings require CLI and dashboard controls together.
 
 ---
 
