@@ -100,12 +100,12 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 ### Recent updates
 
+- **2026-12-29 · Secure Boot** — In virtual appliance trials, firmware refused unsigned and altered images. A firmware policy change kept Internet credentials locked. Operators verified upgrades through the dashboard and CLI, and automatic rollback restored the previous PPPoE connection.
 - **2026-12-29 · Measured boot** — WAN keys now depend on the appliance boot measurements. In signed virtual appliance trials a changed boot file kept PPPoE locked. Operators approved upgrades from the dashboard and CLI, and automatic rollback restored the earlier connection.
 - **2026-12-29 · Internet key protection** — The dashboard and CLI can enroll a TPM to protect PPPoE credentials. Signed virtual appliances reconnected across migration and automatic rollback. A separate physical TPM test checked key creation and reload.
 - **2026-12-29 · Internet key recovery** — Operators can export and verify an encrypted WAN key backup, recover saved PPPoE credentials under a replacement key and migrate older passwords. Signed virtual appliances tested both the dashboard and CLI.
 - **2026-12-29 · Internet changes** — Operators can test a live WAN change in the dashboard or CLI. Signed virtual appliances restored the previous settings after timeout and reboot. PPPoE passwords are encrypted using a key held separately from the appliance disk.
 - **2026-12-29 · CLI and WAN** — Operators can now use hierarchical commands across administration, firewall, routing, interfaces, LAN and WAN. Signed virtual appliances passed live DHCP, static IPv4 and PPPoE tests. Existing scripts need the new syntax.
-- **2026-12-29 · LAN services** — Edit DHCP pools, reservations, CoreDNS and IPv6 settings by name across SSH and the dashboard. Signed KVM tests checked separate native and tagged networks, DHCPv6 leases, DNS and recovery after an unconfirmed change.
 
 ---
 
