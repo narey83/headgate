@@ -74,7 +74,7 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 ## Project status
 
-**Pre-alpha · 27 December 2026** &nbsp;·&nbsp; **Routing protocols are qualified separately.**
+**Pre-alpha · 29 December 2026** &nbsp;·&nbsp; **Routing protocols are qualified separately.**
 
 **What happens to an unfinished report during failover?** In the lab, the original appliance accepted a signed report but stopped before publishing the outcome. Its successor verified the replicated report and completed the record. The rebuilt standby checked that the signed report matched the original.
 
@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Support coordinated monitoring changes on installed pairs and investigate intermittent installer console timeouts. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
+**Next up** — Verify monitoring changes across extended management outages and investigate intermittent installer console timeouts. Standby admission failures under load remain open. VRRP and CARP remain planned. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-29 · Live monitoring** — Administrators can test new IPv4 and IPv6 monitoring targets on an installed EdgeGate pair. Signed KVM tests verified automatic rollback after 45 seconds and confirmed settings across three subsequent transfers.
 - **2026-12-28 · Named monitoring targets** — Operators can now approve IPv4 and IPv6 destinations for each network during EdgeGate pairing. Signed KVM trials verified both members used the selected targets through four fenced transfers. Later changes require reprovisioning.
 - **2026-12-28 · Remote connectivity** — The paired EdgeGate dashboard shows IPv4 and IPv6 reachability one hop beyond the service peer. Signed KVM tests distinguished remote Office and Warehouse outages from peer failures through four positively fenced transfers.
 - **2026-12-28 · Upstream connectivity** — Paired EdgeGate dashboards distinguish local link failures from missing upstream replies. Signed KVM trials isolated Office IPv4 and Warehouse IPv6 outages while both uplinks stayed ready. Four fenced takeovers preserved synchronised flow admission.
 - **2026-12-28 · High availability dashboard** — Each EdgeGate now shows its customer uplink separately from its ownership role. The dashboard identifies unavailable and degraded links and hides stale readings. Signed KVM tests verified both repair orders and the two-link LACP minimum.
 - **2026-12-28 · Takeover with unavailable links** — Four signed KVM takeovers kept the incoming customer uplink unavailable through positive fencing. All 48 established flows recovered after repair. New flows required a verified standby.
-- **2026-12-28 · Complete uplink loss** — Signed KVM tests disconnected all four customer cables. Active-backup recovered on one link. LACP required both links when configured with a minimum of two. All 48 established flows recovered through outages and four fenced transfers.
 
 ---
 
