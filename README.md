@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Check service health during boot trials and connect approved ports to network services. Installer console timeouts and standby admission failures under load remain open. Physical power-loss tests remain deferred.
+**Next up** — Extend physical WAN profile coverage and test recovery beyond the initial service probes. Installer console timeouts and standby admission failures under load remain open. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-30 · Network services** — A separate KVM client received a LAN lease and resolved local names while the signed appliance checked its WAN gateway. Upgrade trials now check services again at confirmation and roll back when connectivity fails.
 - **2026-12-30 · First access** — Signed appliances now show named network ports in graphical and serial setup. Home / Lab shares management with LAN on two ports and requires separate management with three. KVM tests verified administrator setup and sign-in after a restart. Physical qualification remains open.
 - **2026-12-30 · Onboard rollback** — A signed installer now supports a dedicated NVMe disk. In KVM, an unconfirmed upgrade automatically restarted the previous release on the same disk. The configuration partition stayed unchanged through rollback and promotion. Physical qualification remains open.
 - **2026-12-30 · Firmware readback** — The terminal and graphical console now compare Secure Boot updates against signing receipts and all four firmware databases. Virtual tests passed. Physical qualification remains open.
 - **2026-12-30 · Firmware signing** — Custodians can authorize Secure Boot changes through a hardware security module from the terminal or graphical console. KVM trials using software tokens verified key enrollment, revocation and automatic rollback across signed upgrades.
 - **2026-12-30 · Firmware trust** — Platform owners can review Secure Boot enrollment and revocation in the terminal or graphical console. Virtual firmware rejected altered and replayed requests. Signed appliances rolled back automatically before and after the old signer was revoked.
-- **2026-12-30 · Signing key rotation** — Operators can see which authority signed an appliance release in the CLI and dashboard. Automatic rollback passed in virtual appliances both during key rotation and after revocation. WAN key recovery required operator approval. Tests used software tokens.
 
 ---
 
