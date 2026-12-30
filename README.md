@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Load saved dedicated firewall fields for editing. Installer console timeouts, authority startup delays and standby admission failures under load remain open. Physical power-loss tests remain deferred.
+**Next up** — Extend named editing to more managed firewall policies. Installer console timeouts, authority startup delays and standby admission failures under load remain open. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-30 · Saved firewall settings** — Reopen a dedicated firewall in the dashboard or CLI. Signed virtual appliances verified that rollback restores the service name and permitted address families.
 - **2026-12-30 · Dedicated firewall** — The CLI can replace a complete firewall for an isolated pair. Signed virtual appliances verified stale change refusal and restoration across both editors.
 - **2026-12-30 · Continuing services** — The CLI and dashboard support separate approval to keep a service running after sign-out. Signed virtual appliances verified customer revocation and platform withdrawal.
 - **2026-12-30 · Service trials** — Customers can test, confirm and end a service on dedicated links. Signed virtual appliances verified TCP and UDP expiry, withdrawal and closure during management loss.
 - **2026-12-30 · Peer forwarding** — Customers can review firewall decisions and test a UDP path from the CLI. Signed virtual appliances verified that forwarding closed even when the helper stopped.
 - **2026-12-30 · Ongoing address checks** — Customers can keep IPv4 and IPv6 checks running after sign-out and revoke them later. The CLI and dashboard hide stale results and identify individual failures.
-- **2026-12-30 · Live routing checks** — The CLI and dashboard distinguish a withdrawn route from a lost neighbour. Signed virtual appliances verified recovery in the same monitoring session.
 
 ---
 
