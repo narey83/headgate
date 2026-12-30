@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Bring active route and gateway health reports to the terminal. Installer console timeouts and standby admission failures under load remain open. Physical power-loss tests remain deferred.
+**Next up** — Bring live data interface status and counters to SSH. Installer console timeouts and standby admission failures under load remain open. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-30 · Gateway monitoring** — Operators can compare installed routes with proposed changes over SSH and in the dashboard. Both views tracked a gateway outage and recovery on a signed virtual appliance.
 - **2026-12-30 · Firewall diagnostics** — Operators can look up routes and predict packet handling from SSH. The dashboard shows the matching commands. A virtual appliance test compared both views with real traffic during a temporary rule change and rollback.
 - **2026-12-30 · LAN recovery** — A Linux client missed IPv6 withdrawal and replacement announcements during two live range changes. Later advertisements restored TCP and UDP access while the firewall kept the old addresses off the provider link.
 - **2026-12-30 · IPv6 forwarding** — The firewall now removes the old route before waiting for router advertisements to stop. Repeated virtual appliance tests saw no traffic from the retired range after the provider switched prefixes.
 - **2026-12-30 · DHCPv6 Rebind** — A virtual firewall kept passing traffic while renewal went unanswered. TCP and UDP applications recovered after a different server supplied a new IPv6 range over the same PPPoE connection. Two of three runs detected traffic from the old address at the transition. This remains under investigation.
 - **2026-12-30 · Live IPv6 renumbering** — A virtual firewall switched LAN ranges twice during one PPPoE session. TCP and UDP applications recovered on new addresses, and restricted services stayed blocked.
-- **2026-12-30 · Long-lived IPv6 sessions** — A virtual firewall carried the same TCP and UDP sockets through renewal and rebind. After renumbering, traffic from the retired address stayed blocked while new connections worked.
 
 ---
 
