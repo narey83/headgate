@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Extend customer forwarding to VLAN-tagged PPPoE. Installer console timeouts and standby admission failures under load remain open. Physical power-loss tests remain deferred.
+**Next up** — Validate signed upgrades with tagged PPPoE customer forwarding. Installer console timeouts and standby admission failures under load remain open. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-30 · Tagged PPPoE** — The dashboard and CLI now share the provider VLAN and priority for customer forwarding. A signed virtual appliance forwarded allowed traffic and blocked connections from the wrong VLAN before and after reboot.
 - **2026-12-30 · Signed firewall upgrades** — Static IPv4, DHCP and PPPoE passed upgrade and automatic rollback tests on virtual appliances. The saved rules stayed intact, and allowed and blocked traffic matched the policy after each restart.
 - **2026-12-30 · PPPoE Internet forwarding** — In a signed virtual appliance, the CLI and dashboard selected the same saved provider account. After a disconnect, outgoing connections used the new address and the old inbound mapping stayed closed.
 - **2026-12-30 · DHCP Internet forwarding** — The dashboard and CLI can now select automatic IPv4 addressing for the firewall. In KVM, customer traffic stopped when the lease expired and resumed with the new address and the same firewall rules.
 - **2026-12-30 · Customer forwarding** — A signed virtual appliance routed traffic between assigned ports. Separate clients verified TCP and UDP translation, blocked connections and automatic recovery after a timed policy change.
 - **2026-12-30 · Network services** — A separate KVM client received a LAN lease and resolved local names while the signed appliance checked its WAN gateway. Upgrade trials now check services again at confirmation and roll back when connectivity fails.
-- **2026-12-30 · First access** — Signed appliances now show named network ports in graphical and serial setup. Home / Lab shares management with LAN on two ports and requires separate management with three. KVM tests verified administrator setup and sign-in after a restart. Physical qualification remains open.
 
 ---
 
