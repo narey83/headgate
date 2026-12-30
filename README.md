@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Qualify signing on a physical hardware security module, physical firmware updates and additional provider profiles. Installer console timeouts and standby admission failures under load remain open. Physical power-loss tests remain deferred.
+**Next up** — Qualify physical signing hardware, firmware recovery and additional provider profiles. Installer console timeouts and standby admission failures under load remain open. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-30 · Firmware signing** — Custodians can authorize Secure Boot changes through a hardware security module from the terminal or graphical console. KVM trials using software tokens verified key enrollment, revocation and automatic rollback across signed upgrades.
 - **2026-12-30 · Firmware trust** — Platform owners can review Secure Boot enrollment and revocation in the terminal or graphical console. Virtual firmware rejected altered and replayed requests. Signed appliances rolled back automatically before and after the old signer was revoked.
 - **2026-12-30 · Signing key rotation** — Operators can see which authority signed an appliance release in the CLI and dashboard. Automatic rollback passed in virtual appliances both during key rotation and after revocation. WAN key recovery required operator approval. Tests used software tokens.
 - **2026-12-29 · Secure Boot** — In virtual appliance trials, firmware refused unsigned and altered images. A firmware policy change kept Internet credentials locked. Operators verified upgrades through the dashboard and CLI, and automatic rollback restored the previous PPPoE connection.
 - **2026-12-29 · Measured boot** — WAN keys now depend on the appliance boot measurements. In signed virtual appliance trials a changed boot file kept PPPoE locked. Operators approved upgrades from the dashboard and CLI, and automatic rollback restored the earlier connection.
 - **2026-12-29 · Internet key protection** — The dashboard and CLI can enroll a TPM to protect PPPoE credentials. Signed virtual appliances reconnected across migration and automatic rollback. A separate physical TPM test checked key creation and reload.
-- **2026-12-29 · Internet key recovery** — Operators can export and verify an encrypted WAN key backup, recover saved PPPoE credentials under a replacement key and migrate older passwords. Signed virtual appliances tested both the dashboard and CLI.
 
 ---
 
