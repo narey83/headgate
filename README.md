@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Bring named routing port reservations and releases to the CLI. Installer console timeouts and standby admission failures under load remain open. Physical power-loss tests remain deferred.
+**Next up** — Bring live routing port hardware readings to the management CLI. Installer console timeouts and standby admission failures under load remain open. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-30 · Interface reservations** — The management CLI and dashboard now share a two-person workflow for reserving and releasing routing interfaces. Signed virtual appliances verified approvals, refusals and cancellation.
 - **2026-12-30 · Routing SSH** — Customer administrators can grant a short SSH session for one Edge Domain. Three signed virtual appliances verified that concurrent changes block stale saves and that revocation and sign-out end access.
 - **2026-12-30 · Managed routing** — Customer administrators can edit named OSPF interfaces and BGP peers from the management CLI. A signed three-appliance test verified edits in both directions with the dashboard. Saving a revision leaves live routing unchanged.
 - **2026-12-30 · Route impact** — Operators can review the current and proposed paths in the dashboard and over SSH. On a signed virtual firewall both views warned about a failed gateway and cleared the warning when it recovered.
 - **2026-12-30 · Interface status** — The dashboard and SSH now show live link state, MTU, traffic totals, errors and drops. A signed virtual appliance test tracked real traffic and verified the Internet MTU returned to its previous value after a timed trial.
 - **2026-12-30 · Gateway monitoring** — Operators can compare installed routes with proposed changes over SSH and in the dashboard. Both views tracked a gateway outage and recovery on a signed virtual appliance.
-- **2026-12-30 · Firewall diagnostics** — Operators can look up routes and predict packet handling from SSH. The dashboard shows the matching commands. A virtual appliance test compared both views with real traffic during a temporary rule change and rollback.
 
 ---
 
