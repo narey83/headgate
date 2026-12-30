@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Bring combined firewall and routing review into the customer CLI. Installer console timeouts, authority startup delays and standby admission failures under load remain open. Physical power-loss tests remain deferred.
+**Next up** — Review installed signer provisioning for combined deployments. Installer console timeouts, authority startup delays and standby admission failures under load remain open. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-30 · Deployment checks** — See which requirements are missing before approving a firewall and routing change. Signed virtual appliances verified that both interfaces refused approval during enrollment.
 - **2026-12-30 · Packet comparison** — Compare saved and proposed firewall decisions before committing. Signed virtual appliances verified matching dashboard and CLI results and refusal of stale reviews.
 - **2026-12-30 · Managed firewall policies** — Edit zones, address and service groups, ordered rules and NAT by name. Signed virtual appliances verified both editors, conflict checks and rollback.
 - **2026-12-30 · Saved firewall settings** — Reopen a dedicated firewall in the dashboard or CLI. Signed virtual appliances verified that rollback restores the service name and permitted address families.
 - **2026-12-30 · Dedicated firewall** — The CLI can replace a complete firewall for an isolated pair. Signed virtual appliances verified stale change refusal and restoration across both editors.
 - **2026-12-30 · Continuing services** — The CLI and dashboard support separate approval to keep a service running after sign-out. Signed virtual appliances verified customer revocation and platform withdrawal.
-- **2026-12-30 · Service trials** — Customers can test, confirm and end a service on dedicated links. Signed virtual appliances verified TCP and UDP expiry, withdrawal and closure during management loss.
 
 ---
 
