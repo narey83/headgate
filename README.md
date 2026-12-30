@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Check recovery when a provider changes the delegated range during rebind. Installer console timeouts and standby admission failures under load remain open. Physical power-loss tests remain deferred.
+**Next up** — Investigate packet timing at the instant a provider replaces a range. Installer console timeouts and standby admission failures under load remain open. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-30 · DHCPv6 Rebind** — A virtual firewall kept passing traffic while renewal went unanswered. TCP and UDP applications recovered after a different server supplied a new IPv6 range over the same PPPoE connection. Two of three runs detected traffic from the old address at the transition. This remains under investigation.
 - **2026-12-30 · Live IPv6 renumbering** — A virtual firewall switched LAN ranges twice during one PPPoE session. TCP and UDP applications recovered on new addresses, and restricted services stayed blocked.
 - **2026-12-30 · Long-lived IPv6 sessions** — A virtual firewall carried the same TCP and UDP sockets through renewal and rebind. After renumbering, traffic from the retired address stayed blocked while new connections worked.
 - **2026-12-30 · IPv6 lease recovery** — A virtual firewall kept passing TCP and UDP traffic through lease renewal and rebind. When the lease expired, it stopped forwarding and resumed with a new provider range.
 - **2026-12-30 · IPv6 upgrade recovery** — A signed virtual firewall rejected an upgrade when its provider withdrew IPv6 service. After rollback, a LAN client received a new address and the saved rules still allowed and blocked the expected traffic.
 - **2026-12-30 · IPv6 over PPPoE** — A virtual firewall advertised a provider subnet to a LAN client. The client reached permitted TCP and UDP services using its own IPv6 address. Firewall rules blocked other ports.
-- **2026-12-30 · Tagged PPPoE upgrades** — A signed virtual firewall rolled back when the provider answered only outside the configured VLAN. After a successful upgrade, the same rules allowed and blocked the expected connections.
 
 ---
 
