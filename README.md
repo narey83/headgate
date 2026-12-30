@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Check OSPF neighbours on dedicated routing interfaces from the CLI. Installer console timeouts, authority startup delays and standby admission failures under load remain open. Physical power-loss tests remain deferred.
+**Next up** — Monitor dedicated OSPF neighbours from the CLI. Installer console timeouts, authority startup delays and standby admission failures under load remain open. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2026-12-30 · OSPF neighbours** — Customers can test every dedicated routing link from the CLI. Signed virtual appliances withheld route matches until both neighbours were ready.
 - **2026-12-30 · Address changes** — Customers can change one routing link while keeping the others in place. Signed virtual appliances verified cancellation, interrupted confirmation and restoration after restart.
 - **2026-12-30 · Dedicated addresses** — Customers can configure IPv4 and IPv6 peer addresses in either editor and confirm the whole group after signed checks. Virtual appliances verified both families on two separate links.
 - **2026-12-30 · Dedicated interfaces** — Customers can temporarily attach dedicated routing interfaces with the links down and return them early. The dashboard and CLI verified signed return results on virtual appliances.
 - **2026-12-30 · Customer routing tables** — Customer administrators can review and approve table delivery by member from the CLI and dashboard. Signed appliances returned fresh checks for both dedicated interfaces after handback.
 - **2026-12-30 · Routing table setup** — The platform CLI and dashboard can open and close setup for a named pair. Signed virtual appliances verified that a change of ownership suspends the previous window.
-- **2026-12-30 · Routing port plans** — Administrators can select named adapters and verify their isolated return on both appliances from the CLI or dashboard. Signed virtual tests rejected reserved and replaced hardware.
 
 ---
 
