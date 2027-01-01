@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Show the installed static or DHCP Internet link alongside provider session status in Home Overview. Installer console timeouts, authority startup delays and standby admission failures under load remain open. Physical power-loss tests remain deferred.
+**Next up** — Add equal-cost static routing with explicit next hops in both editors. Installer console timeouts, authority startup delays and standby admission failures under load remain open. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2027-01-01 · Home Internet overview** — See the installed addressing method, gateway, link status and traffic counters. SSH and dashboard readings agreed across static, DHCP and VLAN-tagged PPPoE installations. The dashboard cleared stale DHCP data when polling failed and recovered automatically.
 - **2027-01-01 · IPv6 link-local gateways** — Use a named interface to select the next hop in SSH and the dashboard. A signed virtual appliance verified traffic and rollback, and refused confirmation when a reply arrived only on a different link.
 - **2027-01-01 · Two-address Internet links** — Configure static IPv4 /31 and IPv6 /127 links over SSH or in the dashboard. A signed virtual appliance passed dual-stack gateway checks, permitted and blocked traffic tests and automatic rollback.
 - **2027-01-01 · Route rejection** — Choose a silent drop, an unreachable destination or an administrative prohibition. Client captures on signed virtual appliances verified the different IPv4 and IPv6 responses. SSH and dashboard changes passed cancellation and rollback checks.
 - **2027-01-01 · NAT counters** — Inspect first-packet matches and bytes for each enabled translation. Signed virtual appliances verified outbound masquerade and inbound port forwarding, including automatic restoration after a timed change. Routed IPv6 left IPv4 NAT totals unchanged.
 - **2027-01-01 · Firewall rule counters** — SSH and the dashboard now show packet and byte totals for enabled rules on the applied revision or trial. The diagnostics export matched live readings on signed virtual appliances with static IPv4 and dual-stack PPPoE.
-- **2027-01-01 · LAN routes with PPPoE** — SSH and dashboard changes survived reconnection, automatic rollback and reboot on signed virtual appliances. Tagged and untagged tests passed five TCP and UDP exchanges each after reconnection. One earlier tagged TCP timeout remains unexplained.
 
 ---
 
