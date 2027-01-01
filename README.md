@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Show live firewall rule packet and byte counts over SSH and in the dashboard, with the active revision or trial identified. Installer console timeouts, authority startup delays and standby admission failures under load remain open. Physical power-loss tests remain deferred.
+**Next up** — Add separate per-translation NAT counters to installed appliances and expose them through SSH and the dashboard. Installer console timeouts, authority startup delays and standby admission failures under load remain open. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2027-01-01 · Firewall rule counters** — SSH and the dashboard now show packet and byte totals for enabled rules on the applied revision or trial. The diagnostics export matched live readings on signed virtual appliances with static IPv4 and dual-stack PPPoE.
 - **2027-01-01 · LAN routes with PPPoE** — SSH and dashboard changes survived reconnection, automatic rollback and reboot on signed virtual appliances. Tagged and untagged tests passed five TCP and UDP exchanges each after reconnection. One earlier tagged TCP timeout remains unexplained.
 - **2027-01-01 · LAN routes with DHCP Internet** — Operators can configure IPv4 LAN gateways and discard routes in SSH and the dashboard. Signed virtual appliances withdrew routes on a conflicting ISP lease, recovered on a usable lease and restored traffic after automatic rollback and reboot.
 - **2027-01-01 · PPPoE interface readings** — SSH and the dashboard now report session traffic, MTU and ISP VLAN. Tagged and untagged connections passed traffic checks on signed virtual appliances. SSH also verified the replacement session after the provider changed its address.
 - **2027-01-01 · Neighbour tables** — The dashboard and SSH now show IPv4 ARP and IPv6 neighbours by interface. Both matched real client and gateway addresses on a signed virtual appliance. Refresh preserved an unsaved interface change.
 - **2027-01-01 · Packet Trace and routing** — The dashboard and SSH now show which route a signed virtual appliance selects after destination translation. Seven checks covered permitted and blocked traffic, the wrong outgoing interface, a missing route and IPv6 discard and recovery.
-- **2027-01-01 · Named discard routes** — Operators can drop traffic to specific IPv4 and IPv6 destinations from the dashboard or SSH. On a signed virtual appliance, TCP and UDP recovered after trial expiry and after rollback of a confirmed change. An IPv6-only discard left IPv4 working.
 
 ---
 
