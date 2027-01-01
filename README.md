@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Connect managed firewall verification to installed EdgeGate delivery and check forwarded traffic. Installer console timeouts, authority startup delays and standby admission failures under load remain open. Physical power-loss tests remain deferred.
+**Next up** — Integrate verified policy delivery into the installed EdgeGate service with explicit ownership and rollback checks. Installer console timeouts, authority startup delays and standby admission failures under load remain open. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2027-01-01 · Firewall delivery and rollback** — A signed KVM guest fetched a managed rule over mutual TLS and forwarded IPv4 and IPv6 traffic between two networks. Removing logging blocked confirmation. Rollback stopped forwarding, and a fresh confirmed trial restored it. Separate installed systems remain to be validated.
 - **2027-01-01 · Live firewall verification** — A signed KVM diagnostic counted all 192 IPv4 and IPv6 Ping requests through allow, block and restore. It detected changed echo types and a changed logging limit. This exercised traffic to the firewall itself.
 - **2027-01-01 · Managed firewall rules** — Operators can select Ping and turn on match logging in the CLI or dashboard. Signed appliance tests verified that either editor can reopen the changes and that rollback restores the previous policy digest.
 - **2027-01-01 · Routing readiness checks** — Operators can inspect saved routing revisions across their authorised customers or focus on one edge. Signed appliance tests verified that the CLI and dashboard agreed on both member roles and kept general deployment blocked without quorum.
 - **2027-01-01 · Client forwarding trials** — Operators can check Workshop addresses, start a short UDP trial and cancel it from either editor. Signed virtual appliances verified both address families, automatic closure and refusal on a mismatched port.
 - **2027-01-01 · Routed destination checks** — Operators can verify a transit link and try a separate destination network from either editor. Signed virtual appliances passed IPv4 and IPv6 UDP tests across two isolated networks before and after confirmation.
-- **2027-01-01 · External address trials** — Operators can try IPv4 and IPv6 addresses and host routes from the CLI or dashboard. Signed virtual appliances verified cross-interface confirmation and local cleanup of an unconfirmed trial during management loss.
 
 ---
 
