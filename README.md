@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Bind per-member adapter observations to managed firewall delivery checks. Installer console timeouts, authority startup delays and standby admission failures under load remain open. Physical power-loss tests remain deferred.
+**Next up** — Extend managed delivery checks to the routing revision alongside firewall policy. Installer console timeouts, authority startup delays and standby admission failures under load remain open. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2027-01-01 · Policy delivery and port checks** — The dashboard and SSH now show which assigned ports each EdgeGate observed during a firewall delivery check. Signed virtual appliances verified missing adapters, expired readings, interrupted contact and recovery.
 - **2027-01-01 · Named packet marks** — Classify LAN traffic and select a gateway by name in SSH or the dashboard. Signed virtual appliances verified IPv4 and IPv6 path changes, firewall denial, priority, expiry and rollback.
 - **2027-01-01 · LAN routing policies** — Select a named gateway by source, destination and service. Signed virtual appliances verified priority, IPv4 NAT, IPv6 forwarding, blocked traffic, packet traces, timed expiry and rollback through SSH and the dashboard.
 - **2027-01-01 · Monitored weighted gateways** — Enable automatic switching in SSH or the dashboard. Signed virtual appliance tests verified IPv4 and IPv6 path withdrawal, retention of the specific route during total IPv6 loss and recovery of configured weights.
 - **2027-01-01 · Weighted static routes** — Configure IPv4 and IPv6 next-hop weights in SSH or the dashboard. Captures on two peers verified traffic shifts, trial expiry and single-path restoration. Forwarding waits for static IPv6 address checks.
 - **2027-01-01 · Home Internet overview** — See the installed addressing method, gateway, link status and traffic counters. SSH and dashboard readings agreed across static, DHCP and VLAN-tagged PPPoE installations. The dashboard cleared stale DHCP data when polling failed and recovered automatically.
-- **2027-01-01 · IPv6 link-local gateways** — Use a named interface to select the next hop in SSH and the dashboard. A signed virtual appliance verified traffic and rollback, and refused confirmation when a reply arrived only on a different link.
 
 ---
 
