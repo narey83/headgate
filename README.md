@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Add named IPv4 and IPv6 discard routes with preview and rollback in both editors. Installer console timeouts, authority startup delays and standby admission failures under load remain open. Physical power-loss tests remain deferred.
+**Next up** — Show the installed destination path alongside the firewall decision in Packet Trace and over SSH. Installer console timeouts, authority startup delays and standby admission failures under load remain open. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2027-01-01 · Named discard routes** — Operators can drop traffic to specific IPv4 and IPv6 destinations from the dashboard or SSH. On a signed virtual appliance, TCP and UDP recovered after trial expiry and after rollback of a confirmed change. An IPv6-only discard left IPv4 working.
 - **2027-01-01 · Live firewall port checks** — The CLI and dashboard distinguish a missing adapter from an expired observation. Pausing one signed virtual appliance expired its reports while the other stayed current. Both displays recovered after resume. Setup readings grant no forwarding authority.
 - **2027-01-01 · Where Used** — Operators can inspect which groups, rules and translations depend on a firewall object. The CLI and dashboard show direct and nested references, including disabled rules. Signed appliances verified draft changes, discard and restart recovery.
 - **2027-01-01 · Firewall rule review** — The dashboard and CLI now warn when an earlier rule covers every match of a later rule through groups and ranges. Signed appliances verified that one additional address or source port can keep the later rule reachable.
 - **2027-01-01 · Firewall rule descriptions** — The dashboard and CLI now record why a rule or translation exists. Signed appliances verified review, removal, rollback and restart recovery. Changing the text left the compiled packet rules unchanged.
 - **2027-01-01 · Nested firewall groups** — Administrators can reuse address and service groups inside other groups. Both editors update parent references on rename and block circular membership. Signed appliances passed rollback and restart checks.
-- **2027-01-01 · Named address ranges** — The dashboard and CLI now support inclusive IPv4 and IPv6 ranges in firewall and NAT matches. A signed guest accepted eight in-range probes and blocked four adjacent probes. Installed appliances verified comparisons, rollback and restart recovery.
 
 ---
 
