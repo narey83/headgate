@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Bring the remaining routed peer checks and destination settings into the customer CLI. Installer console timeouts, authority startup delays and standby admission failures under load remain open. Physical power-loss tests remain deferred.
+**Next up** — Add the named Workshop client path, verification and trial controls to the customer CLI. Installer console timeouts, authority startup delays and standby admission failures under load remain open. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2027-01-01 · Routed destination checks** — Operators can verify a transit link and try a separate destination network from either editor. Signed virtual appliances passed IPv4 and IPv6 UDP tests across two isolated networks before and after confirmation.
 - **2027-01-01 · External address trials** — Operators can try IPv4 and IPv6 addresses and host routes from the CLI or dashboard. Signed virtual appliances verified cross-interface confirmation and local cleanup of an unconfirmed trial during management loss.
 - **2027-01-01 · External route checks** — Operators can test a named OSPF neighbour and control a single approved IPv4 host route from the customer CLI. On signed virtual appliances the dashboard tracked route loss and return, and both interfaces verified withdrawal. Customer forwarding stayed off.
 - **2027-01-01 · Planned routing ports** — Save IPv4 and IPv6 peer settings in either editor. Check the sender against a firewall rule, confirm a timed address trial or let it expire. Tested on signed virtual appliances.
 - **2026-12-30 · Customer signing keys** — Request or cancel an initial public key from the CLI or dashboard. A trusted HeadGate console operator verifies the fingerprint before enrollment. Tested on signed virtual appliances.
 - **2026-12-30 · Deployment checks** — See which requirements are missing before approving a firewall and routing change. Signed virtual appliances verified that both interfaces refused approval during enrollment.
-- **2026-12-30 · Packet comparison** — Compare saved and proposed firewall decisions before committing. Signed virtual appliances verified matching dashboard and CLI results and refusal of stale reviews.
 
 ---
 
