@@ -96,16 +96,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Earlier lab results · 15 December 2026** &nbsp;·&nbsp; The deployment and failover run with a simulated TPM passed **46/46** checks. The earlier routing run passed **134/134** checks across **14** scenarios. All **12** PostgreSQL suites and **53** frontend tests passed. The Go race detector covered **41** tested packages.
 
-**Next up** — Add source port matching to named TCP and UDP services in the firewall editors. Installer console timeouts, authority startup delays and standby admission failures under load remain open. Physical power-loss tests remain deferred.
+**Next up** — Add named IPv4 and IPv6 address ranges to firewall rules and translations in both editors. Installer console timeouts, authority startup delays and standby admission failures under load remain open. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2027-01-01 · Source port matching** — Named TCP and UDP services now accept source port ranges in the dashboard and CLI. A signed diagnostic guest passed 20 IPv4 and IPv6 traffic checks. Installed appliances verified saved policy, rollback and restart recovery.
 - **2027-01-01 · Firewall history** — Administrators can browse saved revisions, open an older managed policy and compare an editable copy with the desired policy. Signed virtual appliances verified changes in both directions between the dashboard and CLI, permission revocation and recovery after restart.
 - **2027-01-01 · Kernel verification** — The dashboard and CLI now report whether each enrolling EdgeGate verified the saved firewall and NAT rules in isolation. In signed virtual appliance tests, pausing one member cleared its result while the other stayed verified. Both returned fresh results after recovery.
 - **2027-01-01 · Policy delivery checks** — Customer administrators can check whether both enrolling EdgeGates received and compiled the saved firewall policy. The CLI and dashboard agreed on signed virtual appliances and refused delivery when a port was unassigned. The check leaves forwarding and approval unchanged.
 - **2027-01-01 · Managed firewall assignments** — The CLI and dashboard now show which saved firewall ports belong to the selected customer edge. Combined review, approval and deployment reservation require exact assignments. Signed virtual appliances verified both missing and accepted assignments.
 - **2027-01-01 · Independent firewall checks** — Installed standalone appliances now compare firewall and NAT rules against a separate kernel rendering before forwarding. Signed KVM runs covered SSH and dashboard edits, restart, DHCP replacement, and delegated IPv6 over tagged PPPoE.
-- **2027-01-01 · Firewall delivery and rollback** — A signed KVM guest fetched a managed rule over mutual TLS and forwarded IPv4 and IPv6 traffic between two networks. Removing logging blocked confirmation. Rollback stopped forwarding, and a fresh confirmed trial restored it. Separate installed systems remain to be validated.
 
 ---
 
