@@ -98,16 +98,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Correction · 1 January 2027** — The combined delivery and port checks below used the dashboard and the HTTPS management CLI. The separate SSH test covered routing edits, stale changes, permission revocation and logout.
 
-**Next up** — Bind signing key requests to the selected edge and add a separate SSH grant for signer enrollment. Installer console timeouts, authority startup delays and standby admission failures under load remain open. Physical power-loss tests remain deferred.
+**Next up** — Add a separate SSH grant for exact firewall and routing approval and verify refusal without confirmed quorum. Installer console timeouts, authority startup delays and standby admission failures under load remain open. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2027-01-02 · Signing key enrollment over SSH** — Customer administrators can propose a public signing key and cancel requests from the dashboard or CLI. Signed virtual appliances verified both directions, independent console approval, fingerprint rejection and restart recovery.
 - **2027-01-02 · Deployment history over SSH** — Check recent deployment decisions from a restricted SSH session. The dashboard and both CLI paths now show the approving account when available. Signed virtual appliances rejected a stale history query after a routing change.
 - **2027-01-02 · Deployment checks over SSH** — Customer administrators can grant temporary access from the dashboard or management CLI. Signed virtual appliances verified firewall delivery and saved routing models on both members. Removing administrator access stopped a running port monitor.
 - **2027-01-02 · Assigned cluster names** — Customer administrators can see which cluster hosts an active Edge Domain in the dashboard and management CLI. Signed virtual appliances verified the name without access to the platform catalogue.
 - **2027-01-01 · Managed firewall dashboard** — Open firewall policies, routing and deployment checks directly from the selected EdgeGate. Signed virtual appliances retained unsaved edits across six shortcuts. All 15 rule controls fit at four tested widths from 820 to 1560 pixels.
 - **2027-01-01 · Combined delivery checks** — Check saved OSPFv2 and BGP settings with firewall policy in SSH or the dashboard. Signed virtual appliances rejected stale selections and withheld verification for a disconnected member. Live routes stay unchanged.
-- **2027-01-01 · Policy delivery and port checks** — The dashboard and SSH now show which assigned ports each EdgeGate observed during a firewall delivery check. Signed virtual appliances verified missing adapters, expired readings, interrupted contact and recovery.
 
 ---
 
