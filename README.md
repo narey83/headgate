@@ -98,16 +98,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Correction · 1 January 2027** — The combined delivery and port checks below used the dashboard and the HTTPS management CLI. The separate SSH test covered routing edits, stale changes, permission revocation and logout.
 
-**Next up** — Add direct SSH editing for managed firewall and NAT policies with shared review, history and rollback. Installer console timeouts, authority startup delays and standby admission failures under load remain open. Physical power-loss tests remain deferred.
+**Next up** — Bring routing interface reservations and independent port decisions to direct SSH on installed appliances. Installer console timeouts, authority startup delays and standby admission failures under load remain open. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2027-01-02 · Managed firewall editing over SSH** — Edit named firewall and NAT policies, compare packet decisions and restore an earlier revision. Signed virtual appliances verified dashboard and SSH changes in both directions and rejected a stale save after rollback.
 - **2027-01-02 · Approval safeguards over SSH** — A separate grant allows one submission against a reviewed firewall and routing pair. Signed virtual appliances refused stale grants and blocked approval without quorum. Successful approval was tested separately in PostgreSQL.
 - **2027-01-02 · Signing key enrollment over SSH** — Customer administrators can propose a public signing key and cancel requests from the dashboard or CLI. Signed virtual appliances verified both directions, independent console approval, fingerprint rejection and restart recovery.
 - **2027-01-02 · Deployment history over SSH** — Check recent deployment decisions from a restricted SSH session. The dashboard and both CLI paths now show the approving account when available. Signed virtual appliances rejected a stale history query after a routing change.
 - **2027-01-02 · Deployment checks over SSH** — Customer administrators can grant temporary access from the dashboard or management CLI. Signed virtual appliances verified firewall delivery and saved routing models on both members. Removing administrator access stopped a running port monitor.
 - **2027-01-02 · Assigned cluster names** — Customer administrators can see which cluster hosts an active Edge Domain in the dashboard and management CLI. Signed virtual appliances verified the name without access to the platform catalogue.
-- **2027-01-01 · Managed firewall dashboard** — Open firewall policies, routing and deployment checks directly from the selected EdgeGate. Signed virtual appliances retained unsaved edits across six shortcuts. All 15 rule controls fit at four tested widths from 820 to 1560 pixels.
 
 ---
 
