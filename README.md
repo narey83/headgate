@@ -98,16 +98,16 @@ The **Policies** prototype shows where the configured HTTPS rule sits in the eva
 
 **Correction · 1 January 2027** — The combined delivery and port checks below used the dashboard and the HTTPS management CLI. The separate SSH test covered routing edits, stale changes, permission revocation and logout.
 
-**Next up** — Resolve assigned cluster names for customer operators without broadening access and close managed deployment SSH gaps. Installer console timeouts, authority startup delays and standby admission failures under load remain open. Physical power-loss tests remain deferred.
+**Next up** — Add a separate direct SSH grant for named deployment checks and verify it against the dashboard. Installer console timeouts, authority startup delays and standby admission failures under load remain open. Physical power-loss tests remain deferred.
 
 ### Recent updates
 
+- **2027-01-02 · Assigned cluster names** — Customer administrators can see which cluster hosts an active Edge Domain in the dashboard and management CLI. Signed virtual appliances verified the name without access to the platform catalogue.
 - **2027-01-01 · Managed firewall dashboard** — Open firewall policies, routing and deployment checks directly from the selected EdgeGate. Signed virtual appliances retained unsaved edits across six shortcuts. All 15 rule controls fit at four tested widths from 820 to 1560 pixels.
 - **2027-01-01 · Combined delivery checks** — Check saved OSPFv2 and BGP settings with firewall policy in SSH or the dashboard. Signed virtual appliances rejected stale selections and withheld verification for a disconnected member. Live routes stay unchanged.
 - **2027-01-01 · Policy delivery and port checks** — The dashboard and SSH now show which assigned ports each EdgeGate observed during a firewall delivery check. Signed virtual appliances verified missing adapters, expired readings, interrupted contact and recovery.
 - **2027-01-01 · Named packet marks** — Classify LAN traffic and select a gateway by name in SSH or the dashboard. Signed virtual appliances verified IPv4 and IPv6 path changes, firewall denial, priority, expiry and rollback.
 - **2027-01-01 · LAN routing policies** — Select a named gateway by source, destination and service. Signed virtual appliances verified priority, IPv4 NAT, IPv6 forwarding, blocked traffic, packet traces, timed expiry and rollback through SSH and the dashboard.
-- **2027-01-01 · Monitored weighted gateways** — Enable automatic switching in SSH or the dashboard. Signed virtual appliance tests verified IPv4 and IPv6 path withdrawal, retention of the specific route during total IPv6 loss and recovery of configured weights.
 
 ---
 
